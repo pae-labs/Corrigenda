@@ -1,0 +1,923 @@
+{
+ "labeller": "Claude (claude-opus-5-5, high effort), six omp task agents, 7 items each",
+ "date": "2026-12-07",
+ "instructions": "labels/prompt.md, with the material read from labels/pr/<number>/ and the formal-conjectures repository; labels/out/, labels/review.md and every audit result were off limits, and the agents' recorded tool calls show none of them opened",
+ "labels": [
+  {
+   "number": 54,
+   "declarations": [
+    {
+     "declaration": "conjecture",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "unknown_status",
+     "what_is_wrong": "Old statement omits the hypothesis n ≥ 2 from the problem, so it also claims the n = 0 and n = 1 cases; n = 0 is trivial, and whether the n = 1 case holds is unclear to me, so the old statement may be stronger than intended or false.",
+     "affected_theorems": [
+      "conjecture"
+     ]
+    },
+    {
+     "declaration": "conjecture.variants.bounded_iff",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "unknown_status",
+     "what_is_wrong": "Old statement omits the hypothesis n ≥ 2 from the problem, so it also claims the n = 0 and n = 1 cases; n = 0 is trivial, and whether the n = 1 case holds is unclear to me, so the old statement may be stronger than intended or false.",
+     "affected_theorems": [
+      "conjecture.variants.bounded_iff"
+     ]
+    },
+    {
+     "declaration": "conjecture.variant.bounded_only",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "unknown_status",
+     "what_is_wrong": "Old statement omits the hypothesis n ≥ 2 from the problem, so it also claims the n = 0 and n = 1 cases; n = 0 is trivial, and whether the n = 1 case holds is unclear to me, so the old statement may be stronger than intended or false.",
+     "affected_theorems": [
+      "conjecture.variant.bounded_only"
+     ]
+    }
+   ],
+   "denominator": "in",
+   "confidence": "low",
+   "notes": "Also renamed (conjecture -> mathoverflow_347178, variant -> variants). Only change in meaning is the added hn : 2 ≤ n. If the 1-D case is false, label too_strong/false; if true, the change is equivalent."
+  },
+  {
+   "number": 566,
+   "declarations": [],
+   "denominator": "out_no_meaning_change",
+   "confidence": "medium",
+   "notes": "The diff only ADDS the new theorem maxSidonSetSize_bound (≤ 2√N). The old false bound Nat.sqrt N + 1 mentioned in the PR body does not appear in the before version of 44.lean; no existing declaration changes."
+  },
+  {
+   "number": 5555,
+   "declarations": [
+    {
+     "declaration": "OeisA24356.conjecture",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": false,
+     "error": "no_error",
+     "what_is_wrong": "Old `a n = 0 → n = 4` lacks the existence direction, but a 4 = 0 is provable (the PR proves it as a_4), so old and new are provably equivalent.",
+     "affected_theorems": [
+      "OeisA24356.conjecture"
+     ]
+    }
+   ],
+   "denominator": "out_no_meaning_change",
+   "confidence": "medium",
+   "notes": "If you count implication-to-iff as a meaning change, label it too_weak (it holds vacuously for a sequence with no zeros), but here the extra direction is a proved fact."
+  },
+  {
+   "number": 5557,
+   "declarations": [],
+   "denominator": "out_no_meaning_change",
+   "confidence": "high",
+   "notes": "Only category tags (open->solved) and proofs change for green_19.lower/upper."
+  },
+  {
+   "number": 5565,
+   "declarations": [
+    {
+     "declaration": "OeisA113271.conjecture1",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": false,
+     "error": "no_error",
+     "what_is_wrong": "The search bound changes from 5 < n to 4 < n, but a 5 = 135457 is composite, so the two sets are equal and the sInf is the same; the old docstring value a(5)=543 is wrong, but the statement is not.",
+     "affected_theorems": [
+      "OeisA113271.conjecture1"
+     ]
+    }
+   ],
+   "denominator": "out_no_meaning_change",
+   "confidence": "high",
+   "notes": "The statement contains answer(sorry), so the item is out either way (out_sorry if you judge the meaning to change)."
+  },
+  {
+   "number": 5566,
+   "declarations": [
+    {
+     "declaration": "OeisA7468.conjecture",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": false,
+     "error": "no_error",
+     "what_is_wrong": "Old `IsSquare (a n) → n = 38` lacks the claim that a 38 is a square; a(38)=207936=456² holds by computation, so old and new are equivalent.",
+     "affected_theorems": [
+      "OeisA7468.conjecture"
+     ]
+    }
+   ],
+   "denominator": "out_no_meaning_change",
+   "confidence": "medium",
+   "notes": "If the missing existence direction counts, label it too_weak; a(38) being square is a decidable true fact, according to the PR."
+  },
+  {
+   "number": 5568,
+   "declarations": [],
+   "denominator": "out_no_meaning_change",
+   "confidence": "high",
+   "notes": "Only tags (open->solved) and references change."
+  },
+  {
+   "number": 5574,
+   "declarations": [
+    {
+     "declaration": "Erdos633.erdos_633",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": false,
+     "error": "no_error",
+     "what_is_wrong": "Only the category tag (open -> solved), docstring, references and a linter option changed; the statement is identical.",
+     "affected_theorems": [
+      "Erdos633.erdos_633"
+     ]
+    }
+   ],
+   "denominator": "out_no_meaning_change",
+   "confidence": "high",
+   "notes": "Status/metadata update only; statement also contains answer(sorry)."
+  },
+  {
+   "number": 5760,
+   "declarations": [],
+   "denominator": "out_no_meaning_change",
+   "confidence": "medium",
+   "notes": "Old file had no declarations at all (only a pointer to Erdos689 with twofold coverage); the PR adds a new theorem Green45.green_45 (tenfold covering, answer(sorry)). No old statement changed; if counted as a new statement it would contain sorry anyway."
+  },
+  {
+   "number": 5836,
+   "declarations": [
+    {
+     "declaration": "Koethe.KotherConjecture.variants.matrixOver_KotherRadical",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": false,
+     "error": "no_error",
+     "what_is_wrong": "Only the docstring changed (said Köthe radical of R instead of M_n(R)); the Lean statement is unchanged.",
+     "affected_theorems": [
+      "Koethe.KotherConjecture.variants.matrixOver_KotherRadical"
+     ]
+    }
+   ],
+   "denominator": "out_no_meaning_change",
+   "confidence": "high",
+   "notes": "PR body mentions removing unused binders, but the diff at these commits only changes the docstring."
+  },
+  {
+   "number": 5951,
+   "declarations": [
+    {
+     "declaration": "PoincareConjecture.SmoothConjectureFor",
+     "kind": "definition",
+     "old_statement_has_sorry": null,
+     "meaning_changes": false,
+     "error": "no_error",
+     "what_is_wrong": "Quantification over M : Type generalized to M : Type u; equivalent since compact connected manifolds homotopy equivalent to spheres are small and can be transported between universes.",
+     "affected_theorems": [
+      "PoincareConjecture.poincare_conjecture.variants.smooth_for_three",
+      "PoincareConjecture.poincare_conjecture.variants.smooth_implication",
+      "PoincareConjecture.poincare_conjecture.variants.smooth_known_cases",
+      "PoincareConjecture.poincare_conjecture.variants.smooth_dimension_four",
+      "PoincareConjecture.poincare_conjecture.variants.smooth_other_cases"
+     ]
+    }
+   ],
+   "denominator": "out_no_meaning_change",
+   "confidence": "medium",
+   "notes": "Universe generalization; author states equivalent. Strictly a universe-polymorphic change, but mathematically equivalent (all manifolds here are second-countable-ish/small via homotopy equivalence to sphere)."
+  },
+  {
+   "number": 5842,
+   "declarations": [
+    {
+     "declaration": "Erdos688.erdos_688.parts.i.lower_bound",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": true,
+     "error": "trivial",
+     "what_is_wrong": "answer(sorry) =O epsilonFunction is satisfied by the constant 0 answer, so it does not constrain the estimate.",
+     "affected_theorems": [
+      "Erdos688.erdos_688.parts.i.lower_bound"
+     ]
+    },
+    {
+     "declaration": "Erdos688.erdos_688.parts.i.upper_bound",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": true,
+     "error": "trivial",
+     "what_is_wrong": "epsilonFunction =O answer is satisfied by the constant 1 answer since 0 ≤ ε_n ≤ 1; replaced together with lower bound by a single Θ statement.",
+     "affected_theorems": [
+      "Erdos688.erdos_688.parts.i.upper_bound"
+     ]
+    }
+   ],
+   "denominator": "out_sorry",
+   "confidence": "high",
+   "notes": "Both old statements contain answer(sorry); the two halves with independent answers were trivial, replaced by erdos_688.parts.i with =Θ."
+  },
+  {
+   "number": 5810,
+   "declarations": [
+    {
+     "declaration": "Erdos142.erdos_142",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": true,
+     "error": "too_weak",
+     "what_is_wrong": "=Θ only fixes order of growth (also satisfied by 2*r k), while the problem asks for an asymptotic formula (~).",
+     "affected_theorems": [
+      "Erdos142.erdos_142"
+     ]
+    },
+    {
+     "declaration": "Erdos142.erdos_142.variants.upper",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": true,
+     "error": "trivial",
+     "what_is_wrong": "r k =O answer is satisfied by the trivial answer f(N)=N; replaced by a =Θ order-of-magnitude variant.",
+     "affected_theorems": [
+      "Erdos142.erdos_142.variants.upper"
+     ]
+    },
+    {
+     "declaration": "Erdos142.erdos_142.variants.three",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": true,
+     "error": "too_weak",
+     "what_is_wrong": "Same as erdos_142 for k = 3: =Θ instead of asymptotic equivalence ~.",
+     "affected_theorems": [
+      "Erdos142.erdos_142.variants.three"
+     ]
+    }
+   ],
+   "denominator": "out_sorry",
+   "confidence": "high",
+   "notes": "All affected statements contain answer(sorry)."
+  },
+  {
+   "number": 5604,
+   "declarations": [
+    {
+     "declaration": "Green3.green_3",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": false,
+     "error": "no_error",
+     "what_is_wrong": "Nothing wrong in the old statement; the PR only fills answer(sorry) with answer(True) and marks it solved after Franchi-Gowers-Yip.",
+     "affected_theorems": [
+      "Green3.green_3"
+     ]
+    }
+   ],
+   "denominator": "out_no_meaning_change",
+   "confidence": "high",
+   "notes": "Status/answer resolution only. If filling the answer counts as a change, the item is out_sorry instead."
+  },
+  {
+   "number": 5815,
+   "declarations": [
+    {
+     "declaration": "Erdos1175.erdos_1175.variants.shelah_consistency",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": false,
+     "error": "no_error",
+     "what_is_wrong": "The old form answer(sorry) ↔ ¬P only negates the new answer(sorry) ↔ P, so it asks the same question. The real issue was the 'research solved' tag and a docstring that claimed a consistency result, which the statement cannot express.",
+     "affected_theorems": [
+      "Erdos1175.erdos_1175.variants.shelah_consistency"
+     ]
+    }
+   ],
+   "denominator": "out_no_meaning_change",
+   "confidence": "medium",
+   "notes": "Renamed to erdos_1175.variants.aleph_one and recategorized as open. If the negation is counted as a meaning change, use out_sorry."
+  },
+  {
+   "number": 6489,
+   "declarations": [
+    {
+     "declaration": "Erdos367.erdos_367.variants.higher_full_parts",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": true,
+     "error": "false",
+     "what_is_wrong": "With ∀ ε > 0 the right-hand side is false: B r m ∣ m, so the product is at most about n^k. For k = 2 and ε = 1 the ratio is bounded (≤ ~2), so the limsup is not ⊤; answer(False) settles it trivially.",
+     "affected_theorems": [
+      "Erdos367.erdos_367.variants.higher_full_parts"
+     ]
+    }
+   ],
+   "denominator": "out_sorry",
+   "confidence": "high",
+   "notes": "The inner proposition is false; it sits inside answer(sorry) ↔ ..."
+  },
+  {
+   "number": 5567,
+   "declarations": [
+    {
+     "declaration": "OeisA100475.conjecture",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": true,
+     "error": "trivial",
+     "what_is_wrong": "answer(sorry) sits under the binder x, so the answer is a separate Prop for each x (e.g. answer(IsUltimatelyPeriodic (aStartAt x))), which makes the statement trivial. Also x = 0 is allowed, and aStartAt 0 is constantly 0, a degenerate loop.",
+     "affected_theorems": [
+      "OeisA100475.conjecture"
+     ]
+    }
+   ],
+   "denominator": "out_sorry",
+   "confidence": "high",
+   "notes": "The new version is existential with 0 < x."
+  },
+  {
+   "number": 5772,
+   "declarations": [
+    {
+     "declaration": "Erdos855.erdos_855",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": true,
+     "error": "too_weak",
+     "what_is_wrong": "∀ᶠ x, ∀ᶠ y lets the threshold for y depend on x, which is weaker than one uniform threshold N for both x, y ≥ N (atTop ×ˢ atTop).",
+     "affected_theorems": [
+      "Erdos855.erdos_855"
+     ]
+    }
+   ],
+   "denominator": "out_sorry",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "number": 5747,
+   "declarations": [
+    {
+     "declaration": "OeisA87455.SatisfiesBenford",
+     "kind": "definition",
+     "old_statement_has_sorry": null,
+     "meaning_changes": true,
+     "error": "wrong_definition",
+     "what_is_wrong": "It requires only the first-digit frequencies log10(1+1/d). Benford's law (Berger-Hill) asks for the full significand distribution, P(S ≤ t) = log10 t for t in [1,10), which is strictly stronger.",
+     "affected_theorems": [
+      "OeisA87455.conjecture"
+     ]
+    }
+   ],
+   "denominator": "out_sorry",
+   "confidence": "high",
+   "notes": "conjecture is answer(sorry) ↔ SatisfiesBenford a. leadingDigit is removed and replaced by significand."
+  },
+  {
+   "number": 5830,
+   "declarations": [
+    {
+     "declaration": "Erdos700.erdos_700.parts.i",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": true,
+     "error": "trivial",
+     "what_is_wrong": "n and its hypotheses are bound before answer(sorry), so answer(f n = n / P n) proves the statement for every n without characterizing anything.",
+     "affected_theorems": [
+      "Erdos700.erdos_700.parts.i"
+     ]
+    }
+   ],
+   "denominator": "out_sorry",
+   "confidence": "high",
+   "notes": "The new version is a set equality with answer(sorry)."
+  },
+  {
+   "number": 5523,
+   "declarations": [
+    {
+     "declaration": "Mathoverflow31809.mathoverflow_31809",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": true,
+     "error": "unknown_status",
+     "what_is_wrong": "Right-hand side asserts every pretriangulated category is triangulated, the negation of the docstring's existence question; only the polarity of the expected answer is flipped.",
+     "affected_theorems": [
+      "Mathoverflow31809.mathoverflow_31809"
+     ]
+    }
+   ],
+   "denominator": "out_sorry",
+   "confidence": "high",
+   "notes": "Polarity flip under answer(sorry); no error class fits well, chose unknown_status."
+  },
+  {
+   "number": 1222,
+   "declarations": [
+    {
+     "declaration": "Erdos695.erdos_695.variant.upperBound",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": true,
+     "error": "trivial",
+     "what_is_wrong": "At k=0 the bound reads q 0 ≤ exp(0 * ...) = 1, impossible for a prime, so the existential is trivially false and answer(False) works for a trivial reason.",
+     "affected_theorems": [
+      "Erdos695.erdos_695.variant.upperBound"
+     ]
+    }
+   ],
+   "denominator": "out_sorry",
+   "confidence": "high",
+   "notes": "Inner proposition trivially false (k=0 indexing)."
+  },
+  {
+   "number": 5794,
+   "declarations": [
+    {
+     "declaration": "Erdos409.erdos_409.parts.iii",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": true,
+     "error": "trivial",
+     "what_is_wrong": "Takes α and hα as hypotheses and concludes α = answer(sorry); closed by answer(α), and vacuous when the set has no density.",
+     "affected_theorems": [
+      "Erdos409.erdos_409.parts.iii"
+     ]
+    },
+    {
+     "declaration": "Erdos409.erdos_409.variants.sigma",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": true,
+     "error": "too_strong",
+     "what_is_wrong": "Without a termination hypothesis, IsLeast forces the σ(n)-1 iteration to reach a prime for every n>1, an open claim not asked by the source.",
+     "affected_theorems": [
+      "Erdos409.erdos_409.variants.sigma"
+     ]
+    }
+   ],
+   "denominator": "out_sorry",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "number": 5788,
+   "declarations": [
+    {
+     "declaration": "Erdos486.erdos_486",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": true,
+     "error": "trivial",
+     "what_is_wrong": "Forbidding residues for n=0 (ZMod 0 = ℤ) lets X 0 make B an arbitrary set with no log density, and n ≥ m is not exempted, so the answer is trivially negative.",
+     "affected_theorems": [
+      "Erdos486.erdos_486"
+     ]
+    }
+   ],
+   "denominator": "out_sorry",
+   "confidence": "high",
+   "notes": "Inner statement trivially false; error could also be read as 'false'."
+  },
+  {
+   "number": 5822,
+   "declarations": [
+    {
+     "declaration": "Erdos1047.erdos_1047.variants.max_non_convex_components",
+     "kind": "theorem",
+     "old_statement_has_sorry": true,
+     "meaning_changes": true,
+     "error": "unknown_status",
+     "what_is_wrong": "Extra conjunct requiring component count = number of roots (and closed sublevel set) restricts the polynomials considered; e.g. z^2-1 at level 9/8 has a non-convex single component but is excluded, changing the maximum.",
+     "affected_theorems": [
+      "Erdos1047.erdos_1047.variants.max_non_convex_components"
+     ]
+    }
+   ],
+   "denominator": "out_sorry",
+   "confidence": "high",
+   "notes": "Also switched sublevelSet to strictSublevelSet."
+  },
+  {
+   "number": 6488,
+   "declarations": [
+    {
+     "declaration": "Erdos1108.FactorialSums",
+     "kind": "definition",
+     "old_statement_has_sorry": null,
+     "meaning_changes": true,
+     "error": "wrong_definition",
+     "what_is_wrong": "Allows index 0 so 0! and 1! both count, giving 4 = 0!+1!+2! and n!+4 which are not sums of distinct factorials.",
+     "affected_theorems": [
+      "Erdos1108.erdos_1108.parts.i",
+      "Erdos1108.erdos_1108.parts.ii"
+     ]
+    }
+   ],
+   "denominator": "out_sorry",
+   "confidence": "high",
+   "notes": "IsPowerful replaced by Nat.Powerful, presumably equivalent; both theorems use answer(sorry)."
+  },
+  {
+   "number": 6500,
+   "declarations": [
+    {
+     "declaration": "Erdos868.ncard_add_repr",
+     "kind": "definition",
+     "old_statement_has_sorry": null,
+     "meaning_changes": true,
+     "error": "wrong_definition",
+     "what_is_wrong": "Counts ordered tuples, about twice the sources' unordered representation function r(n) (e.g. {1,2},2,3 gives 2 instead of 1).",
+     "affected_theorems": [
+      "Erdos868.erdos_868.parts.i",
+      "Erdos868.erdos_868.parts.ii",
+      "Erdos868.erdos_868.variants.fixed_ε"
+     ]
+    },
+    {
+     "declaration": "Erdos868.erdos_868.variants.fixed_ε",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "too_strong",
+     "what_is_wrong": "With ordered counts the hypothesis only gives r(n) > (1/2)(log 4/3)^{-1} log n, below the Erdős–Nathanson threshold, and it uses the endpoint constant rather than c > (log 4/3)^{-1}; so it claims more than was proved and may be false.",
+     "affected_theorems": [
+      "Erdos868.erdos_868.variants.fixed_ε"
+     ]
+    }
+   ],
+   "denominator": "in",
+   "confidence": "medium",
+   "notes": "parts.i and parts.ii are equivalent under either count (r ≤ F ≤ 2r); only fixed_ε meaningfully changes. Not shown false."
+  },
+  {
+   "number": 342,
+   "declarations": [
+    {
+     "declaration": "erdos_143.parts.ii",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "false",
+     "what_is_wrong": "The old conclusion ignores A and asserts convergence of ∑_{x<n} 1/(x log x) over all naturals x, which diverges (terms x=0,1 are 0; ∑_{n≥2} 1/(n log n) = ∞), so it is false for any well-separated A, e.g. A = ∅.",
+     "affected_theorems": [
+      "erdos_143.parts.ii"
+     ]
+    }
+   ],
+   "denominator": "in",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "number": 5482,
+   "declarations": [
+    {
+     "declaration": "Erdos264.erdos_264.variants.ko_tao_neg",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "too_weak",
+     "what_is_wrong": "h₄ uses Real liminf, which is 0 (junk) when a n^2 ∑_{k>n} 1/a_k^2 tends to infinity or is not bounded above cofinally, so such sequences are excluded by the hypothesis; the theorem covers fewer sequences than intended.",
+     "affected_theorems": [
+      "Erdos264.erdos_264.variants.ko_tao_neg"
+     ]
+    }
+   ],
+   "denominator": "in",
+   "confidence": "medium",
+   "notes": "Old hypothesis stronger than eventual lower bound; result weaker but not trivially true."
+  },
+  {
+   "number": 1353,
+   "declarations": [
+    {
+     "declaration": "Erdos137.erdos_137.multiple_powerful_factors",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "trivial",
+     "what_is_wrong": "Quantifier order ∀ m k ∃ n₀: for fixed m, n can depend on m, and then primes in ((m+n)/2, m+n] (Bertrand/Chebyshev, more than k of them for large n) divide the product exactly once, so the claim follows from the prime number distribution, not the intended uniform-in-m conjecture.",
+     "affected_theorems": [
+      "Erdos137.erdos_137.multiple_powerful_factors"
+     ]
+    }
+   ],
+   "denominator": "in",
+   "confidence": "medium",
+   "notes": "Could be labelled too_weak instead of trivial; old is provable by elementary prime counting."
+  },
+  {
+   "number": 561,
+   "declarations": [
+    {
+     "declaration": "union_closed",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "false",
+     "what_is_wrong": "With n empty (e.g. Empty) and A = ∅: A is union-closed and ≠ {∅}, but ∃ i : n is impossible, so the conclusion fails.",
+     "affected_theorems": [
+      "union_closed"
+     ]
+    },
+    {
+     "declaration": "union_closed.variants.yu",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "false",
+     "what_is_wrong": "With n empty (e.g. Empty) and A = ∅: A is union-closed and ≠ {∅}, but ∃ i : n is impossible, so the conclusion fails.",
+     "affected_theorems": [
+      "union_closed.variants.yu"
+     ]
+    },
+    {
+     "declaration": "union_closed.variants.univ_card",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "false",
+     "what_is_wrong": "With n empty (e.g. Empty) and A = ∅: A is union-closed and ≠ {∅}, but ∃ i : n is impossible, so the conclusion fails.",
+     "affected_theorems": [
+      "union_closed.variants.univ_card"
+     ]
+    },
+    {
+     "declaration": "union_closed.variants.family_card",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "false",
+     "what_is_wrong": "With n empty (e.g. Empty) and A = ∅: A is union-closed and ≠ {∅}, but ∃ i : n is impossible, so the conclusion fails.",
+     "affected_theorems": [
+      "union_closed.variants.family_card"
+     ]
+    }
+   ],
+   "denominator": "in",
+   "confidence": "high",
+   "notes": "Fix adds [Nonempty n] to all four theorems."
+  },
+  {
+   "number": 5505,
+   "declarations": [
+    {
+     "declaration": "Erdos694.erdos_694",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "trivial",
+     "what_is_wrong": "Hypothesis ∀ n, IsGreatest (totient⁻¹' {n}) (fmax n) is unsatisfiable (e.g. n = 3 has no totient preimage), so the theorem holds vacuously. Also the identity for all x fails at x=1 (2 vs log log 1 = 0), fixed by ∀ᶠ.",
+     "affected_theorems": [
+      "Erdos694.erdos_694"
+     ]
+    }
+   ],
+   "denominator": "in",
+   "confidence": "high",
+   "notes": "Second issue (x=1) would make it false if hypotheses were satisfiable; as written it is vacuous."
+  },
+  {
+   "number": 1154,
+   "declarations": [
+    {
+     "declaration": "Erdos1003.erdos_1003.variants.eps87",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "false",
+     "what_is_wrong": "For negative x (e.g. x = -1) the set is empty, ncard = 0, but the right side x/exp(...) is negative, so 0 ≤ negative fails for every c.",
+     "affected_theorems": [
+      "Erdos1003.erdos_1003.variants.eps87"
+     ]
+    }
+   ],
+   "denominator": "in",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "number": 5818,
+   "declarations": [
+    {
+     "declaration": "Erdos1085.erdos_1085.variants.upper_lower_d5_odd",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "too_weak",
+     "what_is_wrong": "Upper conjunct used coefficient (p-1)/p instead of (p-1)/(2p), p=⌊d/2⌋, making the upper bound weaker than intended (weaker than the trivial C(n,2) bound for large n).",
+     "affected_theorems": [
+      "Erdos1085.erdos_1085.variants.upper_lower_d5_odd"
+     ]
+    }
+   ],
+   "denominator": "in",
+   "confidence": "high",
+   "notes": "The lower conjunct is unchanged; the whole statement is weaker than the Erdős–Pach result."
+  },
+  {
+   "number": 5835,
+   "declarations": [
+    {
+     "declaration": "HardyLittlewood.FirstHardyLittlewoodConjectureFor",
+     "kind": "definition",
+     "old_statement_has_sorry": null,
+     "meaning_changes": true,
+     "error": "wrong_definition",
+     "what_is_wrong": "Old predicate states only a one-sided big-O bound π_P = O(C_P ∫ dt/log^{k+1} t) instead of the asymptotic ∼, and does not require m 0 = 0 or distinct offsets; at m = ![0,1,1] the tsum is junk 1 and the bound π₂(n)=O(n/log³n) is (conjecturally) false.",
+     "affected_theorems": [
+      "HardyLittlewood.first_hardy_littlewood_conjecture",
+      "HardyLittlewood.not_first_and_secondHardyLittlewoodConjecture"
+     ]
+    },
+    {
+     "declaration": "HardyLittlewood.first_hardy_littlewood_conjecture",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "false",
+     "what_is_wrong": "For non-injective m such as ![0,1,1], C is the junk value of a divergent ∏' and the claimed O-bound on twin-prime-type counts is false (contradicts the conjecture); for distinct admissible offsets the O-bound is a known sieve upper bound, so too weak.",
+     "affected_theorems": [
+      "HardyLittlewood.first_hardy_littlewood_conjecture"
+     ]
+    }
+   ],
+   "denominator": "in",
+   "confidence": "medium",
+   "notes": "Mixed: per PR, non-injective m (e.g. ![0,1,1]) gives junk C=1 and a bound contradicting the conjecture (false); for distinct admissible offsets the O-bound is a known sieve result (too weak). Richards theorem also affected via the definition."
+  },
+  {
+   "number": 5785,
+   "declarations": [
+    {
+     "declaration": "Erdos429.erdos_429",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "trivial",
+     "what_is_wrong": "Shift n quantified over ℕ instead of ℤ; with answer(False), finding an admissible sparse A with no nonnegative shift into the primes is easy, e.g. A = {p+1 : p in a sparse set of primes} so that negative shift -1 works but no n ≥ 0 does.",
+     "affected_theorems": [
+      "Erdos429.erdos_429"
+     ]
+    }
+   ],
+   "denominator": "in",
+   "confidence": "medium",
+   "notes": "answer(False) is fixed, not sorry. Could be labelled too_weak instead of trivial; PR calls it trivially true."
+  },
+  {
+   "number": 5741,
+   "declarations": [
+    {
+     "declaration": "MeanValueProblem.mean_value_problem_of_real_roots",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "too_strong",
+     "what_is_wrong": "Real-roots hypothesis is placed on roots of p rather than on p(X+z)-p(z), yet conclusion claimed at every z; e.g. p = X^3 - X has real roots but violates Tischler's condition at z = 2i, so the bound is asserted beyond what is proven.",
+     "affected_theorems": [
+      "MeanValueProblem.mean_value_problem_of_real_roots"
+     ]
+    },
+    {
+     "declaration": "MeanValueProblem.mean_value_problem_of_roots_same_norm",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "too_strong",
+     "what_is_wrong": "Equal-norm hypothesis is placed on roots of p rather than on nonzero roots of p(X+z)-p(z); conclusion claimed for all z beyond Tischler's result.",
+     "affected_theorems": [
+      "MeanValueProblem.mean_value_problem_of_roots_same_norm"
+     ]
+    }
+   ],
+   "denominator": "in",
+   "confidence": "medium",
+   "notes": "Not shown false; a concrete counterexample to the conclusion (e.g. X^3 - X at z=2i) would make it 'false'; also the new same-norm hypothesis is not a weakening, so old/new are incomparable."
+  },
+  {
+   "number": 5723,
+   "declarations": [
+    {
+     "declaration": "RegularPrimes.isRegularPrime_iff_Bernoulli",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "false",
+     "what_is_wrong": "bernoulli' k = 0 for odd k ≥ 3, so p ∣ (bernoulli' 3).num for every p; for p = 7 (regular) the RHS fails at k = 3, so the iff is false.",
+     "affected_theorems": [
+      "RegularPrimes.isRegularPrime_iff_Bernoulli"
+     ]
+    }
+   ],
+   "denominator": "in",
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "number": 5509,
+   "declarations": [
+    {
+     "declaration": "Mersenne.new_mersenne_conjecture_of_prime",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "trivial",
+     "what_is_wrong": "Premise ∀ p prime, NewMersenneConjectureStatement p is impossible because it fails at p = 2 (mersenne 2 = 3 prime, 2 = 2^0+1, but no Wagstaff prime), so the implication is vacuously true.",
+     "affected_theorems": [
+      "Mersenne.new_mersenne_conjecture_of_prime"
+     ]
+    }
+   ],
+   "denominator": "in",
+   "confidence": "high",
+   "notes": "Old theorem had a proof (not sorry in statement)."
+  },
+  {
+   "number": 1241,
+   "declarations": [
+    {
+     "declaration": "Erdos358.intervalRepresentations",
+     "kind": "definition",
+     "old_statement_has_sorry": null,
+     "meaning_changes": true,
+     "error": "wrong_definition",
+     "what_is_wrong": "Allows u = 0 (and v = 0), so the 0-index term is counted; with A 0 = 0 (e.g. A = id) every representation (1,v) is duplicated by (0,v).",
+     "affected_theorems": [
+      "Erdos358.f_id",
+      "Erdos358.erdos_358.parts.i",
+      "Erdos358.erdos_358.parts.ii",
+      "Erdos358.erdos_358.variants.prime_set",
+      "Erdos358.erdos_358.variants.prime_set_density_representation"
+     ]
+    },
+    {
+     "declaration": "Erdos358.intervalRepresentationsNonTrivial",
+     "kind": "definition",
+     "old_statement_has_sorry": null,
+     "meaning_changes": true,
+     "error": "wrong_definition",
+     "what_is_wrong": "Allows u = 0, so with A 0 = 0 extra representations (0,v) are counted.",
+     "affected_theorems": [
+      "Erdos358.erdos_358.variants.one_le"
+     ]
+    },
+    {
+     "declaration": "Erdos358.f_id",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "false",
+     "what_is_wrong": "With A = id, n = 1 has representations (1,1) and (0,1), so f id 1 = 2 but 1 has one odd divisor.",
+     "affected_theorems": [
+      "Erdos358.f_id"
+     ]
+    }
+   ],
+   "denominator": "in",
+   "confidence": "medium",
+   "notes": "For prime-set variants, new u>0 excludes index 0 (prime 2) via Nat.nth, so meaning changes there too, arguably in the wrong direction. parts.i/ii have answer(sorry)."
+  },
+  {
+   "number": 5776,
+   "declarations": [
+    {
+     "declaration": "Erdos60.erdos_60.variants.he_ma_yang",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "too_strong",
+     "what_is_wrong": "Hypothesis Even q claims the He–Ma–Yang bound for all even q, but it is only proven for q = 2^k (where ex equals q(q+1)^2/2); for other even q the claim is unproven.",
+     "affected_theorems": [
+      "Erdos60.erdos_60.variants.he_ma_yang"
+     ]
+    }
+   ],
+   "denominator": "in",
+   "confidence": "medium",
+   "notes": "Also needs large q; not shown false."
+  },
+  {
+   "number": 5452,
+   "declarations": [
+    {
+     "declaration": "falconer_conjecture",
+     "kind": "theorem",
+     "old_statement_has_sorry": false,
+     "meaning_changes": true,
+     "error": "false",
+     "what_is_wrong": "Quantifies over all d including d = 1: the base-7 Cantor set with digits {0,1,2} is compact with dim_H = log3/log7 > 1/2 but its difference/distance set is Lebesgue-null, so the conclusion fails.",
+     "affected_theorems": [
+      "falconer_conjecture"
+     ]
+    }
+   ],
+   "denominator": "in",
+   "confidence": "high",
+   "notes": "Fix adds hypothesis 2 ≤ d. Declaration is at top level (no namespace in file)."
+  }
+ ]
+}

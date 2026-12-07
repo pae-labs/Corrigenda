@@ -1,6 +1,6 @@
 # Codex 初标：抽查表（42 条抽查清单）
 
-> **Status (2026-12-07):** Hand-check verdicts have **not** been recorded yet (tracked in [#179](https://github.com/pae-labs/Refuto/issues/179)). This file freezes the 42-item spot-check sample drawn before any audit certificate was opened: all 11 items marked `out_no_meaning_change`, the first 15 `out_sorry` items by hash rank, the first 15 `in` items by hash rank, and both items without an auditable theorem (`5452` and `5760`, where `5760` appears in two sections, giving 42 distinct items).
+> **Status (2026-12-07):** A second model has relabelled all 42 items blind and the differences are ruled in section 5. **No human verdicts have been recorded yet** (tracked in [#179](https://github.com/pae-labs/Refuto/issues/179)). This file freezes the 42-item spot-check sample drawn before any audit certificate was opened: all 11 items marked `out_no_meaning_change`, the first 15 `out_sorry` items by hash rank, the first 15 `in` items by hash rank, and both items without an auditable theorem (`5452` and `5760`, where `5760` appears in two sections, giving 42 distinct items).
 
 标签在 `labels/out/<n>.json`，材料在 `labels/pr/<n>/`。
 
@@ -67,3 +67,37 @@
 |---|---|---|---|---|
 | [5452](https://github.com/google-deepmind/formal-conjectures/pull/5452) | main | in | fix(Wikipedia/Falconer): falconer_conjecture is false at d = 1 | falconer_conjecture: false, The old statement omits `2 ≤ d` and falsely asserts the conclusion in dimension one. The compact base-7 Cantor set E with allowed digits {0, 1, 2} has Hausdorff dimension log(3)/log(7) > 1/2, but its distance set has Lebesgue measure zero because E − E is covered, for every n, by 5^n intervals of length (2/3)·7^(-n), and absolute value preserves nullity. |
 | [5760](https://github.com/google-deepmind/formal-conjectures/pull/5760) | main | out_no_meaning_change | fix(GreensOpenProblems/45): state Green's tenfold covering question |  |
+
+## 5. 第二个模型的盲标与裁定（2026-12-07，不是人工核对）
+
+Claude（`claude-opus-5-5`，high effort）按同一份 `prompt.md`，只读 `labels/pr/<n>/` 和 formal-conjectures 仓库，为这 42 条各写了一份标签，存在 `labels/review-relabel.json`。它没有打开 `labels/out/`、本文件或任何审计结果，会话里记录的每次工具调用都核对过。比较三个字段：分母；每个改变含义的声明的错误类别；受影响定理的集合。不一致的条目由主代理对照 PR 逐条裁定。另有一轮是同一模型看着原标签逐条核对，42 条全判一致；那一轮不盲，只作参考。
+
+| 盲标与原标签比较 | 一致 |
+|---|---:|
+| 三个字段全一致 | 29 / 42 |
+| 分母类别 | 39 / 42 |
+| 是否计入分母（`in` 或 out） | 41 / 42 |
+| 错误类别 | 31 / 42 |
+| 受影响定理 | 37 / 42 |
+
+裁定后，原标签成立 39 条（其中 29 条与盲标完全一致），两种读法都说得通的 2 条（5567、5772），有误 1 条（5604，分母子类）。42 条是否计入分母全部维持原标签，所以 144 条分母不变。
+
+裁定按 formal-conjectures 的默认构建读 `answer(sorry)`：命题型占位默认展开为 `True`（`FormalConjecturesUtil/Answer.lean`），所以 `answer(sorry) ↔ R` 断言 `R`。原标签一直这样读。盲标在 5815、5523、1222、5788 把占位当作没有答案的问题，分歧主要来自这种读法上的差异。
+
+三个字段全一致的 29 条：566、5555、5557、5565、5566、5568、5574、5760、5836、5951、5452、5842、5810、6489、5747、5830、5794、5822、6488、342、5482、561、5505、1154、5818、5785、5723、5509、5776。
+
+| PR | 不一致的字段 | 原标签 | 盲标 | 裁定 |
+|---|---|---|---|---|
+| 54 | 分母、错误类别、受影响定理 | `out_no_meaning_change` | `in`，三条定理 `unknown_status`，低信心 | **原标签。** 在 ℝⁿ × ℝ² 上令 F(x, y) = f(x)：F 是 C¹，梯度是 (∇f(x), 0)，两个值域都不变。所以 n + 2 维的新命题推出 n 维的旧命题，新旧等价 |
+| 5604 | 分母 | `out_sorry`，`green_3` 含义改变、`no_error` | `out_no_meaning_change` | **盲标。** 默认构建下旧的 `answer(sorry)` 就是 `True`，新旧命题相同，原标签自己也记为 `no_error`。两者都在分母外 |
+| 5815 | 分母、错误类别 | `out_sorry`，`too_strong` | `out_no_meaning_change` | **原标签。** 旧命题标为 solved，默认构建下断言 ¬P，即存在 ℵ₁ 色数、且所有无三角形子图色数都小于 ℵ₁ 的图；Shelah 只证明了这与 ZFC 相容 |
+| 5567 | 错误类别 | `false` | `trivial` | **两种读法都成立。** `answer(sorry)` 在 x 的约束之下，答案可以随 x 取（`trivial`，原标签对 5830 的同类写法就是这样标的）；按默认的 `True` 读，它断言每个 x ≠ 1 都会进入循环，而大起点的轨道严格递增（`false`）。两种读法下都是 `out_sorry` |
+| 5772 | 错误类别 | `unknown_status` | `too_weak` | **两种读法都成立。** 新命题推出旧命题，但旧命题真假未知，而 `too_weak` 要求命题为真 |
+| 5523 | 错误类别 | `false` | `unknown_status` | **原标签。** 旧右边断言所有 pretriangulated 范畴都是 triangulated；Chen、Liu、Lu、Zhang（[arXiv:2608.09777](https://arxiv.org/abs/2608.09777)）构造了不满足 TR4 的反例 |
+| 1222 | 错误类别 | `false` | `trivial` | **原标签。** k = 0 时上界是 exp 0 = 1，小于素数 q 0，所以旧右边为假，PR 也称之为反例。`trivial` 指命题因平凡原因为真 |
+| 5788 | 错误类别 | `false` | `trivial` | **原标签。** 理由同上：模 0 的 X 0 让 B 可以是任意集合，原标签给出的 S 没有对数密度，所以旧右边为假 |
+| 1353 | 错误类别 | `too_weak` | `trivial` | **原标签。** 旧命题要靠素数计数（素数定理或 Chebyshev 型估计）才能推出，不属于 `prompt.md` 说的平凡情形（空前提、0 或空集作见证、恒真谓词） |
+| 6500 | 受影响定理 | `variants.fixed_ε` | 另加 `parts.i`、`parts.ii` | **原标签。** r ≤ F ≤ 2r，`parts.i` 和 `parts.ii` 在两种计数下等价；盲标的备注也这么写 |
+| 5835 | 错误类别 | 只列定义 `FirstHardyLittlewoodConjectureFor` | 另把定理 `first_hardy_littlewood_conjecture` 列为 `false` | **原标签。** 该定理的文本没有改，已在受影响定理里；重复偏移的例子只与猜想中的渐近式冲突，不能说明它为假 |
+| 5741 | 错误类别 | `mean_value_problem_of_roots_same_norm`：`unknown_status` | `too_strong` | **原标签。** 新旧假设互不包含，盲标的备注也这么写 |
+| 1241 | 受影响定理 | `parts.ii`、`f_id` | 另加 `parts.i`、`variants.one_le`、`variants.prime_set`、`variants.prime_set_density_representation` | **原标签。** 去掉下标 0 后，每个 n 最多少一种表示；原标签的备注说明了这几条在新旧定义下等价。盲标列的是用到该定义的定理，而不是含义改变的定理 |

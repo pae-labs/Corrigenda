@@ -58,7 +58,8 @@ Environment overrides:
 | `labels/prompt.md` | Prompt used to write each blind label from its pull request alone |
 | `labels/out/<number>.json` | The 220 blind labels |
 | `labels/pr/<number>/` | The pull request material each label read (`item.json`, `pr.json`, `full.diff`) |
-| `labels/review.md` | Frozen 42-item spot-check sample (human per-label verdicts pending) |
+| `labels/review.md` | Frozen 42-item spot-check sample, with a blind relabel by a second model and the ruling on each difference (human per-label verdicts pending) |
+| `labels/review-relabel.json` | The second model's blind labels of the 42 sampled items, in the format of `labels/out/` |
 | `archive/` | Original provenance scripts from the 2026-12-03/06 freeze (`lock.py`, `select.py`, `build.sh`, `build_after.sh`, `run_label.sh`) |
 | `src/corrigenda/` | Typed Typer + Pydantic CLI and workspace builder |
 | `SHA256SUMS` | SHA-256 checksums of all frozen dataset files and archived scripts |
