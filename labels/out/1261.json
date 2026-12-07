@@ -1,0 +1,19 @@
+{
+ "number": 1261,
+ "declarations": [
+  {
+   "declaration": "Erdos20.erdos_20",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old bound includes n = 0. Taking n = 0 and k = 1 gives f 0 1 = 1 and (c 1)^0 = 1 for every choice of c, so the bound requires 1 < 1.",
+   "affected_theorems": [
+    "Erdos20.erdos_20"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR adds f_0_1, which proves the threshold used in the counterexample. The old sorry occurs in the proof body."
+}

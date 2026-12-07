@@ -1,0 +1,22 @@
+{
+ "number": 5784,
+ "declarations": [
+  {
+   "declaration": "Erdos830.A",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "Lean evaluates `1 / 2` pointwise in ℕ before casting to ℝ, so the old `A x` is zero for every `x`. At `x = 284`, the count should include the amicable pair `(220, 284)`.",
+   "affected_theorems": [
+    "Erdos830.erdos_830.parts.ii",
+    "Erdos830.erdos_830.variants.erdos",
+    "Erdos830.erdos_830.variants.pomerance",
+    "Erdos830.erdos_830.variants.pomerance_stronger"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "With A identically zero, the growth assertion on the right of the equivalence in parts.ii is impossible because real powers of eventually positive x are positive. The three variants reduce to trivial bounds on zero, with o identically zero as a witness in pomerance_stronger. Only parts.ii has sorry in its old statement."
+}

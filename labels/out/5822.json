@@ -1,0 +1,19 @@
+{
+ "number": 5822,
+ "declarations": [
+  {
+   "declaration": "Erdos1047.erdos_1047.variants.max_non_convex_components",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old statement maximized over closed sublevel sets |f(z)| ≤ c and required the number of connected components to equal the number of distinct roots, whereas Goodman's question ranges over all open sublevel sets |f(z)| < c. For f(z) = z² − 1 and c = 9/8, the open set has a single nonconvex component, and the closed set also has one component, so the old restriction excludes this polynomial and level because f has two distinct roots.",
+   "affected_theorems": [
+    "Erdos1047.erdos_1047.variants.max_non_convex_components"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The edit changes which maximum the theorem asks for. The old statement leaves the claimed value as answer(sorry), so the mismatch does not establish that the old proposition is false."
+}

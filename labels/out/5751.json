@@ -1,0 +1,19 @@
+{
+ "number": 5751,
+ "declarations": [
+  {
+   "declaration": "OeisA38552.odd_of_isA038552",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old theorem asserts that the largest squarefree radicand for an even class number is odd. The intended conjecture compares the largest odd and even absolute values of negative fundamental discriminants when both maxima exist. The odd radicand 5, for example, gives the even discriminant −20.",
+   "affected_theorems": [
+    "OeisA38552.odd_of_isA038552"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR establishes the mismatch with the intended conjecture and leaves the truth of the old assertion unresolved."
+}

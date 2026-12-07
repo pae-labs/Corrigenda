@@ -1,0 +1,19 @@
+{
+ "number": 1160,
+ "declarations": [
+  {
+   "declaration": "Erdos357.erdos_357.variants.infinite_set_sum",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old conclusion uses pointwise natural-number division, so `1 / A i` is zero whenever `A i ≥ 2`. Strict monotonicity gives `A i ≥ i`, so the old series has finite support and is summable automatically, whereas the fix asks for summability of the real reciprocals.",
+   "affected_theorems": [
+    "Erdos357.erdos_357.variants.infinite_set_sum"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old `sorry` occurs only in the proof."
+}

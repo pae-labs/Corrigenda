@@ -1,0 +1,13 @@
+{
+ "number": 5738,
+ "merged": "2026-09-13",
+ "group": "main",
+ "before": "70719bfdee234383f34e84b47e5a09d4e31fe413",
+ "after": "1244a6cdcc92c4a024955fc6838de24c58704d5a",
+ "file": "FormalConjectures/Wikipedia/InscribedSquare.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "5ca254b5de5623c19fd459b2f49e7aafaf3d797f3294f57c4bb6301afef9ea16"
+}

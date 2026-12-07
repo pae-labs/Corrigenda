@@ -1,0 +1,29 @@
+{
+ "number": 5344,
+ "declarations": [
+  {
+   "declaration": "Erdos295.exists_k",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": false,
+   "error": "no_error",
+   "what_is_wrong": "The old existential witness indexes a family of size k + 1. The existence claim is equivalent to the revised statement because an empty family sums to 0 and every positive family size has the form k + 1.",
+   "affected_theorems": []
+  },
+  {
+   "declaration": "Erdos295.k",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old Nat.find minimizes the index of a family of k + 1 terms, so it returns one less than the minimum number of unit fractions. For N = 1, the single term 1/1 already sums to 1, so the old k 1 is 0 and the intended value is 1.",
+   "affected_theorems": [
+    "Erdos295.erdos_295",
+    "Erdos295.erdos_295.variants.erdos_straus"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "Both downstream theorems are counted through their use of the changed definition. Their asymptotic claims remain equivalent because a unit shift preserves divergence to infinity and can be absorbed into the constants of the eventual bounds. The Erdős–Straus variant has sorry only in its proof."
+}

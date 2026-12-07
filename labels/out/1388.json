@@ -1,0 +1,19 @@
+{
+ "number": 1388,
+ "declarations": [
+  {
+   "declaration": "Erdos85.erdos_85",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The universal inequality fails at n = 3, since f(3) = 3 and f(4) = 2. The triangle has minimum degree 2 and no C₄, the four-vertex star has minimum degree 1 and no C₄, and every four-vertex graph of minimum degree at least 2 is K₄ with at most a matching deleted and therefore contains a C₄.",
+   "affected_theorems": [
+    "Erdos85.erdos_85"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The fix asks whether the inequality holds for all sufficiently large n. The counterexample refutes the old proposition on the left of the biconditional. The old theorem type contains answer(sorry) on the right."
+}

@@ -1,0 +1,19 @@
+{
+ "number": 5733,
+ "declarations": [
+  {
+   "declaration": "WrittenOnTheWallII.GraphConjecture34.conjecture34",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "For the center set and the maximum-degree set, the old bound averaged each vertex's minimum distance to the set, including zero terms, whereas the intended bound averages all nonzero distances over ordered pairs from the set to the vertex set. On the PR's 39-vertex tree, the old bound is ceil(420/39) = 11 and holds, while the intended bound is ceil(420/38) = 12 and exceeds the longest induced path's 11 vertices.",
+   "affected_theorems": [
+    "WrittenOnTheWallII.GraphConjecture34.conjecture34"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The normal library build elaborates the old answer(sorry) as True. The old universal inequality also fails: add a fourth pendant leaf to the PR tree's left hub and attach a perfect binary tree of depth three by one edge to the original binary root. This 55-vertex tree has the same unique center and maximum-degree vertex and still has longest induced path order 11, but the old bound is ceil(614/55) = 12. The old source statement explicitly contains answer(sorry), so it is excluded from the denominator."
+}

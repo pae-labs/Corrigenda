@@ -1,0 +1,19 @@
+{
+ "number": 5768,
+ "declarations": [
+  {
+   "declaration": "Erdos888.erdos_888.variants.semiprimes",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old statement bounds the maximum cardinality below by an unspecified positive constant times n log log n / log n. A sequence equal to half that benchmark satisfies the old bound and fails the intended lower bound with a coefficient tending to 1.",
+   "affected_theorems": [
+    "Erdos888.erdos_888.variants.semiprimes"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old version's `sorry` occurs only in the proof body."
+}

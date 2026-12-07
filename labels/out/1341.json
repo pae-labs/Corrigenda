@@ -1,0 +1,19 @@
+{
+ "number": 1341,
+ "declarations": [
+  {
+   "declaration": "Erdos108.erdos_108",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old hypothesis is χ(G) ≤ f and permits an empty vertex type. At r = 4 and k = 2, the graph on the empty type has χ(G) = 0, so it qualifies for every natural f but has no subgraph with chromatic number at least 2.",
+   "affected_theorems": [
+    "Erdos108.erdos_108"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The counterexample concerns the proposition on the left of ↔, whose right side is answer(sorry). For every nonempty vertex type, the old left side is vacuously true with f = 0. The fix also moves the quantifier over vertex types inside the proposition, so one threshold must work across types, and restricts k from extended naturals to naturals."
+}

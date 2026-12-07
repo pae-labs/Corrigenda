@@ -1,0 +1,19 @@
+{
+ "number": 5788,
+ "declarations": [
+  {
+   "declaration": "Erdos486.erdos_486",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old avoidance condition tests every modulus, including 0 and n ≥ m, although only 0 < n < m should impose exclusions. Take S to be the union of the natural-number intervals [2^{(2k)!}, 2^{(2k+1)!}) for k ≥ 1, set X 0 to the complement of the image of S in ZMod 0 = ℤ, and set X n empty for n > 0: the old avoidance set is then S, whose logarithmic averages tend to 0 at the starts of those intervals and to 1 at their ends.",
+   "affected_theorems": [
+    "Erdos486.erdos_486"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The counterexample refutes the universal density assertion on the right side of the biconditional. The left side is answer(sorry), so the only affected theorem contains sorry in its type."
+}

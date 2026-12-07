@@ -1,0 +1,19 @@
+{
+ "number": 5786,
+ "declarations": [
+  {
+   "declaration": "Erdos450.erdos_450",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old theorem asks whether a sufficient scale is sublinear, while the problem asks for the least sufficient window threshold. At ε = 1/4, the window (n, 2n) contains n−1 qualifying integers, since each divides itself, so for every sufficiently large n a sufficient scale must have Y(ε,n) > n and cannot satisfy Y(ε,n)/n → 0.",
+   "affected_theorems": [
+    "Erdos450.erdos_450"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The false claim is the existence proposition on the right side of the old equivalence. Its left side is the answer placeholder, which can be filled with False."
+}

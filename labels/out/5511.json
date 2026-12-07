@@ -1,0 +1,41 @@
+{
+ "number": 5511,
+ "declarations": [
+  {
+   "declaration": "Green38.green_38.lower",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old statement allows negative answer sequences, and big-O compares norms. Taking ans(n) = -((C₁ + 1)^n) and c = C₁ + 1 satisfies both conditions because the maximum cardinality is nonnegative and the norms agree.",
+   "affected_theorems": [
+    "Green38.green_38.lower"
+   ]
+  },
+  {
+   "declaration": "Green38.green_38.upper",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old statement allows c = -7, which is below C₂ and satisfies |c^n| = 7^n. Thus ans(n) = 7^n satisfies both conditions by the ambient-space cardinality bound.",
+   "affected_theorems": [
+    "Green38.green_38.upper"
+   ]
+  },
+  {
+   "declaration": "Green38.green_38.variants.best_lower",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old quantifier allows ε = C₁ + 8, making C₁ − ε = -8. At every positive even n, the asserted lower bound is 8^n, which exceeds the ambient-space upper bound 7^n, so the inequality fails arbitrarily far out.",
+   "affected_theorems": [
+    "Green38.green_38.variants.best_lower"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The first two witnesses fill the answer(sorry) placeholders. The old best_lower statement contains no sorry in its type, so it qualifies the item for inclusion."
+}

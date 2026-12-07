@@ -1,0 +1,13 @@
+{
+ "number": 561,
+ "merged": "2025-08-13",
+ "group": "early",
+ "before": "79f765b54634ee966218bf5bdd4b5d789e3eb722",
+ "after": "582258d957b499e330b3719de82c03c371965f03",
+ "file": "FormalConjectures/Wikipedia/UnionClosed.lean",
+ "lean_files": 1,
+ "toolchain": "v4.17.0",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "04edd1d7736883194af3ddb232c337e53d17bc93cfd2140c4f4c4e0d966798b1"
+}

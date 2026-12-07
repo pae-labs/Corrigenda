@@ -1,0 +1,13 @@
+{
+ "number": 5503,
+ "merged": "2026-09-11",
+ "group": "main",
+ "before": "add65a6cddbb7167c8bd880ecd8b4e5454503cd3",
+ "after": "27db7b783d9a61529132c481864ee6b81dd1311b",
+ "file": "FormalConjectures/Wikipedia/Kakeya.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "80ccd59a719f2767156694923e74dcea96baa78e9220c697e1e8dddaeef7bd8f"
+}

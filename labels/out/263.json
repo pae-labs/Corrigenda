@@ -1,0 +1,19 @@
+{
+ "number": 263,
+ "declarations": [
+  {
+   "declaration": "erdos_402.variants.equality",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement omits the hypothesis that the gcd of all elements of A is 1, allowing scaled equality cases outside the three listed families. For A = {2, 4, 6, 8}, every pair has gcd at least 2 and every a satisfies a/4 ≤ 2, so the required strict inequality never holds.",
+   "affected_theorems": [
+    "erdos_402.variants.equality"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The counterexample has four elements, omits 1, and differs from {2, 3, 4, 6}. A reciprocal-LCM set with four elements requires n ≥ 4, so its maximum, lcm(1, …, n), is divisible by 3 and cannot equal 8."
+}

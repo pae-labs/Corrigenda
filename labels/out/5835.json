@@ -1,0 +1,20 @@
+{
+ "number": 5835,
+ "declarations": [
+  {
+   "declaration": "HardyLittlewood.FirstHardyLittlewoodConjectureFor",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The predicate uses `=O`, which for distinct admissible offsets gives only a classical sieve upper bound and leaves the leading constant undetermined. It also allows repeated offsets: `![0, 1, 1]` counts twin primes, but the Euler product diverges and Lean's `∏'` defaults to `1`, so the predicate asserts an O(n / (log n)^3) bound that is incompatible with the intended twin-prime asymptotic.",
+   "affected_theorems": [
+    "HardyLittlewood.first_hardy_littlewood_conjecture",
+    "HardyLittlewood.not_first_and_secondHardyLittlewoodConjecture"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "Both affected theorem types use the changed predicate and contain no `sorry`. The repeated-offset example shows a conflict with the conjectured twin-prime asymptotic, so that example alone does not establish unconditional falsity."
+}

@@ -1,0 +1,13 @@
+{
+ "number": 5786,
+ "merged": "2026-09-12",
+ "group": "main",
+ "before": "dc4ca741e4e7665427a9363a018f55269ccd4a95",
+ "after": "a6c0a74265d160c3a5a4c6db6df0cd5d0d099cca",
+ "file": "FormalConjectures/ErdosProblems/450.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "784ff0776ff8ceaf371799c847f3ba31f595f11e4ce9a526e4193937ae0d5f01"
+}

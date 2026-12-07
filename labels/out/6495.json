@@ -1,0 +1,19 @@
+{
+ "number": 6495,
+ "declarations": [
+  {
+   "declaration": "Erdos748.erdos_748.variants.lower_bound",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "Natural-number division rounds the exponent down, so for odd n = 2m + 1 the old lower bound is 2^m instead of 2^m · √2. At n = 1, this lets the inequality hold with a count of 1, while the intended bound requires at least 2.",
+   "affected_theorems": [
+    "Erdos748.erdos_748.variants.lower_bound"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The sorry appears in the proof body. Every subset of (n/2, n] is sum-free, giving 2^⌈n/2⌉ such subsets and proving the old bound as well as the corrected one."
+}

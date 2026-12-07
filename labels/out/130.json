@@ -1,0 +1,19 @@
+{
+ "number": 130,
+ "declarations": [
+  {
+   "declaration": "erdos_316",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old existential requires at least one part to have reciprocal sum ≥ 1, the negation of the intended condition that both sums are < 1. The empty set satisfies the hypotheses and forces both parts to be empty with sum 0, refuting the universal assertion and making its equivalence to False trivially true.",
+   "affected_theorems": [
+    "erdos_316"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old sorry occurs in the proof after := by."
+}

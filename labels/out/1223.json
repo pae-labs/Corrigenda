@@ -1,0 +1,61 @@
+{
+ "number": 1223,
+ "declarations": [
+  {
+   "declaration": "Erdos723.erdos_732",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement equates the prime-power assertion for each fixed incidence structure with the same answer proposition. The assertion is vacuously true on empty point and line types and false on the projective plane over ℚ, whose natural-valued order is 0.",
+   "affected_theorems": [
+    "Erdos723.erdos_732"
+   ]
+  },
+  {
+   "declaration": "Erdos723.erdos_732.prime_pow_is_projplane_order",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement demands a plane of each prime-power order on arbitrary fixed point and line types with a fixed incidence relation. Take both types empty and n = 2. There is no projective plane on those types.",
+   "affected_theorems": [
+    "Erdos723.erdos_732.prime_pow_is_projplane_order"
+   ]
+  },
+  {
+   "declaration": "Erdos723.erdos_732.leq_11",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old bound admits infinite projective planes. The projective plane over ℚ has natural-valued order 0, which is at most 11 and is not a prime power.",
+   "affected_theorems": [
+    "Erdos723.erdos_732.leq_11"
+   ]
+  },
+  {
+   "declaration": "Erdos723.erdos_732.eq_12",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old existential asks for a plane of order 12 on fixed point and line types with a fixed incidence relation. Empty types make that existential false regardless of whether a plane of order 12 exists on some finite incidence structure.",
+   "affected_theorems": [
+    "Erdos723.erdos_732.eq_12"
+   ]
+  },
+  {
+   "declaration": "Erdos723.bruck_ryser",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": false,
+   "error": "no_error",
+   "what_is_wrong": "An infinite projective plane has natural-valued order 0, which satisfies neither congruence hypothesis. The added finiteness assumptions therefore remove only vacuous cases.",
+   "affected_theorems": []
+  }
+ ],
+ "denominator": "in",
+ "confidence": "medium",
+ "notes": "The pinned Mathlib source was unavailable in the supplied repository. Check the order-zero convention for infinite planes, which supports the labels for erdos_732, leq_11, and bruck_ryser. The patched erdos_732 still fixes the incidence structure outside the equivalence, so its new answer(False) fails on empty types. The denominator is established independently by prime_pow_is_projplane_order."
+}

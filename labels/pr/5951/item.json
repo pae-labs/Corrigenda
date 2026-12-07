@@ -1,0 +1,13 @@
+{
+ "number": 5951,
+ "merged": "2026-09-13",
+ "group": "main",
+ "before": "a2f4a1bb12a28e04a969da78feefac7d1ce49565",
+ "after": "94b2a7f9ff17b56e4f607e91744d1b123d449062",
+ "file": "FormalConjectures/Millennium/Poincare.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "37d2c05e6320b12b5d1cb3c43a154becd490688ff68ba9c79e95edc1e5534440"
+}

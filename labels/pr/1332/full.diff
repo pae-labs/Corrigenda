@@ -1,0 +1,13 @@
+diff --git a/FormalConjectures/Wikipedia/Mersenne.lean b/FormalConjectures/Wikipedia/Mersenne.lean
+index 3eac9be8..7fb3e426 100644
+--- a/FormalConjectures/Wikipedia/Mersenne.lean
++++ b/FormalConjectures/Wikipedia/Mersenne.lean
+@@ -81,7 +81,7 @@ theorem new_mersenne_conjecture_of_prime :
+   sorry
+ 
+ @[category research open, AMS 11]
+-theorem new_mersenne_conjecture.variants.prime (p : ℕ) (hp : p.Prime) :
++theorem new_mersenne_conjecture.variants.prime (p : ℕ) (hp : p.Prime) (h : Odd p) :
+     NewMersenneConjectureStatement p := by
+   sorry
+ 

@@ -1,0 +1,19 @@
+{
+ "number": 4176,
+ "declarations": [
+  {
+   "declaration": "Erdos683.erdos_683",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old conjecture asserts a strict lower bound for all 0 < k < n, including k > n/2. At n = 4 and k = 3, the binomial coefficient is 4 and its largest prime factor is 2, so the bound requires 2 > min(2, 3^(1+c)) = 2 for every c > 0.",
+   "affected_theorems": [
+    "Erdos683.erdos_683"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The counterexample refutes the existential proposition on the right of the old equivalence. The only affected theorem has answer(sorry) on the left in its old type."
+}

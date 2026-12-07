@@ -1,0 +1,19 @@
+{
+ "number": 5518,
+ "declarations": [
+  {
+   "declaration": "InvariantSubspaceProblem.Invariant_subspace_problem_finite_dimensional",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old hypothesis `[Module ℂ H]` allows complex scalar multiplication to be incompatible with the norm on `H`. Give ℝ its usual norm and transport the complex module structure of ℂ × ℂ along a ℚ-linear equivalence: even for `T = 0`, there is no nonzero proper closed complex submodule, because any submodule containing a nonzero `x` contains the dense set `ℚx`.",
+   "affected_theorems": [
+    "InvariantSubspaceProblem.Invariant_subspace_problem_finite_dimensional"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR body supplies a Lean refutation of the exact old theorem type. The old `sorry` occurs only in the proof."
+}

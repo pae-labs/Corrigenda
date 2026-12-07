@@ -1,0 +1,41 @@
+{
+ "number": 6481,
+ "declarations": [
+  {
+   "declaration": "Erdos147.erdos_147.variants.janzer_even",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old existential allows q = 0 and H = ⊥ on Fin 0, which is bipartite and vacuously r-regular. Every host graph contains the empty graph, so its extremal number is identically zero and the big-O bound holds for any exponent.",
+   "affected_theorems": [
+    "Erdos147.erdos_147.variants.janzer_even"
+   ]
+  },
+  {
+   "declaration": "Erdos147.erdos_147.variants.cubic",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "Taking q = 0 and H = ⊥ on Fin 0 gives a bipartite graph that is vacuously 3-regular. Its extremal number is zero for every n, so it satisfies the claimed bound for every ε.",
+   "affected_theorems": [
+    "Erdos147.erdos_147.variants.cubic"
+   ]
+  },
+  {
+   "declaration": "Erdos147.erdos_147.variants.janzer_conjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The entire right-hand side of the equivalence is trivially true: for every r and ε, take q = 0 and H = ⊥ on Fin 0. Regularity is vacuous and the extremal number is identically zero, so the claimed bound holds for any exponent.",
+   "affected_theorems": [
+    "Erdos147.erdos_147.variants.janzer_conjecture"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "Only janzer_conjecture has sorry in its old statement, via answer(sorry). The triviality there concerns the right-hand side of the equivalence. The other two declarations have sorry only in their proof bodies."
+}

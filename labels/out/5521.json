@@ -1,0 +1,19 @@
+{
+ "number": 5521,
+ "declarations": [
+  {
+   "declaration": "Erdos394.erdos_394.parts.i",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "Lean inferred a natural-number exponent, so the old statement requires S₂(x) = O(x²/log x), where S₂(x) = ∑_{n≤x} t₂(n), while the intended statement allows any positive real exponent. For each fixed prime q ≥ 5, the prime number theorem in arithmetic progressions gives a contribution of at least a constant times x²/(q log x) from products pq with x/(2q) ≤ p ≤ x/q and p⁻¹ modulo q in [q/4, 3q/4], so the divergent sum of prime reciprocals rules out the old bound.",
+   "affected_theorems": [
+    "Erdos394.erdos_394.parts.i"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "For the indicated primes, pq dividing m(m+1) forces either m or m+1 to be kp with k ≥ q/4, giving t₂(pq) ≥ pq/4 − 1. The contribution bound has an absolute constant once x is sufficiently large for each fixed q. Sum over any finite set of q and take x large enough that p exceeds all of them, so the products are distinct. The PR reports a proof with real exponent 1/2048."
+}

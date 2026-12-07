@@ -1,0 +1,20 @@
+{
+ "number": 6488,
+ "declarations": [
+  {
+   "declaration": "Erdos1108.FactorialSums",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old definition allows both indices 0 and 1, so it can count the factorial value 1 twice. It admits 4 = 0! + 1! + 2!, although the positive-index factorials below 4 are 1! and 2!, which sum to only 3.",
+   "affected_theorems": [
+    "Erdos1108.erdos_1108.parts.i",
+    "Erdos1108.erdos_1108.parts.ii"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The extra value 4 is both a square and a powerful number, so it enters the sets tested for finiteness in both old statements. Both old theorem types contain answer(sorry). The replacement of IsPowerful with Nat.Powerful is mathematically equivalent, including at zero."
+}

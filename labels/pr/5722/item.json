@@ -1,0 +1,13 @@
+{
+ "number": 5722,
+ "merged": "2026-09-12",
+ "group": "main",
+ "before": "fe1b0322f275cca3c7a3ada302f2a50694fba107",
+ "after": "6f898d4939c42f21d5515c14abb181d23d430d79",
+ "file": "FormalConjectures/Wikipedia/InverseGalois.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "3c868952e32d59bb42d08adfe1bbb280b6a4c85ee516f4f67fa6cbfdc301a41a"
+}

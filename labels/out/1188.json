@@ -1,0 +1,19 @@
+{
+ "number": 1188,
+ "declarations": [
+  {
+   "declaration": "Erdos219.erdos_219",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "Lean infers `N : ℕ∞` in the old statement, so `N = ⊤` requires an infinite arithmetic progression of primes. With first term `a` prime and common difference `d > 0`, the term at index `a` is the composite number `a * (1 + d)`, while `d = 0` gives a singleton.",
+   "affected_theorems": [
+    "Erdos219.erdos_219"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old theorem type contains `answer(True)`. The `sorry` occurs only in the proof."
+}

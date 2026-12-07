@@ -1,0 +1,21 @@
+{
+ "number": 5506,
+ "declarations": [
+  {
+   "declaration": "Erdos1026.admissibleConstants",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old definition allowed distinct negative entries, although admissibility is meant to quantify over distinct positive entries. For any c, take ε = |c| + 1 and x(i) = −(i + 1) for every n > 0: the required lower bound is strictly positive while every subsequence sum is nonpositive, so the old set is empty.",
+   "affected_theorems": [
+    "Erdos1026.erdos_1026",
+    "Erdos1026.erdos_1026.variants.upper_bound",
+    "Erdos1026.erdos_1026.variants.lower_bound"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The empty set makes the greatest-element and lower-bound claims false and the upper-bound claim vacuously true. All three old theorem types are free of sorry, which appears only in their proofs."
+}

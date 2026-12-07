@@ -1,0 +1,19 @@
+{
+ "number": 5502,
+ "declarations": [
+  {
+   "declaration": "Erdos756.erdos_756.variants.bhowmick_general",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement allows m = 0, which for every sufficiently large even n = 2t requires t distinct distances each realized by at least 2t unordered pairs. This requires at least 2t² distinct pairs, but 2t points have only t(2t − 1) unordered pairs.",
+   "affected_theorems": [
+    "Erdos756.erdos_756.variants.bhowmick_general"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old theorem contains `sorry` only in its proof."
+}

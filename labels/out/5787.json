@@ -1,0 +1,19 @@
+{
+ "number": 5787,
+ "declarations": [
+  {
+   "declaration": "Erdos44.greedy_sidon_construction",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old statement requires a Sidon subset of size at least ⌊√N⌋, exceeding the cited greedy guarantee of N ≤ |A|³ for large N. At N = 289, the greedy construction produces 16 elements and the old bound requires 17.",
+   "affected_theorems": [
+    "Erdos44.greedy_sidon_construction"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The example shows that the greedy output misses the old bound. The Lean statement allows any Sidon subset as a witness, so the existential claim remains unrefuted by the PR. The old sorry appears only in the proof."
+}

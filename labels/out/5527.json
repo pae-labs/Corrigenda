@@ -1,0 +1,19 @@
+{
+ "number": 5527,
+ "declarations": [
+  {
+   "declaration": "Erdos592.erdos_592",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The countability hypothesis guarded only the Ramsey assertion on the left of the biconditional. For every uncountable β, that implication was vacuously true, forcing the answer predicate to hold at β even though the intended classification concerns only countable ordinals.",
+   "affected_theorems": [
+    "Erdos592.erdos_592"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The sole affected theorem contains answer(sorry) in its old type."
+}

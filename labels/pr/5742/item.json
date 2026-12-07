@@ -1,0 +1,13 @@
+{
+ "number": 5742,
+ "merged": "2026-09-13",
+ "group": "main",
+ "before": "2c4a47c30bf7903cce2d9fc7afb931ad458a5e03",
+ "after": "82d054ea4d88c97269df80c7dd24c882f233fa70",
+ "file": "FormalConjectures/Wikipedia/NoetherProblem.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "e91907bcf8de57caa6228d0cc4db18c130cd08d7be1610a3a452b53a0072d1ee"
+}

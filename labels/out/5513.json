@@ -1,0 +1,19 @@
+{
+ "number": 5513,
+ "declarations": [
+  {
+   "declaration": "Erdos958.erdos_958",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old `answer(False)` equivalence is proved by a single exceptional size because the classification is quantified over every n. The four points {(0,0), (1,0), (0,1), (0,-1)} have distances 1, √2, and 2 with multiplicities 3, 2, and 1 and lie on neither a line nor a circle, so they settle the old statement at n = 4, while the intended negative answer requires counterexamples of arbitrarily large size.",
+   "affected_theorems": [
+    "Erdos958.erdos_958"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The classification on the old right-hand side is false, which makes the full equivalence with `answer(False)` true. The old `sorry` occurs only in the proof."
+}

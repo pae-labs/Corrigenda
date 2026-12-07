@@ -1,0 +1,19 @@
+{
+ "number": 434,
+ "declarations": [
+  {
+   "declaration": "erdos_326.variants.eq",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old statement is equivalent to the existence of an order-2 additive basis whose increasing enumeration has a real limit for a(n)/n², and it allows that limit to be zero. Taking the basis to be all of ℕ forces a(n) = n, so a(n)/n² tends to zero and proves the old statement trivially.",
+   "affected_theorems": [
+    "erdos_326.variants.eq"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The fix requires a strictly positive limit. The old statement uses answer(False), and its only sorry is in the proof."
+}

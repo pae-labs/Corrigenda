@@ -1,0 +1,41 @@
+{
+ "number": 5808,
+ "declarations": [
+  {
+   "declaration": "Erdos195.erdos_195",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old supremum measures which progression lengths are unavoidable in doubly infinite orderings indexed by ℤ. Erdős Problem 195 asks for the supremum over one-sided enumerations indexed by ℕ.",
+   "affected_theorems": [
+    "Erdos195.erdos_195"
+   ]
+  },
+  {
+   "declaration": "Erdos195.erdos_195.variants.leq_5_bound",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "A doubly infinite ordering that avoids monotone 6-term arithmetic progressions suffices for the old bound. The intended bound requires such avoidance in a one-sided enumeration, whose existence implies existence in the doubly infinite case.",
+   "affected_theorems": [
+    "Erdos195.erdos_195.variants.leq_5_bound"
+   ]
+  },
+  {
+   "declaration": "Erdos195.erdos_195.variants.leq_4_bound",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "A doubly infinite ordering that avoids monotone 5-term arithmetic progressions suffices for the old bound. The intended bound requires such avoidance in a one-sided enumeration, whose existence implies existence in the doubly infinite case.",
+   "affected_theorems": [
+    "Erdos195.erdos_195.variants.leq_4_bound"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR gives the direction of the avoidance implication and leaves open whether the two numerical suprema differ. Both bound variants have sorry only in their proofs."
+}

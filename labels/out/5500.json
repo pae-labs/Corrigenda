@@ -1,0 +1,19 @@
+{
+ "number": 5500,
+ "declarations": [
+  {
+   "declaration": "Erdos263.erdos_263.variants.doubly_exponential_all_but_countable",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old conclusion requires the floored sequence to be strictly increasing, while Koizumi's result uses a nondecreasing sequence. For every α in (1, 4/3), both ⌊α⌋ and ⌊α²⌋ equal 1, so strict monotonicity fails on an uncountable set.",
+   "affected_theorems": [
+    "Erdos263.erdos_263.variants.doubly_exponential_all_but_countable"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR adds the nondecreasing predicate and a separate eventual-growth theorem. The latter addresses the real-valued liminf's exclusion of ratios tending to +∞."
+}

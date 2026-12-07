@@ -1,0 +1,13 @@
+{
+ "number": 5739,
+ "merged": "2026-09-13",
+ "group": "main",
+ "before": "b88a424b4325d8116a52d0fcad1455f7a0e6c1f1",
+ "after": "f7d6bad0f09faaf059a8f45592b43740e7c9cfae",
+ "file": "FormalConjectures/Wikipedia/Fuglede.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "6527ac2e8ca178a7008b388343f9709c309694f9ef9d0ae4d46dff4b6eeea102"
+}

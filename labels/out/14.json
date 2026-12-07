@@ -1,0 +1,19 @@
+{
+ "number": 14,
+ "declarations": [
+  {
+   "declaration": "arxiv.id0911_2077.conjecture6_3",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old lower bound adds the entire probability of exactly k successes in 2k trials, omitting the factor 1/2. At p = 1/6 and k = 1 the tail probability is 11/36 and the old correction is 10/36, so the inequality requires Φ to be at least 35/36, above the maximum of the standard normal density used in the Lean statement.",
+   "affected_theorems": [
+    "arxiv.id0911_2077.conjecture6_3"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR adds the missing factor and replaces real exponentiation with the equivalent natural power. The local notation Φ still denotes the standard normal density, although the docstring calls for the cumulative distribution function. The revised statement still fails at p = 1/6 and k = 1, where it requires Φ to be at least 5/6."
+}

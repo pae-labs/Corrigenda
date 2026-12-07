@@ -1,0 +1,19 @@
+{
+ "number": 5824,
+ "declarations": [
+  {
+   "declaration": "Erdos348.erdos_348",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "Both deletion clauses test the set of surviving values, so a sum can use each value only once even when that value survives at several indices. For example, after any finite deletion from the constant sequence of ones, the surviving indices can sum to any natural number, but the old range test allows only sums of 0 or 1.",
+   "affected_theorems": [
+    "Erdos348.erdos_348"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The same predicate is used positively in the m-deletion clause and negatively in the n-deletion clause, so the two clauses change in opposite directions. The theorem's type ends in answer(sorry)."
+}

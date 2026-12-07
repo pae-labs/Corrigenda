@@ -1,0 +1,19 @@
+{
+ "number": 4995,
+ "declarations": [
+  {
+   "declaration": "EllipticCurveRank.RatEllipticCurve.rank_height_count_asymptotic",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement requires exact equality at every natural height H > 1, including H = 2. At H = 2 the height bound forces A = B = 0, which violates the nonzero-discriminant condition, so the count is zero while the real power of 2 is strictly positive for every choice of f.",
+   "affected_theorems": [
+    "EllipticCurveRank.RatEllipticCurve.rank_height_count_asymptotic"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The fix requires equality only for sufficiently large H. The old sorry occurs only in the proof body."
+}

@@ -1,0 +1,15 @@
+diff --git a/FormalConjectures/ErdosProblems/851.lean b/FormalConjectures/ErdosProblems/851.lean
+index 22eee1a6..0b0ec6cb 100644
+--- a/FormalConjectures/ErdosProblems/851.lean
++++ b/FormalConjectures/ErdosProblems/851.lean
+@@ -49,8 +49,8 @@ form $2^k+n$, where $k \geq 0$ and $n$ has at most $r$ prime divisors, is at lea
+ This was proved affirmatively by Price and GPT-5.2 Pro [Pr26].
+ -/
+ @[category research solved, AMS 11]
+-theorem erdos_851 (ε : ℝ) (hε : ε ∈ Set.Ioo 0 1) : ∃ r d,
+-    (TwoPowAddSet r).HasDensity d ∧ 1 - ε ≤ d := by
++theorem erdos_851 (ε : ℝ) (hε : ε ∈ Set.Ioo 0 1) : ∃ r,
++    1 - ε ≤ (TwoPowAddSet r).lowerDensity := by
+   sorry
+ 
+ end Erdos851

@@ -1,0 +1,19 @@
+{
+ "number": 5801,
+ "declarations": [
+  {
+   "declaration": "Erdos321.erdos_321.variants.upper",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old hypothesis checked only the final iterate, so `Real.log`, which takes the logarithm of the absolute value on negative inputs, could pass through negative intermediate iterates. For N = 13 and r = 4, the eighth iterate is about 1.21, but the third and fourth iterates are negative, giving an upper bound of about -3.47 for the nonnegative R(13).",
+   "affected_theorems": [
+    "Erdos321.erdos_321.variants.upper"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The only `sorry` in the affected declaration is in its proof."
+}

@@ -1,0 +1,19 @@
+{
+ "number": 1191,
+ "declarations": [
+  {
+   "declaration": "Erdos266.erdos_266",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement puts the quantifier over sequences outside the negation, so it asserts that every sequence makes the implication false. For the constant-zero sequence, the positivity hypothesis fails and the implication is true.",
+   "affected_theorems": [
+    "Erdos266.erdos_266"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The fix negates the universally quantified claim, asserting that there exists a counterexample sequence. The old declaration's sorry appears only in its proof."
+}

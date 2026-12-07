@@ -1,0 +1,30 @@
+{
+ "number": 5741,
+ "declarations": [
+  {
+   "declaration": "MeanValueProblem.mean_value_problem_of_real_roots",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old statement checks that the zeros of p are real and claims the bound at every z. For p(X) = X³ − X and z = 2i, all zeros of p are real, yet the points 2i and ±2 − i in the fiber p(x) = p(z) have different imaginary parts.",
+   "affected_theorems": [
+    "MeanValueProblem.mean_value_problem_of_real_roots"
+   ]
+  },
+  {
+   "declaration": "MeanValueProblem.mean_value_problem_of_roots_same_norm",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old hypothesis compares the distances of the zeros of p to the origin, while the intended hypothesis compares the distances to z of all other points in the fiber p(x) = p(z). For p(X) = X³ − X at z = 0, the old hypothesis fails because it compares 0 with ±1, whereas the intended hypothesis compares only ±1.",
+   "affected_theorems": [
+    "MeanValueProblem.mean_value_problem_of_roots_same_norm"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old real-root theorem would imply the corrected result by applying it to q(X) = p(X + z) − p(z) at 0. The equal-norm hypotheses are incomparable on the same inputs. For p(X) = (X − 1)²(X + 1) at z = 0, the old hypothesis holds, but the other points in the fiber are (1 ± √5)/2 and have unequal distances to 0. These examples distinguish the hypotheses without refuting the claimed inequality."
+}

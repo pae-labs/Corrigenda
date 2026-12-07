@@ -1,0 +1,45 @@
+{
+ "number": 5749,
+ "declarations": [
+  {
+   "declaration": "Constant1a.C1a",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old definition takes the autoconvolution supremum over [1/2, 1] instead of [-1/2, 1/2] and allows nonnegative functions outside L². For f ≡ 1, Lean assigns 0 to every nonintegrable autoconvolution integral, while the integral over [-1/4, 1/4] is 1/2, so every admissible C is at most 0 and C = 0 is admissible.",
+   "affected_theorems": [
+    "Constant1a.c1a_lower_bound",
+    "Constant1a.c1a_upper_bound",
+    "Constant1a.mem_Ico_c1a",
+    "Constant1a.mem_Ioc_c1a",
+    "Constant1a.c1a_eq"
+   ]
+  },
+  {
+   "declaration": "Constant1a.mem_Ico_c1a",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old interval is [0, 1.5029), so filling answer(sorry) with 0 trivially satisfies the membership goal without improving the upper bound on the intended constant. The old numerical ceiling is also looser than the updated 1.502862.",
+   "affected_theorems": [
+    "Constant1a.mem_Ico_c1a"
+   ]
+  },
+  {
+   "declaration": "Constant1a.mem_Ioc_c1a",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old definition makes the target interval (1.2748, 0], which is empty for every possible answer. The edit also raises the numerical floor from 1.2748 to 1.292.",
+   "affected_theorems": [
+    "Constant1a.mem_Ioc_c1a"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old statements of c1a_lower_bound and c1a_upper_bound contain no sorry. Their types depend on C1a, whose old value of 0 makes the lower bound false and the upper bound trivial."
+}

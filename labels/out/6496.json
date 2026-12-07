@@ -1,0 +1,19 @@
+{
+ "number": 6496,
+ "declarations": [
+  {
+   "declaration": "Erdos772.erdos_772.variants.upper_bound",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old range includes k = 2, where a collision between distinct unordered pairs would give at least three ordered representations, so every admissible A is Sidon. Taking S = A gives H(2,n) = n, and the claimed bound would force n^(1/3) ≤ C for all sufficiently large n.",
+   "affected_theorems": [
+    "Erdos772.erdos_772.variants.upper_bound"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The fix restricts the upper bound to k ≥ 4. The old sorry occurs only in the proof."
+}

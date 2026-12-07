@@ -1,0 +1,19 @@
+{
+ "number": 5774,
+ "declarations": [
+  {
+   "declaration": "Erdos692.erdos_692.variants.cambie_local_maxima",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The weak neighbor inequalities count every m = 36s + 28 with s ≥ n, since m−1 and m each have two proper divisors greater than n, so adding either as an allowed divisor leaves the exactly-one-divisor set unchanged and the three neighboring densities equal. The counted set is therefore infinite for every n, so its ncard is zero and the claimed bound already fails for k = 0.",
+   "affected_theorems": [
+    "Erdos692.erdos_692.variants.cambie_local_maxima"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The density hypothesis is satisfiable because each exactly-one-divisor set is periodic. The helper Erdos692.localMaxima is new and has no old declaration."
+}

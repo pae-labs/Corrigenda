@@ -1,0 +1,13 @@
+{
+ "number": 252,
+ "merged": "2025-06-24",
+ "group": "early",
+ "before": "2a57c6790a742b5c5f2f55b5bfc3e11d4a4212e3",
+ "after": "86241327f9f97b8e2f74d19fdd5bbe58f52bb27a",
+ "file": "FormalConjectures/Wikipedia/EllipticCurveRank.lean",
+ "lean_files": 1,
+ "toolchain": "v4.17.0",
+ "mentioned": true,
+ "number_only": false,
+ "rank": "d6e5a20b30f87216b2c758f5e7a23c437dbc3dfa1ccb177c474de152bb0ef731"
+}

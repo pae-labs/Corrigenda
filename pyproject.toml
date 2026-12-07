@@ -1,0 +1,41 @@
+[project]
+name = "corrigenda"
+version = "1.0.0"
+description = "Corrigenda: Defects4J-style benchmark of 220 real Lean 4 misformalizations fixed in formal-conjectures"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.10",
+    "typer>=0.15",
+]
+
+[project.scripts]
+corrigenda = "corrigenda.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.14",
+    "pytest>=8.3",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/corrigenda"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"frame.json" = "corrigenda/_bundled_data/frame.json"
+"items.json" = "corrigenda/_bundled_data/items.json"
+"selection.json" = "corrigenda/_bundled_data/selection.json"
+"SHA256SUMS" = "corrigenda/_bundled_data/SHA256SUMS"
+"builds" = "corrigenda/_bundled_data/builds"
+"labels" = "corrigenda/_bundled_data/labels"
+"archive" = "corrigenda/_bundled_data/archive"
+
+[tool.mypy]
+strict = true
+files = ["src/corrigenda", "tests"]
+plugins = ["pydantic.mypy"]

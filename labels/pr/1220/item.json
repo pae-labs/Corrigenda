@@ -1,0 +1,13 @@
+{
+ "number": 1220,
+ "merged": "2025-11-20",
+ "group": "early",
+ "before": "de442643b4d411d9c62f0a08e22c8864e32ce482",
+ "after": "f489fcf641a7b39960dcac348a1f3fa949164853",
+ "file": "FormalConjectures/ForMathlib/Geometry/2d.lean",
+ "lean_files": 1,
+ "toolchain": "v4.22.0",
+ "mentioned": true,
+ "number_only": true,
+ "rank": "f79b8977720743f5e7c8b5b2e3813a8a4cc9aacd97eb20fcf41a7169e66ec1b9"
+}

@@ -1,0 +1,19 @@
+{
+ "number": 5723,
+ "declarations": [
+  {
+   "declaration": "RegularPrimes.isRegularPrime_iff_Bernoulli",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old criterion includes odd Bernoulli indices. For the regular prime 7, the range includes k = 3, and bernoulli' 3 = 0 has numerator 0, which 7 divides, making the right-hand side false.",
+   "affected_theorems": [
+    "RegularPrimes.isRegularPrime_iff_Bernoulli"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The same file lists 7 as regular in RegularPrimes.small_regular_primes. The changed theorem's sorry occurs only in its proof."
+}

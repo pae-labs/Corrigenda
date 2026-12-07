@@ -1,0 +1,30 @@
+{
+ "number": 5816,
+ "declarations": [
+  {
+   "declaration": "Erdos1104.erdos_1104.variants.lower",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old statement requires only one positive lower-bound coefficient c₁ ≤ 1. A hypothetical normalized chromatic number f(n)/√(n/log n) tending to 1/2 would satisfy it with c₁ = 1/4 and violate the intended lower bound, which requires a limit inferior of at least 1.",
+   "affected_theorems": [
+    "Erdos1104.erdos_1104.variants.lower"
+   ]
+  },
+  {
+   "declaration": "Erdos1104.erdos_1104.variants.upper",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old statement allows any finite upper-bound coefficient c₂ ≥ 2. A hypothetical normalized chromatic number f(n)/√(n/log n) tending to 3 would satisfy it with c₂ = 4 and violate the intended upper bound, which requires a limit superior of at most 2.",
+   "affected_theorems": [
+    "Erdos1104.erdos_1104.variants.upper"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "Both old declarations contain sorry only in their proofs. The fixed bounds imply the old bounds by taking ε = 1/2 for the lower bound and ε = 1 for the upper bound."
+}

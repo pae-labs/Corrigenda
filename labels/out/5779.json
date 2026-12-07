@@ -1,0 +1,19 @@
+{
+ "number": 5779,
+ "declarations": [
+  {
+   "declaration": "Erdos598.erdos_598",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old statement requires the same answer proposition to be equivalent to the coloring claim for each infinite type separately. For m = ℕ, any constant coloring satisfies the claim vacuously because no subset has cardinality κ, so the old statement forces an affirmative answer even if the coloring claim fails for a larger cardinal.",
+   "affected_theorems": [
+    "Erdos598.erdos_598"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The label concerns the source-level answer template. Instantiating answer(sorry) with True, as Lean does in the default elaboration mode, makes the old and new propositions equivalent."
+}

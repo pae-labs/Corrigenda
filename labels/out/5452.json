@@ -1,0 +1,19 @@
+{
+ "number": 5452,
+ "declarations": [
+  {
+   "declaration": "falconer_conjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement omits `2 ≤ d` and falsely asserts the conclusion in dimension one. The compact base-7 Cantor set E with allowed digits {0, 1, 2} has Hausdorff dimension log(3)/log(7) > 1/2, but its distance set has Lebesgue measure zero because E − E is covered, for every n, by 5^n intervals of length (2/3)·7^(-n), and absolute value preserves nullity.",
+   "affected_theorems": [
+    "falconer_conjecture"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old theorem has `sorry` only in its proof."
+}

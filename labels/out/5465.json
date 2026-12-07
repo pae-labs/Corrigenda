@@ -1,0 +1,30 @@
+{
+ "number": 5465,
+ "declarations": [
+  {
+   "declaration": "SimpleGraph.diam_ne_zero",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The statement assumes only that the vertex type is nontrivial. The edgeless graph on `Fin 2` has two vertices and natural-valued diameter `0` because it is disconnected.",
+   "affected_theorems": [
+    "SimpleGraph.diam_ne_zero"
+   ]
+  },
+  {
+   "declaration": "SimpleGraph.dist_le_diam_of_mem_path",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "In the graph on `Fin 3` with sole edge `0–1`, take the one-edge walk from `0` to `1` and choose `w = 1` in its support. The distance from `1` to `0` is `1`, while the isolated vertex `2` makes the graph disconnected and its natural-valued diameter `0`.",
+   "affected_theorems": [
+    "SimpleGraph.dist_le_diam_of_mem_path"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The two removed `proof_wanted` commands are open theorem statements. The PR also removed `SimpleGraph.nontrivial_of_diam_ne_zero'`, which duplicated the existing Mathlib theorem `SimpleGraph.nontrivial_of_diam_ne_zero`."
+}

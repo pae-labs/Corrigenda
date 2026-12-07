@@ -1,0 +1,28 @@
+{
+ "number": 1344,
+ "declarations": [
+  {
+   "declaration": "Erdos366.exists_three_full_then_two_full",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": false,
+   "error": "trivial",
+   "what_is_wrong": "The old existential admits n = 0 because both 0 and 1 have empty prime-factor sets. The two statements are provably equivalent because n = 8 also satisfies the revised statement, with 8 being 3-full and 9 being 2-full.",
+   "affected_theorems": []
+  },
+  {
+   "declaration": "Erdos366.erdos_366.variant.weaker",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old existential is trivially true with n = 0 because 0 and 1 are both vacuously 3-full. The intended question asks whether there is a consecutive pair of positive 3-full integers.",
+   "affected_theorems": [
+    "Erdos366.erdos_366.variant.weaker"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The only theorem whose meaning changes has answer(sorry) in its old statement. The triviality label for that theorem applies to the existential on the left side of the equivalence."
+}

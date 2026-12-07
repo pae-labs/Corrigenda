@@ -1,0 +1,30 @@
+{
+ "number": 1334,
+ "declarations": [
+  {
+   "declaration": "Erdos442.erdos_442",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old `answer(True)` asserts that the normalized LCM sum tends to infinity for every set satisfying the harmonic growth hypothesis. Tao's set satisfies that hypothesis and has its full LCM sum eventually bounded by a constant times the squared harmonic sum, so the normalized sum over pairs with `n < m` stays bounded.",
+   "affected_theorems": [
+    "Erdos442.erdos_442"
+   ]
+  },
+  {
+   "declaration": "Erdos442.erdos_442.variants.tao",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement requires the harmonic sum identity and the LCM bound for every real `x`, even though they are only required for sufficiently large `x`. At `x = 0`, the harmonic sum is empty and equals zero, but the real exponential on the right is strictly positive for every choice of `f`.",
+   "affected_theorems": [
+    "Erdos442.erdos_442.variants.tao"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The main theorem's docstring omits the reciprocal on the squared harmonic sum that appears in the Lean statement. Both old `sorry` occurrences are in proof bodies."
+}

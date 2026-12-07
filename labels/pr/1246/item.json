@@ -1,0 +1,13 @@
+{
+ "number": 1246,
+ "merged": "2025-11-21",
+ "group": "early",
+ "before": "a6dcf3fd79034bb0c77eb2c37f443e88b0877f98",
+ "after": "406c1c78141bd39e3e4d270d0eda1bd453ccd192",
+ "file": "FormalConjectures/Wikipedia/Selfridge.lean",
+ "lean_files": 1,
+ "toolchain": "v4.22.0",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "cf3ff1a00fa1836509df654dd27e81bd2e64b6ee293b26a7b96817388e44a711"
+}

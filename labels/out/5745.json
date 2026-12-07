@@ -1,0 +1,19 @@
+{
+ "number": 5745,
+ "declarations": [
+  {
+   "declaration": "OeisA46969.conjecture1",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "Quantifying over every index n > 2 also asserts that infinitely many primes p have 2p − 1 prime. If there are only k such primes, then at n = k + 1, Nat.nth returns 0 and the conclusion becomes Nat.Prime 0, which is false.",
+   "affected_theorems": [
+    "OeisA46969.conjecture1"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR does not establish that the qualifying primes are finite. The removed a005382 helper enumerates them correctly at valid indices. The error is that conjecture1 also quantifies over indices where no term may exist."
+}

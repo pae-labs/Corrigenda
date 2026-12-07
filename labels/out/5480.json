@@ -1,0 +1,20 @@
+{
+ "number": 5480,
+ "declarations": [
+  {
+   "declaration": "PierceBirkhoff.IsSemiAlgebraic",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old definition took finite unions of single polynomial zero sets and single strict positivity sets, omitting conjunctions within each piece. It excluded the semialgebraic ray {x ∈ ℝ² | x₀ = 0 and x₁ ≥ 0} because any nonempty strict positivity set is open, and a polynomial vanishing at infinitely many points of the ray vanishes on its entire supporting line.",
+   "affected_theorems": [
+    "PierceBirkhoff.pierce_birkhoff_conjecture",
+    "PierceBirkhoff.pierce_birkhoff_conjecture_dim_two"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "Both affected theorem statements depend on the changed definition through IsPiecewiseMvPolynomial. Their sorry placeholders occur only in the proofs."
+}

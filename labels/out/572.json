@@ -1,0 +1,19 @@
+{
+ "number": 572,
+ "declarations": [
+  {
+   "declaration": "erdos_499.variants.one_le",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement allows n = 0, where the empty matrix is doubly stochastic because there are no rows or columns to check. The unique permutation of Fin 0 has an empty diagonal sum of 0, so it cannot satisfy the required bound 1 ≤ 0.",
+   "affected_theorems": [
+    "erdos_499.variants.one_le"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "In erdos_499, Fin n still forces n to be a natural number, so removing the explicit type annotation preserves the statement."
+}

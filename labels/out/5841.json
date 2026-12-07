@@ -1,0 +1,19 @@
+{
+ "number": 5841,
+ "declarations": [
+  {
+   "declaration": "Erdos851.erdos_851",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old statement requires a witnessing set `TwoPowAddSet r` whose proportions in initial intervals converge to a natural density of at least `1 - ε`. The intended bound concerns the liminf of those proportions, which can be at least `1 - ε` even when the proportions do not converge.",
+   "affected_theorems": [
+    "Erdos851.erdos_851"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR does not establish that the old statement is false for this family. The old `sorry` occurs in the proof body."
+}

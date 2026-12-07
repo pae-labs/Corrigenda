@@ -1,0 +1,13 @@
+{
+ "number": 5741,
+ "merged": "2026-09-13",
+ "group": "main",
+ "before": "82d054ea4d88c97269df80c7dd24c882f233fa70",
+ "after": "177bc26f12ca5eb2aff8bcd124b7afa048dd8cc7",
+ "file": "FormalConjectures/Wikipedia/MeanValueProblem.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "124ccf031c80742d4d15bbd8ca11865d7555f82e884b826bc8b3fa7c2d448b61"
+}

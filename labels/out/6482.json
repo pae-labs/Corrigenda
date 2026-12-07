@@ -1,0 +1,19 @@
+{
+ "number": 6482,
+ "declarations": [
+  {
+   "declaration": "NowhereDenseSpectralSet.exists_nowhereDense_spectralSet",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old right-hand side required a bounded, measurable, nowhere dense spectral set of positive measure in every dimension d ≥ 2, while the problem asks whether such a set exists in any one of those dimensions. Taking products with spectral cubes carries a witness to higher dimensions, so the old condition is equivalent to existence in dimension 2 and could miss a witness that first occurs in a higher dimension.",
+   "affected_theorems": [
+    "NowhereDenseSpectralSet.exists_nowhereDense_spectralSet"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The only affected theorem has answer(sorry) in its statement. A negative answer to the old formulation would rule out existence in dimension 2 alone, while the intended negative answer rules it out in every dimension d ≥ 2."
+}

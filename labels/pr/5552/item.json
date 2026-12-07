@@ -1,0 +1,13 @@
+{
+ "number": 5552,
+ "merged": "2026-09-12",
+ "group": "main",
+ "before": "1537d9c0ef4d41cdac93c815dec13dde35206e80",
+ "after": "a573f0bffedb21c20a644ff41852424d22caca06",
+ "file": "FormalConjectures/Other/EquationalTheories_677_255.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "b6be463f6999751d74c53b68865247ce565e003583579498f2537892bc13c69a"
+}

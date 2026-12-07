@@ -1,0 +1,19 @@
+{
+ "number": 5523,
+ "declarations": [
+  {
+   "declaration": "Mathoverflow31809.mathoverflow_31809",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old right-hand side asserts that every pretriangulated category is triangulated, reversing the intended existence question. The category of finitely generated projective modules over the type A₅ preprojective algebra over 𝔽₂, with the twisted structure of Chen, Liu, Lu and Zhang, is pretriangulated and fails the octahedral axiom.",
+   "affected_theorems": [
+    "Mathoverflow31809.mathoverflow_31809"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The old statement contains `answer(sorry)` in the source. The default elaborator treats this propositional placeholder as `True`, so the old theorem asserts the false universal claim. The repository follow-up #6515 identifies the counterexample."
+}

@@ -1,0 +1,13 @@
+{
+ "number": 5509,
+ "merged": "2026-09-11",
+ "group": "main",
+ "before": "f28e2aac18f703a2f5756905600bfe8670eecfaf",
+ "after": "c8c5de5125ef9de9305efd73d21c9bacb3267020",
+ "file": "FormalConjectures/Wikipedia/Mersenne.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "16676c1285da37e83be8ff745f25a853d73fffabdeada4f86d17b947dbadca63"
+}

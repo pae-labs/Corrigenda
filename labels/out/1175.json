@@ -1,0 +1,19 @@
+{
+ "number": 1175,
+ "declarations": [
+  {
+   "declaration": "Erdos42.disjoint_differences_union_sidon",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The difference-set hypothesis does not prevent distinct pairs in the union from having equal sums. The sets A = {1, 4} and B = {2, 3} are both Sidon and have natural-number difference sets {0, 3} and {0, 1}, respectively, but their union has the collision 1 + 4 = 2 + 3.",
+   "affected_theorems": [
+    "Erdos42.disjoint_differences_union_sidon"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR deletes the false theorem. Its old sorry occurs only in the proof."
+}

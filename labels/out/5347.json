@@ -1,0 +1,57 @@
+{
+ "number": 5347,
+ "declarations": [
+  {
+   "declaration": "Arxiv.«1609.08688».IsComparableSet₂",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old predicate accepts a list as soon as it finds one comparable pair, while 2-comparability requires every distinct pair to be comparable. It accepts [(1,1,1), (2,2,2), (1,1,2)] because the first two triples are comparable, even though the first and third agree in two coordinates and are incomparable.",
+   "affected_theorems": []
+  },
+  {
+   "declaration": "Arxiv.«1609.08688».maximalLength_le_isBigO",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "Big-O controls the magnitude of Ω and allows the witness Ω(n) = −|log*(n)|, which satisfies the Big-O condition with constant 1. Then exp(Ω(n)) ≤ 1, so the existing bound F(n) ≤ n² immediately gives the old inequality.",
+   "affected_theorems": [
+    "Arxiv.«1609.08688».maximalLength_le_isBigO"
+   ]
+  },
+  {
+   "declaration": "Arxiv.«1609.08688».tripleProduct",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old definition applies the lexicographic order to the entire triple, leaving its coordinate pairs in the product order. For example, (1,2) is lexicographically less than (2,1), but the two pairs are incomparable in the product order.",
+   "affected_theorems": []
+  },
+  {
+   "declaration": "Arxiv.«1609.08688».sequenceProduct",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old sequence product leaves the coordinate pairs in the product order despite the lexicographic wrappers on the list and triples. In the product of [(1,1,1), (2,2,2)] with itself, the middle two triples are constant at (1,2) and (2,1) respectively, so the second triple is not 2-less than the third.",
+   "affected_theorems": []
+  },
+  {
+   "declaration": "Arxiv.«1609.08688».maximalLength_pow",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old conclusion requires F(m) ≥ m^e for all sufficiently large m, while the cited lemma gives the bound at exponent e for arbitrarily large m. The separate eventual bound in the PR requires an exponent strictly below e.",
+   "affected_theorems": [
+    "Arxiv.«1609.08688».maximalLength_pow"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "No old theorem in the audited file uses IsComparableSet₂. The three existing product equalities express the same underlying equalities after the order tags are moved, and the order-sensitive product test is new. The PR supplies no counterexample to the old maximalLength_pow conclusion."
+}

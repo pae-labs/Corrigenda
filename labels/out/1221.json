@@ -1,0 +1,19 @@
+{
+ "number": 1221,
+ "declarations": [
+  {
+   "declaration": "Erdos689.erdos_689",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old conjecture requires a double cover for every n ≥ 3, but at n = 3 the only available primes are 2 and 3. Both 1 and 2 would have to lie in the chosen residue class modulo 2, which is impossible.",
+   "affected_theorems": [
+    "Erdos689.erdos_689"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The counterexample refutes the proposition on the left of the equivalence with `answer(sorry)`. The fix requires a double cover only for sufficiently large n."
+}

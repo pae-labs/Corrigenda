@@ -1,0 +1,52 @@
+{
+ "number": 561,
+ "declarations": [
+  {
+   "declaration": "union_closed",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "Take n = Fin 0 and A = ∅. The empty family is union-closed and differs from {∅}, but there is no i : n to witness the conclusion.",
+   "affected_theorems": [
+    "union_closed"
+   ]
+  },
+  {
+   "declaration": "union_closed.variants.yu",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "Take n = Fin 0 and A = ∅. The empty family satisfies both hypotheses, and the conclusion still requires an element of the empty type as a witness for the 0.38234 bound.",
+   "affected_theorems": [
+    "union_closed.variants.yu"
+   ]
+  },
+  {
+   "declaration": "union_closed.variants.univ_card",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "Take n = Fin 0 and A = ∅. The family is union-closed, differs from {∅}, and the ground type has cardinality 0 ≤ 12, but the required witness i : n does not exist.",
+   "affected_theorems": [
+    "union_closed.variants.univ_card"
+   ]
+  },
+  {
+   "declaration": "union_closed.variants.family_card",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "Take n = Fin 0 and A = ∅. The family is union-closed, differs from {∅}, and has cardinality 0 ≤ 50, but the required witness i : n does not exist.",
+   "affected_theorems": [
+    "union_closed.variants.family_card"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "All four occurrences of sorry are in proof bodies. The PR adds [Nonempty n] to each statement, ruling out the empty ground type used in the counterexamples."
+}

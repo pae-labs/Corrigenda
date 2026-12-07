@@ -1,0 +1,13 @@
+{
+ "number": 5347,
+ "merged": "2026-09-13",
+ "group": "main",
+ "before": "1371f6e983aec273cbda3eabe726a661b3cc2595",
+ "after": "827abea2e7b59fb2186e30d5e6b808f41138035e",
+ "file": "FormalConjectures/Arxiv/1609.08688/sIncreasingrTuples.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "38fbb36fa36cedd84f37f3f9449ec9c32935f68bbe9802dbaebac41a3243b7f1"
+}

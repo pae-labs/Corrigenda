@@ -1,0 +1,19 @@
+{
+ "number": 6491,
+ "declarations": [
+  {
+   "declaration": "Erdos664.erdos_664.variants.block_design",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old right-hand side omits the lower bound on block sizes and requires a single absolute K. Taking n = m = 1 and A 0 = ∅ satisfies unique pair coverage vacuously, since there are no distinct points, but no B can meet the empty block for any K.",
+   "affected_theorems": [
+    "Erdos664.erdos_664.variants.block_design"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The counterexample disproves the old right-hand side. The full equivalence has answer(sorry) on the left, so the only affected theorem contains sorry in its type."
+}

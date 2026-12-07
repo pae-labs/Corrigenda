@@ -1,0 +1,19 @@
+{
+ "number": 5804,
+ "declarations": [
+  {
+   "declaration": "Erdos366.erdos_366.variants.three_two",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old statement asks whether infinitely many 3-full integers have a 2-full successor, whereas Erdős and Graham asked whether (8, 9) is the unique such positive pair. The pair (12167, 12168) disproves uniqueness because 12167 = 23^3 and 12168 = 2^3 · 3^2 · 13^2.",
+   "affected_theorems": [
+    "Erdos366.erdos_366.variants.three_two"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The PR settles uniqueness and leaves infinitude unresolved."
+}

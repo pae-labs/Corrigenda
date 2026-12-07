@@ -1,0 +1,19 @@
+{
+ "number": 1240,
+ "declarations": [
+  {
+   "declaration": "Erdos138.erdos_138.variants.prime",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement uses the lower bound p^(2^p), where Berlekamp's bound is p * 2^p. At p = 2 it requires 16 ≤ W(3), but every two-coloring of {1, …, 9} contains a monochromatic three-term arithmetic progression, so W(3) ≤ 9.",
+   "affected_theorems": [
+    "Erdos138.erdos_138.variants.prime"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The counterexample was checked by enumerating all 512 two-colorings of {1, …, 9}. The docstring still gives the old exponentiation bound after the fix."
+}

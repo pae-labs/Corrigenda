@@ -1,0 +1,19 @@
+{
+ "number": 5807,
+ "declarations": [
+  {
+   "declaration": "Erdos272.erdos_272",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old statement asks for asymptotic equivalence as N tends to infinity, leaving the exact maximum at each positive N undetermined. Szabó's asymptotic N²/2 satisfies the old requirement and gives 1/2 at N = 1, where the exact maximum is 1.",
+   "affected_theorems": [
+    "Erdos272.erdos_272"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "At N = 1, either subset can form a one-member family, but the empty intersection prevents the two subsets from belonging to the same family."
+}

@@ -1,0 +1,19 @@
+{
+ "number": 5529,
+ "declarations": [
+  {
+   "declaration": "OeisA167918.conjecture1",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old statement makes the existence of arbitrarily large ratio-two witnesses conditional on every positive n having some k > n with S n dividing S k. If a particular n has no such k, then a n = 0 and S (a n) = 4 < 2 * S n, so that n is already excluded as a witness by the ratio equation.",
+   "affected_theorems": [
+    "OeisA167918.conjecture1"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The fixed statement implies the old conditional statement. The PR leaves the truth of the conjecture and its former global hypothesis unresolved."
+}

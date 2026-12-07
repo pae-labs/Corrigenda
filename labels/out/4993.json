@@ -1,0 +1,19 @@
+{
+ "number": 4993,
+ "declarations": [
+  {
+   "declaration": "Erdos40.erdos_40",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old statement checks the implication only for functions in the set supplied by `answer(sorry)`. Filling that hole with the empty set makes the universal condition vacuously true without exhibiting any function tending to infinity for which the implication holds.",
+   "affected_theorems": [
+    "Erdos40.erdos_40"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The replacement asks whether at least one qualifying function exists. The source question asks which functions qualify."
+}

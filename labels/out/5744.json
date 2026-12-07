@@ -1,0 +1,19 @@
+{
+ "number": 5744,
+ "declarations": [
+  {
+   "declaration": "OeisA55487.conjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old statement assumes `(p n).Prime` and `a n ≠ 0`, omitting the intended claim that a suitable prime pair exists for every eligible `n`. If the prime search is empty, `p n = 0`, so the primality hypothesis fails and the product equality holds vacuously as an implication.",
+   "affected_theorems": [
+    "OeisA55487.conjecture"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The conditional product equality remains conjectural in the supplied material. The only `sorry` is in the proof."
+}

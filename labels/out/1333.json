@@ -1,0 +1,30 @@
+{
+ "number": 1333,
+ "declarations": [
+  {
+   "declaration": "Erdos949.erdos_949",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "Take S to be the sum-free set of reals with fractional part in (1/3, 2/3). The old requirement A + A ⊆ A puts every positive integer multiple of each a ∈ A in A, so any irrational a would have a multiple in S by density modulo 1, forcing A to be countable.",
+   "affected_theorems": [
+    "Erdos949.erdos_949"
+   ]
+  },
+  {
+   "declaration": "Erdos949.erdos_949.variants.sidon",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old condition requires sums of elements of A to belong to A itself, beyond the intended requirement that they avoid S. For the Sidon set S = {0}, the continuum-sized set A = (1, 2) and its sumset (2, 4) both avoid S, and the sumset is disjoint from A.",
+   "affected_theorems": [
+    "Erdos949.erdos_949.variants.sidon"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "Both old theorem types contain answer(sorry). The false label refers to the proposition on the left of the equivalence. The Sidon example establishes strictness of the witness condition for a fixed S and A."
+}

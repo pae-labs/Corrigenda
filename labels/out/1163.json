@@ -1,0 +1,19 @@
+{
+ "number": 1163,
+ "declarations": [
+  {
+   "declaration": "Mathoverflow486451.exists_semiring_unique_left_right_maximal_ne",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old statement compares two arbitrary ideals chosen independently of the unique maximal ideals. In the field F₂, the unique maximal ideal on each side is zero, yet choosing the zero left ideal and the whole right ideal satisfies the old inequality.",
+   "affected_theorems": [
+    "Mathoverflow486451.exists_semiring_unique_left_right_maximal_ne"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The triviality is in the existential proposition on the left of the equivalence. The sole affected theorem has `answer(sorry)` in its old statement."
+}

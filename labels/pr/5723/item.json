@@ -1,0 +1,13 @@
+{
+ "number": 5723,
+ "merged": "2026-09-13",
+ "group": "main",
+ "before": "cb27982e9ea9fafeba08c190fb1c5e61a8d4c97c",
+ "after": "254a2097f54576623275a76e3b3b2488a46498fa",
+ "file": "FormalConjectures/Wikipedia/RegularPrimes.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "13e0528b79002d74ca324a13960c45db04a8636b1a19c8489216b0e01eba5847"
+}

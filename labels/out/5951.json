@@ -1,0 +1,17 @@
+{
+ "number": 5951,
+ "declarations": [
+  {
+   "declaration": "PoincareConjecture.SmoothConjectureFor",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": false,
+   "error": "no_error",
+   "what_is_wrong": "The old definition fixes the manifold's universe to `Type`. Every manifold satisfying the homotopy-equivalence hypothesis has cardinality at most the continuum, so it can be represented in `Type` with its smooth structure transported.",
+   "affected_theorems": []
+  }
+ ],
+ "denominator": "out_no_meaning_change",
+ "confidence": "high",
+ "notes": "The cardinality bound does not require compactness. Start with a point in each path component, of which there are at most two by the sphere homotopy equivalence. Iteratively add a chart neighborhood around every current point and take closure. Each stage below the first uncountable ordinal has size at most the continuum because charts have that bound and closure points are limits of sequences in a first-countable Hausdorff space. The union is open and closed and meets every path component, so it is the whole manifold. Transport along an equivalence gives the base-universe instance, and lifting gives the converse."
+}

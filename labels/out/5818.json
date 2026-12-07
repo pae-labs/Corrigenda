@@ -1,0 +1,19 @@
+{
+ "number": 5818,
+ "declarations": [
+  {
+   "declaration": "Erdos1085.erdos_1085.variants.upper_lower_d5_odd",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "For p = ⌊d/2⌋, the old upper bound used (p−1)/p as the coefficient of n², twice the intended (p−1)/(2p). Since p ≥ 2, the pair-count bound f(d,n) ≤ n(n−1)/2 already proves the old upper conjunct with c₂ = 0.",
+   "affected_theorems": [
+    "Erdos1085.erdos_1085.variants.upper_lower_d5_odd"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The lower conjunct still requires the substantive Erdős–Pach lower bound. The lower-bound sign correction is confined to the docstring, and the theorem's sorry appears only in the proof."
+}

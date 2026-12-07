@@ -1,0 +1,17 @@
+{
+ "number": 5566,
+ "declarations": [
+  {
+   "declaration": "OeisA7468.conjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": false,
+   "error": "no_error",
+   "what_is_wrong": "The old statement omits the explicit assertion that a(38) is square. The prime sum gives a(38) = 207936 = 456², so substituting n = 38 proves the added reverse implication independently of the conjecture.",
+   "affected_theorems": []
+  }
+ ],
+ "denominator": "out_no_meaning_change",
+ "confidence": "high",
+ "notes": "The PR makes the existence claim explicit. The two versions are provably equivalent for this fixed sequence, and the old sorry appears only in the proof."
+}

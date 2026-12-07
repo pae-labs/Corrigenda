@@ -1,0 +1,13 @@
+{
+ "number": 173,
+ "merged": "2025-06-06",
+ "group": "early",
+ "before": "22d87e7f7ed214ca60d47477cf27dee1f27d9ada",
+ "after": "0ee1a03b780f0a880087768e643ecc2878a2b892",
+ "file": "FormalConjectures/Wikipedia/Kaplansky.lean",
+ "lean_files": 1,
+ "toolchain": "v4.17.0",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "4a8596a7790b5ca9e067da401c018b3206befbcf95c38121854d1a0158e7678a"
+}

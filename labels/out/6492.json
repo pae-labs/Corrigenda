@@ -1,0 +1,19 @@
+{
+ "number": 6492,
+ "declarations": [
+  {
+   "declaration": "Erdos673.erdos_673.variants.tao",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old hypotheses admit the divisor m = 1. Taking n = m = 1 makes the lower bound assert 1 ≤ G(1), but 1 has only one divisor, so G(1) is the empty sum and equals 0.",
+   "affected_theorems": [
+    "Erdos673.erdos_673.variants.tao"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old theorem has a sorry in its proof only. The edit to Erdos673.erdos_673.parts.i is confined to its docstring."
+}

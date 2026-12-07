@@ -1,0 +1,19 @@
+{
+ "number": 5288,
+ "declarations": [
+  {
+   "declaration": "Erdos769.erdos_769.variants.growth_rate",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old conjecture requires a cutoff at dimension zero, where the unit cube has a single point that belongs to every tile, so exact coverage requires exactly one tile. For any proposed cutoff c 0, the tile count max (c 0) 2 is at least the cutoff and cannot tile the zero-dimensional cube.",
+   "affected_theorems": [
+    "Erdos769.erdos_769.variants.growth_rate"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The counterexample refutes the proposition to the right of `answer(sorry) ↔`. The PR restricts the cutoff condition to positive dimensions, and the resulting conjecture remains open."
+}

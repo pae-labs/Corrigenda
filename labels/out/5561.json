@@ -1,0 +1,41 @@
+{
+ "number": 5561,
+ "declarations": [
+  {
+   "declaration": "OpenQuantumProblem35.ame_7_6_open",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old statement leaves the truth value of `ExistsAME 7 6` as `answer(sorry)`. The PR fills in `True` using the seven-party existence result.",
+   "affected_theorems": [
+    "OpenQuantumProblem35.ame_7_6_open"
+   ]
+  },
+  {
+   "declaration": "OpenQuantumProblem35.ame_7_10_open",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old statement leaves the truth value of `ExistsAME 7 10` as `answer(sorry)`. The PR fills in `True` using the seven-party existence result.",
+   "affected_theorems": [
+    "OpenQuantumProblem35.ame_7_10_open"
+   ]
+  },
+  {
+   "declaration": "OpenQuantumProblem35.ame_12_5_open",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old statement leaves the truth value of `ExistsAME 12 5` as `answer(sorry)`. The PR fills in `True` based on the cited stabilizer-state construction.",
+   "affected_theorems": [
+    "OpenQuantumProblem35.ame_12_5_open"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The labels use the source-level answers, which the repository's `FormalConjecturesAnswerPostpone` target preserves. The default elaborator already maps these propositional `answer(sorry)` placeholders to `True`, so the types are equivalent in the default build. The PR resolves three open answers, and `ame_7_exists_iff` is a new declaration with no old version."
+}

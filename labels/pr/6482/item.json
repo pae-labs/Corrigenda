@@ -1,0 +1,13 @@
+{
+ "number": 6482,
+ "merged": "2026-09-22",
+ "group": "main",
+ "before": "572881c4aff80866aafdbb078adf31e2d15c42c5",
+ "after": "59080b1faa6a1f240b9850f1807221de73484e0f",
+ "file": "FormalConjectures/Arxiv/2209.04540/SpectralSetsAndWeakTiling.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "bb68fd7328ac93af1b9bc6b13eba0934575a35e5874e205e01da209624f89807"
+}

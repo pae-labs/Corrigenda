@@ -1,0 +1,19 @@
+{
+ "number": 5790,
+ "declarations": [
+  {
+   "declaration": "Erdos564.erdos_564",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "Lean inferred c : ℕ, so c > 0 forced c ≥ 1 and the conjecture required R₃(n) ≥ 2^(2^n) for all sufficiently large n. The Erdős–Hajnal–Rado upper bound gives R₃(n) < 2^(2^n) for large n, ruling out every positive natural c.",
+   "affected_theorems": [
+    "Erdos564.erdos_564"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The false claim is the proposition on the right side of the biconditional. Its left side is answer(sorry), so the old theorem type itself contains sorry."
+}

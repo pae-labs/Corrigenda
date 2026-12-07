@@ -1,0 +1,19 @@
+{
+ "number": 5846,
+ "declarations": [
+  {
+   "declaration": "Erdos1110.erdos_1110",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old conclusion requires infinitely many nonrepresentable integers each coprime to p * q, while the intended conclusion requires an infinite pairwise coprime family of nonrepresentable integers. The old coprimality condition allows every member to share a prime factor that does not divide p * q.",
+   "affected_theorems": [
+    "Erdos1110.erdos_1110"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The old theorem type contains answer(sorry). The new conclusion implies the old one because each distinct prime divisor of p * q can divide at most one member of a pairwise coprime family. The PR's bound of two should be replaced by the number of distinct prime divisors of p * q. The PR does not establish the truth of either conjecture."
+}

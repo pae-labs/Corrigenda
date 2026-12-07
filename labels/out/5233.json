@@ -1,0 +1,19 @@
+{
+ "number": 5233,
+ "declarations": [
+  {
+   "declaration": "OeisA111291.conjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement requires the bound for every real x > 1, although Colton's conjecture only requires it for sufficiently large x. At x = 3/2, the count is 1, but 0 < log(3/2) < 1/2 makes x / (2 log x) greater than 3/2.",
+   "affected_theorems": [
+    "OeisA111291.conjecture"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old sorry occurs only in the proof."
+}

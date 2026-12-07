@@ -1,0 +1,19 @@
+{
+ "number": 5817,
+ "declarations": [
+  {
+   "declaration": "Erdos11.erdos_11.variants.granville_soundararajan",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The conclusion has the congruence in the wrong polarity. It asserts infinitude of the Wieferich primes satisfying 2^p ≡ 2 mod p², whereas the cited result asserts infinitude of the non-Wieferich primes satisfying 2^p ≢ 2 mod p².",
+   "affected_theorems": [
+    "Erdos11.erdos_11.variants.granville_soundararajan"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The cited result establishes the intended polarity and leaves the truth of the old implication unresolved. The old declaration uses sorry only in its proof."
+}

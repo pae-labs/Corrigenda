@@ -1,0 +1,13 @@
+{
+ "number": 5838,
+ "merged": "2026-09-18",
+ "group": "main",
+ "before": "fc069d9a467039ec6ab99cfdc1afe6d9f4eaf459",
+ "after": "8c73b3507ef968582b863911995267130f9cfa7b",
+ "file": "FormalConjectures/Books/UniformDistributionOfSequences/Equidistribution.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "54bb9f1f6273c476041d12e0edcbffa9fb8db221c4ee6e1b49d60a47c73dce89"
+}

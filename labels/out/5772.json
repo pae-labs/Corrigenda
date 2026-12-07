@@ -1,0 +1,19 @@
+{
+ "number": 5772,
+ "declarations": [
+  {
+   "declaration": "Erdos855.erdos_855",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old nested eventual quantifiers let the threshold for y depend on x. The intended conjecture requires a single N such that π(x + y) ≤ π(x) + π(y) for every pair x, y ≥ N.",
+   "affected_theorems": [
+    "Erdos855.erdos_855"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The uniform-threshold conjecture implies the old right-hand side. The PR does not establish whether the old conjecture is true or false. The only affected theorem contains answer(sorry) in its old type."
+}

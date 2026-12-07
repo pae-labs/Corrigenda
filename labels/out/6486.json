@@ -1,0 +1,30 @@
+{
+ "number": 6486,
+ "declarations": [
+  {
+   "declaration": "Erdos1180.erdos_1180.variants.shparlinski",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old cubic bound applies to every prime, while the intended bound starts at a threshold depending on ε. For ε = log(3/2)/log p, the only admissible denominator is 1, so representing −1 modulo p requires p − 1 summands, which exceeds K ε⁻³ for sufficiently large p and any fixed K.",
+   "affected_theorems": [
+    "Erdos1180.erdos_1180.variants.shparlinski"
+   ]
+  },
+  {
+   "declaration": "Erdos1180.erdos_1180.variants.glibichuk",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old quadratic bound applies to every prime, while the intended bound starts at a threshold depending on ε. For ε = log(3/2)/log p, the only admissible denominator is 1, so representing −1 modulo p requires p − 1 summands, which exceeds K ε⁻² for sufficiently large p and any fixed K.",
+   "affected_theorems": [
+    "Erdos1180.erdos_1180.variants.glibichuk"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The qualitative all-primes result ensures that the set whose infimum defines C ε is nonempty for every ε > 0, so the lower bound C ε ≥ p − 1 applies."
+}

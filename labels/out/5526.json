@@ -1,0 +1,19 @@
+{
+ "number": 5526,
+ "declarations": [
+  {
+   "declaration": "Erdos386.erdos_386",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old statement requires a single fixed k to work for infinitely many n. The intended question allows k to vary with n, so an infinite family of solutions would suffice even if each fixed k worked for only finitely many n.",
+   "affected_theorems": [
+    "Erdos386.erdos_386"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The sole affected theorem contains answer(sorry) in its old statement."
+}

@@ -1,0 +1,19 @@
+{
+ "number": 5755,
+ "declarations": [
+  {
+   "declaration": "Mathoverflow10799.mathoverflow_10799.variants.weak_kahn_kalai",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old theorem allows arbitrary intervals without requiring μ_t(F) = 1/2, and uses C to scale the required endpoint ratio while fixing the optimality coefficient at 1000. For ε = 1/2 and any C > 0, take F to be all nonempty subsets, s = 1001/n, and t = 1/2 with n large enough that n/2002 > C√n. The interval satisfies the old hypotheses and IsOptimal fails throughout it.",
+   "affected_theorems": [
+    "Mathoverflow10799.mathoverflow_10799.variants.weak_kahn_kalai"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "For the counterexample, m = μ_p(F) = 1 − (1−p)^n and the edge boundary is n(1−p)^(n−1). Since m log(1/m) ≤ 1−m, IsOptimal would imply np ≤ 1000(1−p), which fails for every p ≥ 1001/n."
+}

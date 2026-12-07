@@ -1,0 +1,17 @@
+{
+ "number": 5836,
+ "declarations": [
+  {
+   "declaration": "Koethe.KotherConjecture.variants.matrixOver_KotherRadical",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": false,
+   "error": "no_error",
+   "what_is_wrong": "The old docstring named R as the ring whose radical was being computed. The Lean statement already gave the radical of the matrix ring as the ideal of matrices with entries in the radical of R, for any finite index type.",
+   "affected_theorems": []
+  }
+ ],
+ "denominator": "out_no_meaning_change",
+ "confidence": "high",
+ "notes": "The PR description mentions removing unused nil-ideal binders, but those binders are already absent at the specified before commit. The diff changes only the docstring. The old sorry occurs in the proof."
+}

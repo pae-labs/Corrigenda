@@ -1,0 +1,30 @@
+{
+ "number": 5842,
+ "declarations": [
+  {
+   "declaration": "Erdos688.erdos_688.parts.i.lower_bound",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The comparison function only has to be Big-O of epsilonFunction. Filling the answer with the constant zero function satisfies this for any epsilonFunction.",
+   "affected_theorems": [
+    "Erdos688.erdos_688.parts.i.lower_bound"
+   ]
+  },
+  {
+   "declaration": "Erdos688.erdos_688.parts.i.upper_bound",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The comparison function only has to bound epsilonFunction up to a constant factor. The constant one function works because epsilonFunction n lies in [0, 1] for n ≥ 2.",
+   "affected_theorems": [
+    "Erdos688.erdos_688.parts.i.upper_bound"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The old statements have independent answer placeholders. The replacement requires a single comparison function to satisfy both Big-O directions."
+}

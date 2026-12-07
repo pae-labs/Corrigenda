@@ -1,0 +1,30 @@
+{
+ "number": 5794,
+ "declarations": [
+  {
+   "declaration": "Erdos409.erdos_409.parts.iii",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old statement took a density α and a proof that the set has density α as hypotheses, so choosing `answer(α)` closed the equality by `rfl`. If the set has no natural density, the premise is impossible and the statement holds vacuously for any answer.",
+   "affected_theorems": [
+    "Erdos409.erdos_409.parts.iii"
+   ]
+  },
+  {
+   "declaration": "Erdos409.erdos_409.variants.sigma",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old statement required a least prime-hitting index for every n > 1. Since `IsLeast` requires membership in the set of prime-hitting indices, this would imply universal termination, while the source asks for the count only when an orbit reaches a prime.",
+   "affected_theorems": [
+    "Erdos409.erdos_409.variants.sigma"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "Both old theorem types contain `answer(sorry)`. The PR treats universal termination of the σ iteration as open."
+}

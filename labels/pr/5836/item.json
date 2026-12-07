@@ -1,0 +1,13 @@
+{
+ "number": 5836,
+ "merged": "2026-09-22",
+ "group": "main",
+ "before": "4a7594e93fb5603d2f447fe11e3f80163f262b6e",
+ "after": "7817a80ea0edf3f9c6e00bb2d1ed668713d8eed7",
+ "file": "FormalConjectures/Wikipedia/Koethe.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "7bffd6c03696e17b9ef245b644a6e396287e6a1d177a0886605b9b31e32d1ffd"
+}

@@ -1,0 +1,41 @@
+{
+ "number": 583,
+ "declarations": [
+  {
+   "declaration": "Invariant_subspace_problem",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement permits the one-dimensional separable Hilbert space H = ℂ. For the identity operator, the only complex subspaces are {0} and H, so no subspace satisfies both required inequalities.",
+   "affected_theorems": [
+    "Invariant_subspace_problem"
+   ]
+  },
+  {
+   "declaration": "Invariant_subspace_problem_finite_dimensional",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "Finite dimensionality alone permits H = ℂ, which has complex dimension one. The identity operator on this space has no nonzero proper subspace to preserve.",
+   "affected_theorems": [
+    "Invariant_subspace_problem_finite_dimensional"
+   ]
+  },
+  {
+   "declaration": "Invariant_subspace_problem_normal_operator",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement permits the normal identity operator on the one-dimensional Hilbert space H = ℂ. Its only invariant subspaces are {0} and H, both excluded by the conclusion.",
+   "affected_theorems": [
+    "Invariant_subspace_problem_normal_operator"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The fix adds the dimension-at-least-two hypothesis to all three statements. In each old declaration, `sorry` appears only in the proof."
+}

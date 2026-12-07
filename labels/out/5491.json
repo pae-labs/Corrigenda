@@ -1,0 +1,19 @@
+{
+ "number": 5491,
+ "declarations": [
+  {
+   "declaration": "Erdos520.IsRademacherMultiplicative",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old definition omits measurability of the prime values. Independent fair signs masked to zero by Boolean coordinates invisible to the sigma-algebra satisfy the old independence and half-mass conditions, even though the event f(2) = 0 has full outer measure.",
+   "affected_theorems": [
+    "Erdos520.erdos_520"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "On the all-zero mask slice, which has full outer measure, the multiplicative extension is zero except at 1, so its normalized limsup is zero. This refutes the old right-hand side for every positive c. The affected theorem's old type contains answer(sorry)."
+}

@@ -1,0 +1,19 @@
+{
+ "number": 5747,
+ "declarations": [
+  {
+   "declaration": "OeisA87455.SatisfiesBenford",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old predicate checks only the frequencies of the nine leading digits, leaving the distribution within each leading-digit interval unconstrained. For example, the sequence floor(10^{frac(n√2)}) has the required first-digit frequencies by equidistribution, but the limiting proportion with significand at most 1 is log₁₀(2), whereas full Benford's law requires 0.",
+   "affected_theorems": [
+    "OeisA87455.conjecture"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The old `leadingDigit` helper correctly computes the leading digit. The fix replaces its use with a significand calculation. The text of `OeisA87455.conjecture` is unchanged, but its meaning changes through `SatisfiesBenford`, and its old statement contains `answer(sorry)`."
+}

@@ -1,0 +1,19 @@
+{
+ "number": 5785,
+ "declarations": [
+  {
+   "declaration": "Erdos429.erdos_429",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old statement rules out a universal guarantee only for nonnegative shifts, leaving negative shifts untested. Take A = {p_k + 1}, where the primes p_k are chosen sufficiently far apart with p_k ≡ 1 mod (k+2)!: for each n ≥ 0, every sufficiently late p_k + 1 + n is a larger multiple of n+2, while the shift −1 sends all of A to primes.",
+   "affected_theorems": [
+    "Erdos429.erdos_429"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "Indexing from k = 0, for each prime q the tail k ≥ q−2 lies in one residue class modulo q, and the earlier terms occupy at most q−2 further classes. The primes in the prescribed progressions can be chosen large enough to meet any tending-to-infinity sparsity bound. The old statement uses answer(False), and the sole sorry is in the proof."
+}

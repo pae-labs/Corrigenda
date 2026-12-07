@@ -1,0 +1,30 @@
+{
+ "number": 5466,
+ "declarations": [
+  {
+   "declaration": "Erdos1043.erdos_1043",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The local subtype instance restricts planar Lebesgue measure to the projection line, which has planar measure zero. Taking u = 1 therefore gives projection volume 0 for every eligible polynomial, making the right-hand side true and its equivalence to False false.",
+   "affected_theorems": [
+    "Erdos1043.erdos_1043"
+   ]
+  },
+  {
+   "declaration": "Erdos1043.erdos_1043.variants.weak",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The local subtype instance gives every projected set volume 0 because the entire projection line has planar Lebesgue measure zero. The fixed direction u = 1 witnesses the 3.3 bound for every polynomial without using either polynomial hypothesis.",
+   "affected_theorems": [
+    "Erdos1043.erdos_1043.variants.weak"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "Removing the local instance changes the measure inferred for volume in both theorem types. Both occurrences of sorry are in proof bodies."
+}

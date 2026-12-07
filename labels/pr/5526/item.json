@@ -1,0 +1,13 @@
+{
+ "number": 5526,
+ "merged": "2026-09-11",
+ "group": "main",
+ "before": "c5f1eefaaa4dc9e202ec61dddfc1daca5c217338",
+ "after": "d3a6eac7b4358ef23ac555bcc35cf4e12f5e5bf8",
+ "file": "FormalConjectures/ErdosProblems/386.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "b563622dd5a266e6a022036c867c746bef712c2b06fb6f73402af43548fe94ac"
+}

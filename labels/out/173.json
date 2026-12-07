@@ -1,0 +1,30 @@
+{
+ "number": 173,
+ "declarations": [
+  {
+   "declaration": "counter_unit_conjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement fixes an arbitrary carrier K and requires that it admit a field structure of every allowed characteristic. Taking K = ZMod 2 and p = 0 is a counterexample because a two-element carrier cannot support a characteristic-zero field.",
+   "affected_theorems": [
+    "counter_unit_conjecture"
+   ]
+  },
+  {
+   "declaration": "counter_unit_conjecture_weak",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "For the chosen characteristic p, the old statement requires a field structure on the arbitrary carrier K supplied as a section parameter. The allowed choice p = 0 with K = ZMod 2 is impossible because a characteristic-zero field has an injective natural-number cast.",
+   "affected_theorems": [
+    "counter_unit_conjecture_weak"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The expanded `omit hG` also removes unrelated ambient torsion-free group parameters from `promislow_group_is_torsionfree`, `unit_conjecture.counterexamples.i`, and `unit_conjecture.counterexamples.ii`. Those propositions are equivalent to their old forms because the old ambient group can be instantiated with the trivial group."
+}

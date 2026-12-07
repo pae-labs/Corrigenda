@@ -1,0 +1,19 @@
+{
+ "number": 5798,
+ "declarations": [
+  {
+   "declaration": "Erdos325.erdos_325.variants.wooley",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old statement gives a lower bound of order x^0.917 for the count of sums of three cubes, while Wooley's cited result gives a lower bound of order x^0.91709477. The latter rate exceeds the former by the unbounded factor x^0.00009477.",
+   "affected_theorems": [
+    "Erdos325.erdos_325.variants.wooley"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The theorem's sorry occurs only in its proof."
+}

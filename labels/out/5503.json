@@ -1,0 +1,19 @@
+{
+ "number": 5503,
+ "declarations": [
+  {
+   "declaration": "Kakeya.kakeya_finite",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old theorem allows dimension zero, where the empty finset in `Fin 0 → ZMod 2` satisfies `IsKakeyaFinite` vacuously because there are no nonzero directions. Since `0 - 1 = 0` in `ℕ`, the claimed lower bound at this witness is `1 ≤ 0`.",
+   "affected_theorems": [
+    "Kakeya.kakeya_finite"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old `sorry` occurs only in the proof body."
+}

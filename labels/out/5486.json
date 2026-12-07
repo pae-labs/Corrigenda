@@ -1,0 +1,41 @@
+{
+ "number": 5486,
+ "declarations": [
+  {
+   "declaration": "Erdos593.erdos_593",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement reduced the classification to whether obligatoriness is equivalent to 2-colorability. Under the default Lean settings it asserted this false equivalence: the triples {0,1,2} and {0,1,3} form a 2-colorable hypergraph that cannot occur in a linear 3-uniform hypergraph of uncountable chromatic cardinal.",
+   "affected_theorems": [
+    "Erdos593.erdos_593"
+   ]
+  },
+  {
+   "declaration": "Erdos593.erdos_593.variants.two_colorable_implies_obligatory",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old Prop-valued answer hole defaults to True, so the statement asserted that every finite 2-colorable 3-uniform hypergraph is obligatory. Color the shared pair of {0,1,2} and {0,1,3} one color and the other two vertices another color; these two edges cannot both occur in a linear host of uncountable chromatic cardinal because they share two vertices.",
+   "affected_theorems": [
+    "Erdos593.erdos_593.variants.two_colorable_implies_obligatory"
+   ]
+  },
+  {
+   "declaration": "Erdos593.erdos_593.variants.graph_case_bipartite_obligatory",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old conclusion `Nonempty (F ↪g G)` required an induced copy, including preservation of nonadjacency. The edgeless bipartite graph on `Fin 2` has no induced copy in the complete graph on `Set ℕ`, whose chromatic cardinal is 2^ℵ₀.",
+   "affected_theorems": [
+    "Erdos593.erdos_593.variants.graph_case_bipartite_obligatory"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The sorry flags follow the old source syntax, and the truth labels use the repository's default elaboration of Prop-valued `answer(sorry)` as `True`. The necessary-direction theorem retains its proposition under that elaboration. The deleted `implications_combine` lemma correctly combined its two hypotheses."
+}

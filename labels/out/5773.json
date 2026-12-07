@@ -1,0 +1,112 @@
+{
+ "number": 5773,
+ "declarations": [
+  {
+   "declaration": "Erdos785.erdos_785",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old hypotheses allow a zero summand even though the counting function excludes it. Translating the sparser set of a Ruzsa pair so that its minimum becomes zero gives an exact additive complement whose counting excess tends to minus infinity along a subsequence.",
+   "affected_theorems": [
+    "Erdos785.erdos_785"
+   ]
+  },
+  {
+   "declaration": "Erdos785.erdos_785.variants.danzer",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": false,
+   "error": "no_error",
+   "what_is_wrong": "Translating both sets by one turns any old witness into a positive witness. The translation preserves eventual sum coverage and changes each count by at most one, which preserves exactness because both counts tend to infinity.",
+   "affected_theorems": []
+  },
+  {
+   "declaration": "Erdos785.erdos_785.variants.sarkozy_szemeredi",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": false,
+   "error": "no_error",
+   "what_is_wrong": "The conclusion already follows from the infinitude of A and B. At arbitrarily large x where B(x) jumps by one, B(x) − x/A(x) jumps by at least 1 − 1/A(x), so it cannot converge to zero.",
+   "affected_theorems": []
+  },
+  {
+   "declaration": "Erdos785.erdos_785.variants.chen_fang",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old bound uses A(x)^c even when A is the denser set. Take a positive exact additive complement pair and name the denser side A, so B(x) ≤ A(x) eventually by the Narkiewicz limits. Then x ∼ A(x)B(x) implies |A(x)B(x) − x| = O(A(x)^2), contradicting the old statement at c = 2.",
+   "affected_theorems": [
+    "Erdos785.erdos_785.variants.chen_fang"
+   ]
+  },
+  {
+   "declaration": "Erdos785.erdos_785.variants.narkiewicz",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": false,
+   "error": "no_error",
+   "what_is_wrong": "Translating both sets by one preserves exactness and changes each counting function by at most one. Since both counts tend to infinity, the claimed doubling-ratio limits transfer back to the original pair.",
+   "affected_theorems": []
+  },
+  {
+   "declaration": "Erdos785.erdos_785.variants.ruzsa_upper_bound",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old existential permits a zero-containing witness. A single such pair obtained by translating a set in Ruzsa's construction has negative excess infinitely often, so it witnesses the old bound for every w tending to infinity.",
+   "affected_theorems": [
+    "Erdos785.erdos_785.variants.ruzsa_upper_bound"
+   ]
+  },
+  {
+   "declaration": "Erdos785.erdos_785.variants.ruzsa_lower_bound",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old hypotheses admit the translated Ruzsa pair whose excess is negative at arbitrarily large x. Taking ε = 1 makes either disjunct require the excess to be eventually positive.",
+   "affected_theorems": [
+    "Erdos785.erdos_785.variants.ruzsa_lower_bound"
+   ]
+  },
+  {
+   "declaration": "Erdos785.erdos_785.variants.chen_fang_limsup",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old hypotheses admit the translated Ruzsa pair. Its exactness gives limsup 1, strictly below 3 − √3, while its excess tends to minus infinity along a subsequence.",
+   "affected_theorems": [
+    "Erdos785.erdos_785.variants.chen_fang_limsup"
+   ]
+  },
+  {
+   "declaration": "Erdos785.erdos_785.variants.chen_conjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The universal claim on the right is false for the translated Ruzsa pair, which has limsup 1 and excess tending to minus infinity along a subsequence. The left side is answer(sorry), so the truth of the full equivalence depends on the unspecified answer.",
+   "affected_theorems": [
+    "Erdos785.erdos_785.variants.chen_conjecture"
+   ]
+  },
+  {
+   "declaration": "Erdos785.erdos_785.variants.chen_fang_sharp",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old existential permits zero-containing witnesses. Adding zero to a positive witness preserves eventual sum coverage, the limsup of 3/2, and the infinitely many points with excess one.",
+   "affected_theorems": [
+    "Erdos785.erdos_785.variants.chen_fang_sharp"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "For the shared counterexample, take the positive pair from the cited Ruzsa upper bound with w(x) = x^(1/4). On an infinite subsequence where the excess is below w(x), fix the orientation so A(x) ≥ B(x). Exactness gives A(x) ≥ √(x/2) eventually on that subsequence. Set m = min B and replace B by B − m. At y = x − m the new B count is B(x) − 1 and the A count is at most A(x), so the new excess is at most the old excess minus A(x) plus m. The translation preserves eventual sum coverage and exactness. Only chen_conjecture contains a sorry in its old type."
+}

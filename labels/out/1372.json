@@ -1,0 +1,19 @@
+{
+ "number": 1372,
+ "declarations": [
+  {
+   "declaration": "Equidistribution.isAccumulationPoint_three_halves_pow",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement asks for an accumulation point of the raw powers (3/2)^n, omitting the fractional part. The powers tend to +∞, so every bounded neighborhood contains only finitely many terms and can be shrunk to exclude all terms distinct from its center.",
+   "affected_theorems": [
+    "Equidistribution.isAccumulationPoint_three_halves_pow"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The only affected old theorem contains `answer(sorry)` in its type. The PR also adds a separate existence theorem with no old declaration."
+}

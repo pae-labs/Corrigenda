@@ -1,0 +1,19 @@
+{
+ "number": 5830,
+ "declarations": [
+  {
+   "declaration": "Erdos700.erdos_700.parts.i",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old answer slot was a proposition in the scope of an already-bound composite n. Filling it with `f n = n / P n` makes the goal `Iff.rfl` for every admissible n and gives no characterization of the qualifying integers.",
+   "affected_theorems": [
+    "Erdos700.erdos_700.parts.i"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The fix asks for one `Set ℕ` at the top level and includes the compositeness conditions in its membership predicate."
+}

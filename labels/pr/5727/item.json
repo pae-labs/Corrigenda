@@ -1,0 +1,13 @@
+{
+ "number": 5727,
+ "merged": "2026-09-13",
+ "group": "main",
+ "before": "c785aa53d5754a56084f8e42a35000a05cc65cea",
+ "after": "5faef0c4dc3d226f8f9a9fc8f581b6221283eb6e",
+ "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture133.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "226912ab42a1c1a4ff34aec12dcc58df1865371d40213f37a6da4ba46c728b95"
+}

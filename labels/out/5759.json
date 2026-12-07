@@ -1,0 +1,19 @@
+{
+ "number": 5759,
+ "declarations": [
+  {
+   "declaration": "Green51.green_51.upper_ap",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old statement requires an eventual upper bound with exponent exactly 2/3. Ruzsa's result gives the bound with exponent 2/3 + ε for each ε > 0, with a constant that may depend on ε, and no fixed multiplier can absorb the unbounded factor (log N)^ε.",
+   "affected_theorems": [
+    "Green51.green_51.upper_ap"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR describes the old bound as unproved. The old theorem's `sorry` occurs only in its proof."
+}

@@ -1,0 +1,22 @@
+{
+ "number": 5793,
+ "declarations": [
+  {
+   "declaration": "Erdos522.KacCoefficients",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old default uses Lebesgue volume, which gives both coefficient sets {-1, 1} and {0, 1} measure zero. Conditioning on either set therefore gives the zero measure, so the old uniformity condition requires each coefficient's law to have total mass zero, which is impossible for an almost-everywhere measurable coefficient on a probability space.",
+   "affected_theorems": [
+    "Erdos522.erdos_522",
+    "Erdos522.erdos_522.variants.zero_one",
+    "Erdos522.erdos_522.variants.number_real_roots",
+    "Erdos522.erdos_522.variants.yakir_solution"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "All four theorem types use the changed default. The main theorem and zero-one variant contain answer(sorry) in their old types. The real-roots and Yakir variants contain sorry only in their proofs."
+}

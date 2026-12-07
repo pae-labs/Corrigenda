@@ -1,0 +1,13 @@
+{
+ "number": 574,
+ "merged": "2025-08-14",
+ "group": "early",
+ "before": "3b23adfde329b1450114d25ba9bf80bf96a2a93b",
+ "after": "d9578ae075bdcc11e9bcf40231a9133304cc1738",
+ "file": "FormalConjectures/Arxiv/1506.05785/MaximumAngle.lean",
+ "lean_files": 1,
+ "toolchain": "v4.17.0",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "8e28c5eb829e92abf7a5a921f42364cbb8b255d7c9861a68a3814a9de95d9d67"
+}

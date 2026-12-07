@@ -1,0 +1,19 @@
+{
+ "number": 1382,
+ "declarations": [
+  {
+   "declaration": "Erdos14.erdos_14b",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old existential quantifier scopes over the biconditional, so a negative answer requires only one set for which the little-o bound fails. The empty set supplies that witness because its count is N, while the intended negative answer requires the bound to fail for every set.",
+   "affected_theorems": [
+    "Erdos14.erdos_14b"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The old statement reduces to the forward implication from answer(sorry) to the existence claim. Its truth is immediate for a negative answer and depends on the existence claim for a positive answer. The edit to Erdos14.erdos_14a is equivalent."
+}

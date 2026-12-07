@@ -1,0 +1,19 @@
+{
+ "number": 5494,
+ "declarations": [
+  {
+   "declaration": "Green49.green_49",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old bound requires at most K^C translates for one fixed exponent C across all dimensions. For A = 𝔽₂ⁿ \\ {0} with n ≥ 2, the doubling ratio K = 2ⁿ/(2ⁿ−1) tends to 1, so K^C < 2 for sufficiently large n, yet every subspace of size at most |A| is proper and a single translate cannot cover A.",
+   "affected_theorems": [
+    "Green49.green_49"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old theorem type uses answer(True). Its only sorry is in the proof."
+}

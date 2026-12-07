@@ -1,0 +1,30 @@
+{
+ "number": 5795,
+ "declarations": [
+  {
+   "declaration": "Erdos418.erdos_418.variants.sigma",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old statement requires the nonaliquots to contain a subset whose natural density exists and is positive. The cited result gives the nonaliquots positive lower density, which alone does not guarantee such a subset.",
+   "affected_theorems": [
+    "Erdos418.erdos_418.variants.sigma"
+   ]
+  },
+  {
+   "declaration": "Erdos418.erdos_418.variants.density",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old statement asks whether the non-cototients contain a subset whose natural density exists and is positive. This is a stronger question than asking whether the set of non-cototients has positive lower density.",
+   "affected_theorems": [
+    "Erdos418.erdos_418.variants.density"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR's example, the union of the intervals (4^k, 2·4^k], has lower density 1/3. Every subset has the same count at cutoffs 2·4^k and 4^(k+1), so any natural density it has must be zero. This establishes strictness in general and leaves the stronger properties of the two specific sets unresolved."
+}

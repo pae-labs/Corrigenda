@@ -1,0 +1,13 @@
+{
+ "number": 5763,
+ "merged": "2026-09-18",
+ "group": "main",
+ "before": "b5c1f95743802cbbc47fc7093647bec9c8c803f8",
+ "after": "dad8f20847def1241950d466768df630e74ad00d",
+ "file": "FormalConjectures/Kourovka/1_74.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "98440c50f0d98ea5f549cdc759d6df4e76f357f642210babbb76c8880d4d83d8"
+}

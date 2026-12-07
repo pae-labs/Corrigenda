@@ -1,0 +1,19 @@
+{
+ "number": 5531,
+ "declarations": [
+  {
+   "declaration": "Erdos36.minimum_overlap.variants.lower.erdos_1955",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old statement requires the liminf of M(n)/n to be strictly greater than 1/4, but Erdős's 1955 estimate M(n) > n/4 yields only a non-strict lower bound on the liminf. For example, 1/4 + 1/n is strictly above 1/4 for every positive n and converges to 1/4.",
+   "affected_theorems": [
+    "Erdos36.minimum_overlap.variants.lower.erdos_1955"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR says later stronger bounds imply the old strict inequality. The error is in the strength of the bound attributed to the 1955 result."
+}

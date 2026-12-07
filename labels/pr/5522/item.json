@@ -1,0 +1,13 @@
+{
+ "number": 5522,
+ "merged": "2026-09-10",
+ "group": "main",
+ "before": "ef89599ccc96c30a92df5b55000f460cf2599f52",
+ "after": "44e60179794485b28cdf2f7a090daa60463746f4",
+ "file": "FormalConjectures/OEIS/113010.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "34ff3bb3732ca5436824c18fc789ff0507ae31807ca3f782b7d7740235d5d719"
+}

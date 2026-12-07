@@ -1,0 +1,23 @@
+diff --git a/FormalConjectures/ErdosProblems/1043.lean b/FormalConjectures/ErdosProblems/1043.lean
+index b7b4d57c..4ce1af1c 100644
+--- a/FormalConjectures/ErdosProblems/1043.lean
++++ b/FormalConjectures/ErdosProblems/1043.lean
+@@ -32,8 +32,6 @@ namespace Erdos1043
+ 
+ open MeasureTheory Polynomial
+ 
+-attribute [local instance] Measure.Subtype.measureSpace
+-
+ /-- The set $\{ z \in \mathbb{C} : \lvert f(z)\rvert\leq 1\}$ -/
+ def levelSet (f : Polynomial ℂ) : Set ℂ :=
+   {z : ℂ | ‖f.eval z‖ ≤ 1}
+@@ -47,6 +45,9 @@ onto $\ell$ has measure at most $2$?
+ 
+ Pommerenke [Po61] proved that the answer is no.
+ 
++The projection onto the line $\ell = \mathbb{R} u$ is measured with the Lebesgue measure of that
++line, so `volume` of the projected set is its length.
++
+ This was formalized in Lean by Alexeev using Aristotle.
+ -/
+ @[category research solved, AMS 28 30,

@@ -1,0 +1,30 @@
+{
+ "number": 5514,
+ "declarations": [
+  {
+   "declaration": "SteinerSystems.infinitely_many_steiner_t4",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old statement omits the restriction 4 < k < n. For each n ≥ 4, the single block consisting of all n points gives an S(4, n, n), and varying n gives infinitely many distinct systems.",
+   "affected_theorems": [
+    "SteinerSystems.infinitely_many_steiner_t4"
+   ]
+  },
+  {
+   "declaration": "SteinerSystems.infinitely_many_steiner_t5",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old statement omits the restriction 5 < k < n. For each n ≥ 5, the single block consisting of all n points gives an S(5, n, n), and varying n gives infinitely many distinct systems.",
+   "affected_theorems": [
+    "SteinerSystems.infinitely_many_steiner_t5"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "Both old theorem types are free of `sorry`. The `sorry` in each declaration is in its proof body."
+}

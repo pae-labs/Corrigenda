@@ -1,0 +1,30 @@
+{
+ "number": 5813,
+ "declarations": [
+  {
+   "declaration": "Erdos12.erdos_12.variants.schoen",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old `=O[atTop]` bound requires one constant C > 0 to satisfy |A ∩ [1,N]| ≤ C N^(2/3) for every sufficiently large N. Schoen's result guarantees the inequality for infinitely many N.",
+   "affected_theorems": [
+    "Erdos12.erdos_12.variants.schoen"
+   ]
+  },
+  {
+   "declaration": "Erdos12.erdos_12.variants.baier",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old `=O[atTop]` bound requires one constant C > 0 to satisfy |A ∩ [1,N]| ≤ C N^(2/3)/log N for every sufficiently large N. Baier's result guarantees the inequality for infinitely many N.",
+   "affected_theorems": [
+    "Erdos12.erdos_12.variants.baier"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR gives no counterexample to either old bound. Both occurrences of `sorry` are in proof bodies."
+}

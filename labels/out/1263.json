@@ -1,0 +1,19 @@
+{
+ "number": 1263,
+ "declarations": [
+  {
+   "declaration": "Erdos90.erdos_90",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old existential claim requires equality for every n, although the intended equality only needs to hold for all sufficiently large n. At n = 1, a singleton has zero unit-distance pairs, while 1 raised to 1 + O(1) equals 1 for every choice of O.",
+   "affected_theorems": [
+    "Erdos90.erdos_90"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The counterexample refutes the existential claim on the left of the equivalence. The right side is the unresolved `answer(sorry)` placeholder in the theorem type."
+}

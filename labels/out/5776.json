@@ -1,0 +1,19 @@
+{
+ "number": 5776,
+ "declarations": [
+  {
+   "declaration": "Erdos60.erdos_60.variants.he_ma_yang",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old statement used `Even q`, extending the uniform lower bound on the number of 4-cycles to even orders beyond powers of two. When the extremal number is below q(q+1)^2/2, a graph can satisfy the old edge hypothesis while having fewer than the q(q+1)^2/2 + 1 edges required by the cited result.",
+   "affected_theorems": [
+    "Erdos60.erdos_60.variants.he_ma_yang"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR identifies a gap in the cited justification and supplies no counterexample to the old bound. The old `sorry` appears only in the proof."
+}

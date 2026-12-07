@@ -1,0 +1,17 @@
+{
+ "number": 5574,
+ "declarations": [
+  {
+   "declaration": "Erdos633.erdos_633",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": false,
+   "error": "no_error",
+   "what_is_wrong": "The old `research open` tag was outdated because the classification had been published. The theorem's statement retains the same `answer(sorry)` placeholder for the classification set.",
+   "affected_theorems": []
+  }
+ ],
+ "denominator": "out_no_meaning_change",
+ "confidence": "high",
+ "notes": "The PR updates the category tag, adds a citation and explanatory text, and suppresses a linter locally. The theorem's type and proof are identical."
+}

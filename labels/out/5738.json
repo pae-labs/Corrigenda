@@ -1,0 +1,30 @@
+{
+ "number": 5738,
+ "declarations": [
+  {
+   "declaration": "InscribedSquare.exists_inscribed_rectangle_of_smooth",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old hypotheses allow smooth topological embeddings with vanishing velocity, so the statement asserts rectangles of every positive aspect ratio for curves outside the cited result's scope. For example, γ(e^{it}) = (cos t, sin³ t) satisfies the old hypotheses and has zero velocity at t = 0.",
+   "affected_theorems": [
+    "InscribedSquare.exists_inscribed_rectangle_of_smooth"
+   ]
+  },
+  {
+   "declaration": "InscribedSquare.exists_inscribed_square_of_C2",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old hypotheses allow C² topological embeddings with vanishing velocity, so the statement asserts an inscribed square beyond the cited result's scope. For example, γ(e^{it}) = (cos t, sin³ t) satisfies the old hypotheses and has zero velocity at t = 0.",
+   "affected_theorems": [
+    "InscribedSquare.exists_inscribed_square_of_C2"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The example shows that the old hypotheses admit a strictly larger class of curves. The PR supplies no counterexample to either existence conclusion. Both occurrences of `sorry` are in proof bodies."
+}

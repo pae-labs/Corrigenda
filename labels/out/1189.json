@@ -1,0 +1,30 @@
+{
+ "number": 1189,
+ "declarations": [
+  {
+   "declaration": "Erdos253.RepresentsAPs",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "Over ℤ, the predicate tests downward infinite progressions such as −1, −2, −3, …. A strictly increasing integer sequence has only finitely many negative terms, so its distinct-term sums are bounded below and meet that progression only finitely often.",
+   "affected_theorems": [
+    "Erdos253.erdos_253"
+   ]
+  },
+  {
+   "declaration": "Erdos253.erdos_253",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old `RepresentsAPs` hypothesis is impossible for every integer sequence, making the universal implication vacuously true and the theorem's outer negation false. The conclusion also uses cofiniteness over ℤ, which demands representation of all but finitely many negative integers as well as all sufficiently large positive integers.",
+   "affected_theorems": [
+    "Erdos253.erdos_253"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old `sorry` occurs only in the proof. The fixed statement uses natural-valued sequences and explicitly requires `0 < a 0`."
+}

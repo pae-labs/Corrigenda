@@ -1,0 +1,19 @@
+{
+ "number": 6484,
+ "declarations": [
+  {
+   "declaration": "Erdos308.erdos_308.variants.croot",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement applies Croot’s two floors to the first nonrepresentable positive integer f(N), which is one larger than the endpoint of the initial representable interval that Croot bounds. The old upper bound forces f(N) ≤ ⌊H_N⌋ for all sufficiently large N, but Croot’s lower bound gives f(N) = ⌊H_N⌋ + 1 for arbitrarily large N, including the first N at which H_N reaches or exceeds k + 1/2 for large integers k.",
+   "affected_theorems": [
+    "Erdos308.erdos_308.variants.croot"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "At those half-integer crossings, the harmonic sum overshoots by at most 1/N, so its fractional part stays near 1/2 while Croot’s correction tends to zero. The old proof contains sorry. The statement is sorry-free."
+}

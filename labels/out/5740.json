@@ -1,0 +1,19 @@
+{
+ "number": 5740,
+ "declarations": [
+  {
+   "declaration": "CardinalityLindelof.HasGδSingletons.lindelof_card",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old existential omits `T35Space X`, so it admits non-Tychonoff witnesses even though the source requires Tychonoff spaces. Given any witness to the old statement, its product with a countably infinite cofinite space still satisfies the old conditions and fails to be Hausdorff.",
+   "affected_theorems": [
+    "CardinalityLindelof.HasGδSingletons.lindelof_card"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR establishes the weakening of the witness conditions and supplies no unconditional existence proof for the old statement. The `sorry` occurs only in the proof."
+}

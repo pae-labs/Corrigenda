@@ -1,0 +1,30 @@
+{
+ "number": 5843,
+ "declarations": [
+  {
+   "declaration": "Erdos319.erdos_319.variants.isBigO",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The statement accepts any asymptotic upper bound for the maximum size c(N). Taking g(N) = N works because every admissible set is contained in {1, …, N}, so 0 ≤ c(N) ≤ N follows without using the unit-fraction condition.",
+   "affected_theorems": [
+    "Erdos319.erdos_319.variants.isBigO"
+   ]
+  },
+  {
+   "declaration": "Erdos319.erdos_319.variants.isLittleO",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The statement accepts any g(N) for which c(N) = o(g(N)). Taking g(N) = N² works because 0 ≤ c(N)/N² ≤ 1/N for N ≥ 1, using only the size of the ambient set.",
+   "affected_theorems": [
+    "Erdos319.erdos_319.variants.isLittleO"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The PR removes both theorem declarations. Each old theorem type contains `answer(sorry)`."
+}

@@ -1,0 +1,13 @@
+{
+ "number": 5730,
+ "merged": "2026-09-13",
+ "group": "main",
+ "before": "2afc712c151a4a74279c08402a5b00bafa21432d",
+ "after": "73f1ba749681192be39daf85872837166d391c65",
+ "file": "FormalConjectures/Wikipedia/Taxicab.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "521d35aa435e73b520cb979562a2a8fafcd8a0dd7141b7720acfee7aacb042ef"
+}

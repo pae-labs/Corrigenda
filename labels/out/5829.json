@@ -1,0 +1,17 @@
+{
+ "number": 5829,
+ "declarations": [
+  {
+   "declaration": "SimpleGraph.antiRamseyNum",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old definition counted colors on diagonal pairs, so for H = K₃ and n = 2 it returned 3 even though K₂ has only one edge. It also forbade rainbow noninjective homomorphisms, so it rejected a rainbow triangle because P₄ can traverse its three edges by identifying its endpoints, even though the triangle contains no copy of P₄.",
+   "affected_theorems": []
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The affected theorem list is empty under the requested file scope, so the out_sorry condition holds vacuously. The downstream theorems Erdos1105.erdos_1105.parts.i and Erdos1105.erdos_1105.parts.ii are in a separate file and contain sorry only in their proofs. The IsRainbow rewrite gives the same injectivity test when an old coloring is restricted to the target graph's edges."
+}

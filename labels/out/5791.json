@@ -1,0 +1,66 @@
+{
+ "number": 5791,
+ "declarations": [
+  {
+   "declaration": "Erdos422.f",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The partial definition exposes only an opaque function ℕ+ → ℕ+ to Lean's logic, with no equations for the initial values or the recurrence. The constant-1 function is compatible with that interface, even though the recurrence requires f(3) = 2.",
+   "affected_theorems": [
+    "Erdos422.erdos_422",
+    "Erdos422.erdos_422.variants.surjective",
+    "Erdos422.erdos_422.variants.growth_rate",
+    "Erdos422.erdos_422.variants.eventually_const"
+   ]
+  },
+  {
+   "declaration": "Erdos422.erdos_422",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old statement asks whether the opaque f misses infinitely many positive integers without requiring Hofstadter's recurrence. The constant-1 function misses infinitely many, while the identity misses none.",
+   "affected_theorems": [
+    "Erdos422.erdos_422"
+   ]
+  },
+  {
+   "declaration": "Erdos422.erdos_422.variants.surjective",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old statement asks whether the opaque f is surjective without requiring Hofstadter's recurrence. The identity is surjective, while the constant-1 function is not.",
+   "affected_theorems": [
+    "Erdos422.erdos_422.variants.surjective"
+   ]
+  },
+  {
+   "declaration": "Erdos422.erdos_422.variants.growth_rate",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old Big-O statement concerns the opaque f without requiring Hofstadter's recurrence. For example, with a constant comparison function of 1, the constant-1 function satisfies the bound and the identity fails it.",
+   "affected_theorems": [
+    "Erdos422.erdos_422.variants.growth_rate"
+   ]
+  },
+  {
+   "declaration": "Erdos422.erdos_422.variants.eventually_const",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old statement asks whether the opaque f eventually becomes constant without requiring Hofstadter's recurrence. The constant-1 function has this property, while the identity keeps increasing.",
+   "affected_theorems": [
+    "Erdos422.erdos_422.variants.eventually_const"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "All four affected old theorem types contain answer(sorry), including growth_rate, where it supplies the comparison function. The replacement predicate and the two test lemmas are new in this PR and have no old declarations."
+}

@@ -1,0 +1,33 @@
+{
+ "number": 5806,
+ "declarations": [
+  {
+   "declaration": "Erdos282.greedyUnitFractionRem",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old recursion selected each denominator from the original set, allowing it to reuse a denominator. For x = 1/2 and A = {4, 16, 64, …}, it reached zero by subtracting 1/4 twice, even though all distinct available unit fractions sum to only 1/3.",
+   "affected_theorems": [
+    "Erdos282.erdos_282",
+    "Erdos282.erdos_282.variants.general",
+    "Erdos282.erdos_282.variants.graham",
+    "Erdos282.erdos_282.variants.sq"
+   ]
+  },
+  {
+   "declaration": "Erdos282.erdos_282.variants.graham",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old statement equated one fixed answer with termination separately for every admissible instance, while the intended answer is equivalent to the universal termination claim. The admissible instance x = 1/3, a = 1, d = 2 terminates immediately and forces the old answer to be true even if another admissible instance fails to terminate.",
+   "affected_theorems": [
+    "Erdos282.erdos_282.variants.graham"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The main theorem has sorry only in its proof. In the Fibonacci variant with A = ℕ, each positive remainder is strictly smaller than the unit fraction just subtracted, so the chosen denominators already increase strictly. The test statements still evaluate to zero in both versions."
+}

@@ -1,0 +1,13 @@
+{
+ "number": 5845,
+ "merged": "2026-09-14",
+ "group": "main",
+ "before": "fc2696b2f863e642ef1452938b0f031f5af5bed3",
+ "after": "72fc8bca3e20c51ad4add11f843975ddb7f65805",
+ "file": "FormalConjectures/Wikipedia/SparseRuler.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "e254ad19d679ecdad2bb3fe08f1b14ab6ff988679c86f8b3e9ed2b7275dbd522"
+}

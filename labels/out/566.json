@@ -1,0 +1,7 @@
+{
+ "number": 566,
+ "declarations": [],
+ "denominator": "out_no_meaning_change",
+ "confidence": "high",
+ "notes": "The PR body describes the false bound Nat.sqrt N + 1, and the review records its earlier removal. The supplied before commit already lacks maxSidonSetSize_bound. The diff only adds the theorem with the bound 2 * Real.sqrt N."
+}

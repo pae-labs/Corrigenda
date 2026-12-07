@@ -1,0 +1,19 @@
+{
+ "number": 5825,
+ "declarations": [
+  {
+   "declaration": "Margulis.polyToLaurent",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old map sends the polynomial generator t to X, placing every polynomial image in the valuation ring F[[X]]. The intended embedding models X as t⁻¹ and sends t to X⁻¹.",
+   "affected_theorems": [
+    "Margulis.huang_shi_theorem_1_2"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The theorem's quotient depends on the changed definition, and its only sorry is in the proof. The old image subgroup lies in the compact open subgroup SL₄(F[[X]]). Every diagonal orbit projects to infinitely many cosets in the discrete quotient by that subgroup, since diag(X⁻ⁿ, Xⁿ, 1, 1) makes a nonzero first-row entry of any representative unbounded, while a finite union of those cosets is compact. Thus the old theorem's asserted relatively compact orbit cannot exist."
+}

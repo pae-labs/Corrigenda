@@ -1,0 +1,19 @@
+diff --git a/FormalConjectures/ErdosProblems/143.lean b/FormalConjectures/ErdosProblems/143.lean
+index 973ba5e8..38e0d75a 100644
+--- a/FormalConjectures/ErdosProblems/143.lean
++++ b/FormalConjectures/ErdosProblems/143.lean
+@@ -51,12 +51,10 @@ $$
+ $$
+ -/
+ @[category research open, AMS 11]
+-theorem erdos_143.parts.ii (A : Set ℝ) (h : WellSeparatedSet A):
+-    ∃ (s : ℝ),
+-      Tendsto (fun n ↦ ∑ x ∈ range n, 1 / (x * Real.log x)) atTop (𝓝 s) := by
++theorem erdos_143.parts.ii (A : Set ℝ) (h : WellSeparatedSet A) :
++    Summable fun (x : A) ↦ 1 / (x * Real.log x) := by
+   sorry
+ 
+-
+ -- TODO(firsching): add the two other conjectures.
+ /-
+ $$

@@ -1,0 +1,15 @@
+diff --git a/FormalConjectures/Wikipedia/Koethe.lean b/FormalConjectures/Wikipedia/Koethe.lean
+index 9d340145..66ecd2b0 100644
+--- a/FormalConjectures/Wikipedia/Koethe.lean
++++ b/FormalConjectures/Wikipedia/Koethe.lean
+@@ -137,8 +137,8 @@ theorem KotherConjecture.variants.two_by_two_matrix {I : TwoSidedIdeal R} (hI :
+   sorry
+ 
+ open scoped Classical in
+-/-- The **Köthe conjecture**: for any positive integer `n`, the Köthe radical of `R` is the matrix
+-ideal `M_n(Nil*(R))`. -/
++/-- The **Köthe conjecture**: for any finite index type `n`, the Köthe radical of the matrix
++ring `M_n(R)` is the ideal `M_n(Nil*(R))` of matrices with entries in the Köthe radical of `R`. -/
+ @[category research open, AMS 16]
+ theorem KotherConjecture.variants.matrixOver_KotherRadical (n : Type*) [Fintype n] :
+     matrix n (Nil* R) = Nil* (Matrix n n R) := by

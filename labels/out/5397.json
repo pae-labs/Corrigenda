@@ -1,0 +1,19 @@
+{
+ "number": 5397,
+ "declarations": [
+  {
+   "declaration": "Green21.green_21.variants.fox_kleitman_modular",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old right-hand side includes k = 0, where the empty coefficient tuple satisfies the subset hypothesis for p = 2. For every candidate colouring, the empty solution tuple is vacuously monochromatic and has sum 0, so no f(0) can satisfy the claim.",
+   "affected_theorems": [
+    "Green21.green_21.variants.fox_kleitman_modular"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The false classification applies to the proposition on the right of `answer(sorry) ↔`. The edit to `RadoCondition` only corrects its docstring."
+}

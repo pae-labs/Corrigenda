@@ -1,0 +1,19 @@
+{
+ "number": 1154,
+ "declarations": [
+  {
+   "declaration": "Erdos1003.erdos_1003.variants.eps87",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement allows negative x. At x = -1, no natural number satisfies n ≤ x, so the count is 0, while the proposed upper bound is negative for every c > 0 because the exponential denominator is positive.",
+   "affected_theorems": [
+    "Erdos1003.erdos_1003.variants.eps87"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The fix adds the hypothesis 0 < x. The old theorem has a sorry in its proof only."
+}

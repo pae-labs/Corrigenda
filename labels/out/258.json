@@ -1,0 +1,19 @@
+{
+ "number": 258,
+ "declarations": [
+  {
+   "declaration": "erdos_319.variants.lb",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement allowed A = ∅ for every N: the signed sum is zero and there are no nonempty proper subsets. For sufficiently large N, o(N) tends to zero, so the claimed lower bound is positive while |A| = 0.",
+   "affected_theorems": [
+    "erdos_319.variants.lb"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The added nonemptiness hypothesis excludes the empty-set counterexample. The universal lower bound still has a nonempty counterexample: A = {2, 3, 6} satisfies the signed-sum hypotheses via 1/2 − 1/3 − 1/6 = 0 for every N ≥ 6, while its cardinality stays 3."
+}

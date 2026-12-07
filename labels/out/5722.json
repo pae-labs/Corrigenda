@@ -1,0 +1,19 @@
+{
+ "number": 5722,
+ "declarations": [
+  {
+   "declaration": "InverseGalois.inverse_galois_problem.variants.complex_function_field",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old statement omitted `[IsAlgClosed K]`, extending the cited result to every field of characteristic zero. Taking `K = ℚ` would realize every finite group over `ℚ(t)` and, by Hilbert irreducibility, solve the open inverse Galois problem over `ℚ`.",
+   "affected_theorems": [
+    "InverseGalois.inverse_galois_problem.variants.complex_function_field"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR gives no counterexample to the stronger claim. The old `sorry` occurs only in the proof."
+}

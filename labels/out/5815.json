@@ -1,0 +1,19 @@
+{
+ "number": 5815,
+ "declarations": [
+  {
+   "declaration": "Erdos1175.erdos_1175.variants.shelah_consistency",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The right-hand side asks whether an ℵ₁-chromatic graph with no ℵ₁-chromatic triangle-free subgraph exists in the ambient universe. Shelah's result only establishes that the existence of such a graph is consistent with ZFC.",
+   "affected_theorems": [
+    "Erdos1175.erdos_1175.variants.shelah_consistency"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The replacement asks the positive ℵ₁ case as an open question. The main theorem changed only in its docstring, and the consistency result leaves open whether a larger λ works."
+}

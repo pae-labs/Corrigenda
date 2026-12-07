@@ -1,0 +1,13 @@
+{
+ "number": 5510,
+ "merged": "2026-09-10",
+ "group": "main",
+ "before": "156dc32581dceacc6229e09700ed3f875ebfe838",
+ "after": "bb1cb2e0d0bf63d305f5369dbf064ad8c6c73ec6",
+ "file": "FormalConjectures/GreensOpenProblems/42.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "4b177cf57484bae04e725e7718a8f17dee4768dda340ac5d160f339b35fe298c"
+}

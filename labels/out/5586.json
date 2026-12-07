@@ -1,0 +1,19 @@
+{
+ "number": 5586,
+ "declarations": [
+  {
+   "declaration": "OeisA1223.conjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old theorem claims that every prime-gap block beginning at n ≥ 3 occurs infinitely often. For n = 3 and m = 4, the block (2, 4, 2, 4, 2) occurs only at k = 3, so its set of matching indices is the singleton {3}.",
+   "affected_theorems": [
+    "OeisA1223.conjecture"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The prime offsets 0, 2, 6, 8, 12, and 14 cover every residue modulo 5, so any matching block must include the prime 5. Checking the starting primes 2, 3, and 5 leaves only 5. The old sorry appears only in the proof body."
+}

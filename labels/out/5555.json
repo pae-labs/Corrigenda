@@ -1,0 +1,17 @@
+{
+ "number": 5555,
+ "declarations": [
+  {
+   "declaration": "OeisA24356.conjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": false,
+   "error": "no_error",
+   "what_is_wrong": "The old implication leaves `a 4 = 0` unstated. The order-four Hankel matrix has the nonzero null vector `(6, -3, -2, 1)`, so its determinant is zero and the reverse implication follows independently.",
+   "affected_theorems": []
+  }
+ ],
+ "denominator": "out_no_meaning_change",
+ "confidence": "high",
+ "notes": "The new theorem `OeisA24356.a_4` certifies a fact about the unchanged definition of `a`, making the old implication and the new biconditional provably equivalent. The old `sorry` occurs only in the proof."
+}

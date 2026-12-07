@@ -1,0 +1,19 @@
+{
+ "number": 1266,
+ "declarations": [
+  {
+   "declaration": "Erdos846.NonTrilinearFor",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old definition requires the entire ambient set A to have no three collinear points, although that requirement belongs to the chosen subset C. Three distinct collinear points satisfy the intended condition at ε = 1/2 because each finite subset B has a subset of size at least |B|/2 with at most two points, but the old definition rejects them.",
+   "affected_theorems": [
+    "Erdos846.erdos_846"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "Taking B empty in the old hypothesis already gives NonTrilinear A, so the singleton family {A} proves WeaklyNonTrilinear A. The only affected theorem has answer(sorry) in its old statement."
+}

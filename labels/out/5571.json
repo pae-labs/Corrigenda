@@ -1,0 +1,19 @@
+{
+ "number": 5571,
+ "declarations": [
+  {
+   "declaration": "Erdos346.erdos_346",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "Under the default elaboration, `answer(sorry)` becomes `True`, so the old statement asserts that every sequence satisfying the hypotheses has successive ratios tending to the golden ratio. The counterexample described in the PR satisfies the hypotheses but has subsequences of successive ratios tending to φ and φ + 1/4, so the ratios do not converge.",
+   "affected_theorems": [
+    "Erdos346.erdos_346"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The old source statement contains `sorry` inside `answer(sorry)` and is excluded by the stated denominator rule. The PR leaves the universal proposition unchanged and fills in the negative answer with `answer(False)`."
+}

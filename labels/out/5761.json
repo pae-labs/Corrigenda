@@ -1,0 +1,19 @@
+{
+ "number": 5761,
+ "declarations": [
+  {
+   "declaration": "Erdos965.erdos_965.variants.generalization",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "Negating the old right-hand side requires a 2-coloring that defeats monochromatic sums at just one arity k ≥ 2. The pair-sum counterexample from erdos_965 already suffices at k = 2, while the intended result requires a single coloring that defeats every arity k ≥ 2.",
+   "affected_theorems": [
+    "Erdos965.erdos_965.variants.generalization"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old theorem uses answer(False). Its sorry occurs only in the proof."
+}

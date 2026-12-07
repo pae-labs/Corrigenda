@@ -1,0 +1,30 @@
+{
+ "number": 5552,
+ "declarations": [
+  {
+   "declaration": "EquationalTheories_677_255.Finite.Equation677_not_implies_Equation255",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old theorem asserts that a finite magma satisfying Equation 677 and failing Equation 255 exists. This is the negation of the companion theorem’s universal implication, so the two assertions cannot both be true.",
+   "affected_theorems": [
+    "EquationalTheories_677_255.Finite.Equation677_not_implies_Equation255"
+   ]
+  },
+  {
+   "declaration": "EquationalTheories_677_255.Finite.Equation677_implies_Equation255",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old theorem asserts that every finite magma satisfying Equation 677 also satisfies Equation 255. Any witness to the companion theorem’s existence claim refutes this assertion.",
+   "affected_theorems": [
+    "EquationalTheories_677_255.Finite.Equation677_implies_Equation255"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR establishes that exactly one old assertion is false and leaves the finite implication open. Both old occurrences of sorry are in proofs. The replacement puts answer(sorry) in the new statement."
+}

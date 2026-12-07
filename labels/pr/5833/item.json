@@ -1,0 +1,13 @@
+{
+ "number": 5833,
+ "merged": "2026-09-14",
+ "group": "main",
+ "before": "24c09ce240dd766dba3a79bcef4b9d82b00de082",
+ "after": "9345dea68ddbee93453062f6ec2ac667ae9ea62e",
+ "file": "FormalConjectures/Paper/VoronovskajaTypeFormula.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "ab0883b5d1fbff5b8ffa1287d084d08d6cc184e86313be1d03d434f1960098f5"
+}

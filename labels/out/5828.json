@@ -1,0 +1,30 @@
+{
+ "number": 5828,
+ "declarations": [
+  {
+   "declaration": "BatemanHornConjecture.BatemanHornConstant",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old definition uses Lean's unconditional `∏'` for an Euler product that must be taken in increasing prime order. For both singleton families {X² + 1} and {4X² + 1}, the factors at primes p ≡ 3 (mod 4) are (1 − 1/p)⁻¹ and can make finite products arbitrarily large beyond any fixed finite set, so `∏'` falls back to 1 and the definition returns 1/2.",
+   "affected_theorems": [
+    "BatemanHornConjecture.bateman_horn_conjecture"
+   ]
+  },
+  {
+   "declaration": "BatemanHornConjecture.bateman_horn_conjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "For f = X² + 1 and g = 4X² + 1, the old statement predicts the same coefficient 1/2, forcing Count_f(2N) / Count_g(N) to tend to 2. The even inputs to f give exactly the values of g, and the sole prime at an odd input to f is f(1) = 2, so Count_f(2N) = Count_g(N) + 1 and the predicted growth forces that ratio to tend to 1.",
+   "affected_theorems": [
+    "BatemanHornConjecture.bateman_horn_conjecture"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "Both quadratics are irreducible with positive leading coefficients and satisfy the Schinzel condition by taking n = 0, where both evaluate to 1. The theorem's `sorry` appears only in its proof."
+}

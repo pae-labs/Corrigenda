@@ -1,0 +1,7 @@
+{
+ "number": 5557,
+ "declarations": [],
+ "denominator": "out_no_meaning_change",
+ "confidence": "high",
+ "notes": "The PR changes the research tags, docstrings, and proofs of Green19.green_19.lower and Green19.green_19.upper. Both theorem statements are unchanged and contain no sorry. The old sorry placeholders were in the proofs, which the PR replaces using the existing theorem Green19.green_19 : C = 4."
+}

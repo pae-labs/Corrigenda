@@ -1,0 +1,13 @@
+{
+ "number": 5561,
+ "merged": "2026-09-17",
+ "group": "main",
+ "before": "40e7c98697de6f66b8cbdbf641749ab39ed9c152",
+ "after": "cbee53b0ccb3bacf2d9e9b2bf2eea493a373b22c",
+ "file": "FormalConjectures/OpenQuantumProblems/35.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "f3058bcbb026a6921bf142f93dbd9e186043df9ee300407a01b35a2d2f588580"
+}

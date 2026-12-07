@@ -1,0 +1,30 @@
+{
+ "number": 5826,
+ "declarations": [
+  {
+   "declaration": "Arxiv.«1308.0994».NormalModalLogic",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The structure omits closure under uniform substitution. For a one-world Kripke model M with no accessibility edges, p₀ true, and p₁ false, KT ∩ Th(M) satisfies the old fields and contains □p₀ → p₀ while omitting its substitution instance □p₁ → p₁.",
+   "affected_theorems": [
+    "Arxiv.«1308.0994».BoxdotConjecture"
+   ]
+  },
+  {
+   "declaration": "Arxiv.«1308.0994».BoxdotConjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old theorem asserts the inclusion even for theories that fail uniform substitution. The intersection KT ∩ Th(M) above satisfies the boxdot hypothesis because the translation evaluates formulas in the reflexive closure of M, and KT proves each formula equivalent to its boxdot translation.",
+   "affected_theorems": [
+    "Arxiv.«1308.0994».BoxdotConjecture"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The intersection witness demonstrates the wider quantifier scope and satisfies the theorem's inclusion conclusion. KT has the same theorem set in both versions, and the sorry in BoxdotConjecture occurs only in its proof."
+}

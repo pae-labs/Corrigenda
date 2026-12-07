@@ -1,0 +1,19 @@
+{
+ "number": 1387,
+ "declarations": [
+  {
+   "declaration": "Erdos317.erdos_317",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The existential puts `c > 0` in the antecedent of an implication. Taking `c = 0` makes that implication vacuously true for the entire requirement on `n`, so the proposition on the left of the biconditional holds without constructing any coefficients.",
+   "affected_theorems": [
+    "Erdos317.erdos_317"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The only affected theorem has `answer(sorry)` in its old type."
+}

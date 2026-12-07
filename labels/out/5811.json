@@ -1,0 +1,19 @@
+{
+ "number": 5811,
+ "declarations": [
+  {
+   "declaration": "Erdos137.erdos_137",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old statement makes `answer(True)` assert that every product of at least three consecutive positive integers fails to be powerful. This reverses the polarity of the source question, which asks whether any such product is powerful.",
+   "affected_theorems": [
+    "Erdos137.erdos_137"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The PR establishes the polarity reversal and leaves the existence question unresolved. The only affected theorem contains `answer(sorry)` in its type."
+}

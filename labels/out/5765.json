@@ -1,0 +1,19 @@
+{
+ "number": 5765,
+ "declarations": [
+  {
+   "declaration": "Erdos959.erdos_959",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old statement reduces the requested constant-factor estimate of extremalGap to a yes-or-no question about whether log(extremalGap n) / log n converges. For example, n and n log n both have logarithmic growth exponent 1, yet their ratio is unbounded.",
+   "affected_theorems": [
+    "Erdos959.erdos_959"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The old theorem type contains answer(sorry). The supplied material leaves open whether the logarithmic limit exists for extremalGap itself."
+}

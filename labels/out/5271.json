@@ -1,0 +1,41 @@
+{
+ "number": 5271,
+ "declarations": [
+  {
+   "declaration": "Erdos697.erdos_697.variants.delta_lt",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old strict bound includes m = 0. Congruence to 1 modulo 0 forces d = 1, which is excluded, so the density is 0 and Lean's division by zero makes the right-hand side 0 as well.",
+   "affected_theorems": [
+    "Erdos697.erdos_697.variants.delta_lt"
+   ]
+  },
+  {
+   "declaration": "Erdos697.erdos_697.parts.i",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old hypothesis requires α > 1 / log 2 for the limit to be 0. For example, at α = 1 / log 2 + 1 the density tends to 1 by the result stated in the corrected part ii.",
+   "affected_theorems": [
+    "Erdos697.erdos_697.parts.i"
+   ]
+  },
+  {
+   "declaration": "Erdos697.erdos_697.parts.ii",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old hypothesis requires α < 1 / log 2 for the limit to be 1. It admits α = 0, where for m ≥ 2 every d > 1 congruent to 1 modulo m is at least m + 1 ≥ 3, so no such d is below exp(m^0) = e and the density is eventually 0.",
+   "affected_theorems": [
+    "Erdos697.erdos_697.parts.ii"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "All three old statements are free of sorry. The sorry placeholders occur in their proofs."
+}

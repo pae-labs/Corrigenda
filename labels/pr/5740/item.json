@@ -1,0 +1,13 @@
+{
+ "number": 5740,
+ "merged": "2026-09-13",
+ "group": "main",
+ "before": "1bdca443a28afafe29647b9a8f3049484b6899c3",
+ "after": "70719bfdee234383f34e84b47e5a09d4e31fe413",
+ "file": "FormalConjectures/Paper/CardinalityLindelof.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "24a720766ce095f18386cfd357e02af20b06779ade07bf883b8220a9767f8155"
+}

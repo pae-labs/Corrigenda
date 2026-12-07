@@ -1,0 +1,13 @@
+{
+ "number": 5826,
+ "merged": "2026-09-14",
+ "group": "main",
+ "before": "503c56d91478837c1fdce1cc14ff3adfc752f8b6",
+ "after": "b1eec1c554d39f3828a2a746d70e96fcd239782d",
+ "file": "FormalConjectures/Arxiv/1308.0994/BoxdotConjecture.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "2069cb46d38f7b2025c26c9b4779c09796b28e7646205994bca08d00ce0a349f"
+}

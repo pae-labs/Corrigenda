@@ -1,0 +1,19 @@
+{
+ "number": 6485,
+ "declarations": [
+  {
+   "declaration": "Erdos1067.erdos_1067.variants.infinite_edge_connectivity",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old `answer(False)` asserts that some graph of chromatic cardinal ℵ₁ has no infinitely edge-connected subgraph of chromatic cardinal ℵ₁. Thomassen’s Theorem 2 guarantees an infinitely edge-connected subgraph of uncountable chromatic cardinal, which must be exactly ℵ₁ because a subgraph cannot have larger chromatic cardinal than its ambient graph.",
+   "affected_theorems": [
+    "Erdos1067.erdos_1067.variants.infinite_edge_connectivity"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old declaration’s `sorry` occurs in the proof body."
+}

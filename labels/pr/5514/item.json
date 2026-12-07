@@ -1,0 +1,13 @@
+{
+ "number": 5514,
+ "merged": "2026-09-10",
+ "group": "main",
+ "before": "9534f2b5b9cbf9f09b2ca4df0781fe5ba57c54a5",
+ "after": "e81ce9a02b408eb04f9b879533f64f9b1c527a5b",
+ "file": "FormalConjectures/Wikipedia/SteinerSystem.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "9b8bc70a7157cb4ae8712a23476fd320e98bc25ed523de6443ab3e9611d7f583"
+}

@@ -1,0 +1,19 @@
+{
+ "number": 6503,
+ "declarations": [
+  {
+   "declaration": "WrittenOnTheWallII.GraphConjecture33.conjecture33",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old bound averages each vertex’s distance to its nearest maximum-degree vertex, including a zero for each vertex in M. The intended bound averages all nonzero distances over ordered pairs in M × V, giving 1 on K₂ where the old average is 0.",
+   "affected_theorems": [
+    "WrittenOnTheWallII.GraphConjecture33.conjecture33"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old average is at most the intended average. Because the statement uses `answer(False)`, it asserts the stronger claim that even the weaker bound fails on some graph. The bounds separate on a tree with a four-edge path from A to B, three leaves attached to A, and three full binary subtrees rooted at B’s children with leaves at distance five from B. Here M = {A, B}, the longest induced path has 11 vertices, the old ceiling is at most 10, and the corrected ceiling is 12. Adding one more leaf at A makes A the unique maximum-degree vertex and raises the old ceiling to 16 while the longest induced path still has 11 vertices, so the old refutation is true."
+}

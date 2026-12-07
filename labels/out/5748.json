@@ -1,0 +1,19 @@
+{
+ "number": 5748,
+ "declarations": [
+  {
+   "declaration": "OeisA109905.conjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old statement reverses the yes/no question. A yes asserts that the positive zero set is exactly {1, 6, 30, 54}, but the source asks whether there is a positive zero outside that set.",
+   "affected_theorems": [
+    "OeisA109905.conjecture"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The PR establishes the polarity error and leaves the existence of another zero unresolved. The only affected theorem contains answer(sorry) in its old type."
+}

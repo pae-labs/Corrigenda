@@ -1,0 +1,30 @@
+{
+ "number": 1410,
+ "declarations": [
+  {
+   "declaration": "Erdos975.erdos_975",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old hypotheses admit the constant polynomial `C 2`, which is irreducible in `ℤ[X]` and evaluates to 2 everywhere. Its divisor sum is `2 * (⌊x⌋₊ + 1)`, so dividing by `x * log x` gives a limit of 0 and rules out the claimed positive limit.",
+   "affected_theorems": [
+    "Erdos975.erdos_975"
+   ]
+  },
+  {
+   "declaration": "Erdos975.erdos_975.variant.lower_bound",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old lower bound also admits the positive irreducible constant polynomial `C 2`, whose divisor sum grows linearly in `x`. The ratio of `x * log x` to that sum is unbounded, so the asserted big-O bound fails.",
+   "affected_theorems": [
+    "Erdos975.erdos_975.variant.lower_bound"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The false label for the main theorem applies to the quantified claim paired with `answer(sorry)`. The divisor sum is unchanged because `Nat.floor` on integers agrees with `Int.toNat`. Eventual positivity over integers is equivalent to eventual positivity over naturals because both range over the same sufficiently large nonnegative inputs."
+}

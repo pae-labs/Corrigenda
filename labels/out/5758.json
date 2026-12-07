@@ -1,0 +1,19 @@
+{
+ "number": 5758,
+ "declarations": [
+  {
+   "declaration": "OeisA103662.conjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old statement requires every exponent above some cutoff to admit no zeroless decimal power with base greater than 1. The intended conjecture requires only one exponent with that property.",
+   "affected_theorems": [
+    "OeisA103662.conjecture"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old declaration's `sorry` occurs only in the proof."
+}

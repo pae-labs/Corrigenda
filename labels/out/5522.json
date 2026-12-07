@@ -1,0 +1,19 @@
+{
+ "number": 5522,
+ "declarations": [
+  {
+   "declaration": "OeisA113010.conjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old right-hand side says that every positive fixed point is 1 or 32, so `answer(True)` would mean that there are no other fixed points. The intended yes-answer means that there exists a fixed point distinct from 1 and 32.",
+   "affected_theorems": [
+    "OeisA113010.conjecture"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "Since `a 0 = 1`, dropping the positivity guard does not change which fixed points qualify. The old and new right-hand sides are logical negations, and the PR does not establish which is true."
+}

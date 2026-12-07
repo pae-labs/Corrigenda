@@ -1,0 +1,41 @@
+{
+ "number": 5833,
+ "declarations": [
+  {
+   "declaration": "VoronovskajaTypeFormula.voronovskaja_theorem.bezier_bernstein_operators",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old answer slot requires one real limit for every α, f, and x. Constant functions force that limit to be zero, but f(t) = t at α = 2 and x = 1/2 gives the limit −1/(2√π).",
+   "affected_theorems": [
+    "VoronovskajaTypeFormula.voronovskaja_theorem.bezier_bernstein_operators"
+   ]
+  },
+  {
+   "declaration": "VoronovskajaTypeFormula.voronovskaja_theorem.bezier_bernstein_operators.variants.eventually_smooth",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old answer slot gives the same formula in f and x for every α. The smooth function f(t) = t at x = 1/2 has a negative limit for α = 2 and nonnegative scaled errors for α = 1/2, so no formula independent of α can serve both.",
+   "affected_theorems": [
+    "VoronovskajaTypeFormula.voronovskaja_theorem.bezier_bernstein_operators.variants.eventually_smooth"
+   ]
+  },
+  {
+   "declaration": "VoronovskajaTypeFormula.voronovskaja_theorem.bezier_bernstein_operators.variants.answer_smoothness",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old answer fixes both the smoothness threshold and the limit formula across all α. The function f(t) = t meets any finite threshold, yet at x = 1/2 its limit is negative for α = 2 and its scaled errors are nonnegative for α = 1/2.",
+   "affected_theorems": [
+    "VoronovskajaTypeFormula.voronovskaja_theorem.bezier_bernstein_operators.variants.answer_smoothness"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "Falsity here means no closed answer of the old type can satisfy the statement. For α = 2, the squared binomial tails are the tails of the minimum of two independent Bin(n, 1/2) variables, giving the scaled error −√n·binom(2n,n)/(2·4^n). For α = 1/2, taking square roots increases the tails, so for f(t) = t the operator is at least the ordinary Bernstein value x."
+}

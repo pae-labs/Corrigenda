@@ -1,0 +1,19 @@
+{
+ "number": 5845,
+ "declarations": [
+  {
+   "declaration": "SparseRuler.wichmann_conjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old statement fixes the cutoff at 13 segments. Wichmann's conjecture only asserts that there exists a total ruler length beyond which every optimal ruler is Wichmann up to reflection.",
+   "affected_theorems": [
+    "SparseRuler.wichmann_conjecture"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "A complete ruler with at most 13 segments has at most 14 marks and therefore length at most 91, so the old statement implies the new one with cutoff 91. The length-68 example in the review has exactly 13 segments and falls outside the old hypothesis. The old `sorry` is in the proof."
+}

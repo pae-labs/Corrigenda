@@ -1,0 +1,19 @@
+{
+ "number": 5489,
+ "declarations": [
+  {
+   "declaration": "Green32.green_32.variants.dirichlet_regime",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old bound 100 < ω(p) allows ω(p) = 100p/(p − 1), which eventually satisfies the logarithmic upper bound for every c > 0. This choice requires a gap of length p − 1 in a unit dilate of a 100-element subset of ZMod p, but every such dilate has only p − 100 elements in its complement.",
+   "affected_theorems": [
+    "Green32.green_32.variants.dirichlet_regime"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old declaration contains sorry only in its proof. The new lower bound 101 ≤ ω(p) excludes the counterexample."
+}

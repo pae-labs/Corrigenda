@@ -1,0 +1,19 @@
+{
+ "number": 6493,
+ "declarations": [
+  {
+   "declaration": "Erdos559.erdos_559.variants.rodl_szemeredi",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "Lean inferred a natural-number exponent, so every allowed c is at least 1 and the old statement is equivalent to demanding a lower bound of order n log n for infinitely many n. The cited Rödl–Szemerédi bound allows a positive real exponent such as 1/60, which the old quantifier excludes.",
+   "affected_theorems": [
+    "Erdos559.erdos_559.variants.rodl_szemeredi"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old bound follows from the stronger Tikhomirov bound recorded in the same file, since exp(c √(log n)) eventually dominates log n for every c > 0. The old `sorry` occurs only in the proof."
+}

@@ -1,0 +1,19 @@
+{
+ "number": 5782,
+ "declarations": [
+  {
+   "declaration": "Erdos538.erdos_538",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old statement asked whether maxMass r N, divided by log N / log log N, converges to a positive constant for every r ≥ 2. A yes answer leaves the constants unspecified, and a no answer gives no asymptotic bound.",
+   "affected_theorems": [
+    "Erdos538.erdos_538"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The PR establishes a mismatch in the requested answer, and the truth of the old convergence claim remains unresolved in the supplied material. The edit to Erdos538.erdos_538.matching_order is docstring-only."
+}

@@ -1,0 +1,13 @@
+{
+ "number": 14,
+ "merged": "2025-05-16",
+ "group": "early",
+ "before": "db683af5ccc59cc0ac3dfd5f66c2ebaf04b14445",
+ "after": "53eccc775446ec10285194a72f40f9716d85ac53",
+ "file": "FormalConjectures/Arxiv/0911.2077/Conjecture6_3.lean",
+ "lean_files": 1,
+ "toolchain": "v4.17.0",
+ "mentioned": true,
+ "number_only": false,
+ "rank": "8527a891e224136950ff32ca212b45bc93f69fbb801c3b1ebedac52775f99e61"
+}

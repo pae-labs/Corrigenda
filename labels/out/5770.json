@@ -1,0 +1,19 @@
+{
+ "number": 5770,
+ "declarations": [
+  {
+   "declaration": "Erdos884.erdos_884_false_of_hardy_littlewood",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The tuple quantifiers are outside the implication, so one can instantiate them with `k = 0` and `m = fun _ => 1`. This tuple fails the required `m 0 = 0`, so its count is identically zero and satisfies the Big-O hypothesis, making the old statement equivalent to unconditional `¬Erdos884Prop` without Tao’s intended assumption of infinitely many prime translates for every admissible tuple.",
+   "affected_theorems": [
+    "Erdos884.erdos_884_false_of_hardy_littlewood"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The file cites Larsen’s independent unconditional disproof. The label concerns the strength of the old statement as a formulation of Tao’s conditional theorem. The old `sorry` occurs only in the proof."
+}

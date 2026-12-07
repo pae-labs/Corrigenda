@@ -1,0 +1,13 @@
+{
+ "number": 583,
+ "merged": "2025-08-19",
+ "group": "early",
+ "before": "4231b94eb9a0ed32df3068719bcd4c95b42f5ec1",
+ "after": "0fde7136677865aca449d3a21eb55972225dd0c3",
+ "file": "FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean",
+ "lean_files": 1,
+ "toolchain": "v4.17.0",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "62bfa285013f08807d394266cdf8261dd060a704959ae9c20e4ad262b65da12a"
+}

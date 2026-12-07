@@ -1,0 +1,19 @@
+{
+ "number": 5729,
+ "declarations": [
+  {
+   "declaration": "WrittenOnTheWallII.GraphConjecture32.conjecture32",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old inequality averages each vertex's distance to the nearest minimum-degree vertex, whereas the conjecture averages distances between distinct minimum-degree vertices. On the five-vertex path, the old inequality holds (32/15 ≤ 5) while the intended inequality fails (16/3 > 5).",
+   "affected_theorems": [
+    "WrittenOnTheWallII.GraphConjecture32.conjecture32"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The inequalities also differ in the reverse direction. Attach a four-edge tail to one vertex of K₁₂. The longest induced path has six vertices, the tail tip is the only minimum-degree vertex, and the attachment vertex is the only maximum-degree vertex and has eccentricity four. The old left-hand side is 65/16 + 2 = 97/16 > 6, while the corrected left-hand side is 2. This refutes the old universal inequality, so the old answer(False) biconditional is true even though it formalizes a different conjecture."
+}

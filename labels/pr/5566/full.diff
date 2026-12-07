@@ -1,0 +1,13 @@
+diff --git a/FormalConjectures/OEIS/7468.lean b/FormalConjectures/OEIS/7468.lean
+index c44af306..4210e687 100644
+--- a/FormalConjectures/OEIS/7468.lean
++++ b/FormalConjectures/OEIS/7468.lean
+@@ -65,7 +65,7 @@ The only positive integer $n$ such that $a(n)$ is a perfect square is $n=38$.
+ - Carlos Eduardo Olivieri, Mar 09 2015
+ -/
+ @[category research open, AMS 11]
+-theorem conjecture (n : ℕ) (hn : 0 < n) (hsq : IsSquare (a n)) : n = 38 := by
++theorem conjecture (n : ℕ) (hn : 0 < n) : IsSquare (a n) ↔ n = 38 := by
+   sorry
+ 
+ end OeisA7468

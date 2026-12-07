@@ -1,0 +1,19 @@
+{
+ "number": 5727,
+ "declarations": [
+  {
+   "declaration": "WrittenOnTheWallII.GraphConjecture133.conjecture133",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old statement rounds the average neighborhood independence number down, weakening the lower bound for graphs with no 4-cycle when that average is fractional. On the three-vertex path, the radius is 1 and the average is 4/3, so the old bound requires an induced path on at least 2 vertices while the intended bound requires at least 3.",
+   "affected_theorems": [
+    "WrittenOnTheWallII.GraphConjecture133.conjecture133"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The three-vertex path satisfies both bounds and illustrates the difference in what they require. The conjecture remains open, and the old sorry occurs only in the proof."
+}

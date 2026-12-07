@@ -1,0 +1,19 @@
+{
+ "number": 5509,
+ "declarations": [
+  {
+   "declaration": "Mersenne.new_mersenne_conjecture_of_prime",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old premise requires the conjecture at the prime p = 2, where mersenne 2 = 3 is prime and 2 = 2^0 + 1 has the required special form, but GivesWagstaffPrime 2 fails because 2 is even. The impossible premise makes the reduction vacuously true.",
+   "affected_theorems": [
+    "Mersenne.new_mersenne_conjecture_of_prime"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The fix restricts the premise to odd primes, matching the oddness requirement in the conclusion."
+}

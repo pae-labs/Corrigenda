@@ -1,0 +1,19 @@
+{
+ "number": 5838,
+ "declarations": [
+  {
+   "declaration": "Equidistribution.isEquidistributedModuloOne_transcendental_three_halves_pow",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement claims that x * (3/2)^n is equidistributed modulo 1 for every transcendental real x. A nested-interval construction gives an uncountable set of x, including transcendental values, for which the fractional part at every index n = 8j lies in [0, 1/10], forcing a lower visit frequency of at least 1/8 when equidistribution requires 1/10.",
+   "affected_theorems": [
+    "Equidistribution.isEquidistributedModuloOne_transcendental_three_halves_pow"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The fix negates the universal claim. The old theorem has a sorry placeholder in its proof only."
+}

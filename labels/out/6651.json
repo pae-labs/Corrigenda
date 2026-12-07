@@ -1,0 +1,19 @@
+{
+ "number": 6651,
+ "declarations": [
+  {
+   "declaration": "Erdos873.erdos_873.variants.supplement_all_scale",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old statement asks whether the lower bound can hold for every positive X, while the intended question asks whether it can hold for all sufficiently large X. At X = 2, every triple has an entry at least 3, so F a 2 3 = 0 while the proposed lower bound is positive for every c > 0, making the equivalence with False trivially true.",
+   "affected_theorems": [
+    "Erdos873.erdos_873.variants.supplement_all_scale"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR reports a separate refutation of the eventual lower bound, so the recorded answer stays False even though the formalized question changes."
+}

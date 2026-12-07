@@ -1,0 +1,19 @@
+{
+ "number": 1158,
+ "declarations": [
+  {
+   "declaration": "erdos_306.variant.integer_three_primes",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old statement allows k = 0 and n : Fin 1 → ℕ to be constantly 1. The order, prime-factor, and reciprocal-sum conditions all lie under the hypothesis i < k, so they hold vacuously for this witness.",
+   "affected_theorems": [
+    "erdos_306.variant.integer_three_primes"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The proof contains sorry, but the theorem statement does not."
+}

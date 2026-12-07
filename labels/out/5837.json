@@ -1,0 +1,34 @@
+{
+ "number": 5837,
+ "declarations": [
+  {
+   "declaration": "Erdos1000.phiSeq",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old filter excludes a numerator only when its reduced denominator equals an earlier term, but the fraction can be written over an earlier term whenever its reduced denominator divides that term. For n k = 2(k + 1) at k = 5, the old filter counts 4/12 because its reduced denominator 3 never appears, even though 4/12 = 2/6.",
+   "affected_theorems": [
+    "Erdos1000.erdos_1000",
+    "Erdos1000.erdos_1000.variants.totient_le",
+    "Erdos1000.erdos_1000.variants.liminf_eq_zero",
+    "Erdos1000.erdos_1000.variants.not_tendsto_zero",
+    "Erdos1000.erdos_1000.variants.limsup_eq_one"
+   ]
+  },
+  {
+   "declaration": "Erdos1000.erdos_1000.variants.totient_le",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "no_error",
+   "what_is_wrong": "The old inequality holds with the old filter because each coprime numerator has reduced denominator n k, which exceeds every earlier term, and the totient of 0 is 0. The added positivity hypothesis is needed with the corrected filter: for n i = i and k = 1, the corrected count is 0 because 1 divides n 0 = 0, while the totient is 1.",
+   "affected_theorems": [
+    "Erdos1000.erdos_1000.variants.totient_le"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The count propagates through phiAvg to the main theorem and the liminf_eq_zero variant. All five affected old theorem statements are free of sorry. The main theorem uses answer(True), and the sorries occur in the proofs."
+}

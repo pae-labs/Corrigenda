@@ -1,0 +1,19 @@
+{
+ "number": 5587,
+ "declarations": [
+  {
+   "declaration": "OeisA84046.conjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old implication fails at k = 27, where a(27) = 0 and the odd parity of 27 rules out an even square. Any prime candidate p would satisfy p + 27 = x^27 with x ≥ 2, but then p = (x^9 − 3)(x^18 + 3x^9 + 9) is a product of two integers greater than 1, so the set defining a(27) is empty and its infimum in ℕ is 0.",
+   "affected_theorems": [
+    "OeisA84046.conjecture"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The new statement negates the universally quantified old statement. The old version uses sorry only in the proof."
+}

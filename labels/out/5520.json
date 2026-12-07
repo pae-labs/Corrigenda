@@ -1,0 +1,25 @@
+{
+ "number": 5520,
+ "declarations": [
+  {
+   "declaration": "Erdos507.minTriangleArea",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old definition takes the infimum of signed areas over both vertex orientations, so it returns the negative of the largest unsigned area whenever the set contains a noncollinear triple. It also uses `Affine.Triangle`, which excludes three distinct collinear points even though such a triple should contribute area zero.",
+   "affected_theorems": [
+    "Erdos507.erdos_507.equivalent",
+    "Erdos507.erdos_507.lower",
+    "Erdos507.erdos_507.upper",
+    "Erdos507.erdos_507.variants.upper_trivial",
+    "Erdos507.erdos_507.variants.lower_erdos",
+    "Erdos507.erdos_507.variants.lower_kps82",
+    "Erdos507.erdos_507.variants.upper_cpz24"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old minima are nonpositive, and shrinking an admissible configuration makes its minimum approach zero, so the old α is identically zero. Both solved lower bounds are therefore false, since their comparison functions are eventually positive, and both solved upper bounds hold trivially. The open `lower` statement has no valid answer either: its big-O condition forces the answer to be eventually zero, which contradicts the little-o condition. Only `equivalent`, `lower`, and `upper` contain `sorry` in their old types. The Green 77 theorem mentioned in the PR is outside the specified file."
+}

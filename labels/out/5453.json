@@ -1,0 +1,19 @@
+{
+ "number": 5453,
+ "declarations": [
+  {
+   "declaration": "OeisA69004.conjecture2",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old conjunction asserts that Nat.primeCounting n ≥ a n for every n > 1. At n = 512720, Nat.primeCounting n = 42493 and a n = 42666, so the upper bound and therefore the conjunction are false.",
+   "affected_theorems": [
+    "OeisA69004.conjecture2"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR reports that two independent computations agree on the counterexample. The old sorry occurs only in the proof."
+}

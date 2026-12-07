@@ -1,0 +1,30 @@
+{
+ "number": 5753,
+ "declarations": [
+  {
+   "declaration": "OeisA382590.kthPrimeFactor",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old definition counted repeated prime factors as separate entries when the intended index was among distinct prime divisors. For a(6) = 20, the old definition returns 2 as the second factor, while the second distinct prime divisor is 5.",
+   "affected_theorems": [
+    "OeisA382590.kthPrimeFactor_periodic"
+   ]
+  },
+  {
+   "declaration": "OeisA382590.kthPrimeFactor_periodic",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "Counting multiplicity makes the old sequence eventually constant at 2 for each k ≥ 2, so period 1 works. Both recurrence components are even from index 4 onward, and the recurrence raises the guaranteed power of 2 by at least one every two indices, so 2^k divides a(n) for n ≥ 2k + 2.",
+   "affected_theorems": [
+    "OeisA382590.kthPrimeFactor_periodic"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The theorem's type changes meaning through its reference to the revised definition. Its written type is unchanged, and its sorry occurs only in the proof."
+}

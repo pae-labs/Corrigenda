@@ -1,0 +1,13 @@
+{
+ "number": 5749,
+ "merged": "2026-09-12",
+ "group": "main",
+ "before": "94906fb778790113b0bfbc666a26d64baddd9723",
+ "after": "e26fecb2303b67f39440316ae6bbcf9f6baa559b",
+ "file": "FormalConjectures/OptimizationConstants/1a.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "7c10a9d2a754002c4e18485944c3ae000d66ae2fa296b0778a1f26d3c6f8bf81"
+}

@@ -1,0 +1,19 @@
+{
+ "number": 1222,
+ "declarations": [
+  {
+   "declaration": "Erdos695.erdos_695.variant.upperBound",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old bound uses the zero-based index k directly in the one-based formula. At k = 0 the right-hand side is exp(0) = 1 for every choice of o, contradicting the requirement that q 0 is prime and therefore at least 2.",
+   "affected_theorems": [
+    "Erdos695.erdos_695.variant.upperBound"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The existential proposition on the left of the equivalence is false. The sole affected theorem has answer(sorry) in its old type."
+}

@@ -1,0 +1,19 @@
+{
+ "number": 5508,
+ "declarations": [
+  {
+   "declaration": "Erdos726.erdos_726",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old `(n % p : ℝ)` computes the real-field remainder, which is zero for every prime `p`, so the filter is empty and the sum is identically zero. The sum cannot be asymptotic to `log(log n) / 2`, which tends to infinity.",
+   "affected_theorems": [
+    "Erdos726.erdos_726"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The falsehood is in the asymptotic on the right of `↔`. The left side is `answer(sorry)`, so the old theorem type contains `sorry`."
+}

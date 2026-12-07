@@ -1,0 +1,19 @@
+{
+ "number": 1268,
+ "declarations": [
+  {
+   "declaration": "Erdos1056.noll_simmons",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old existence claim lets every Q(i) be at least p. For every k, take p = 2 and Q(i) = 2 + i.val, which is strictly increasing and makes every factorial congruent to 0 modulo 2.",
+   "affected_theorems": [
+    "Erdos1056.noll_simmons"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The trivial witness proves the left-hand side of the old equivalence. The right-hand side is answer(sorry), which occurs in the statement itself."
+}

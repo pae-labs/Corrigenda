@@ -1,0 +1,30 @@
+{
+ "number": 6501,
+ "declarations": [
+  {
+   "declaration": "Green37.green_37_bigO",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The comparison function in the big-O bound was unconstrained, so the elementary witness f(N) = N suffices for every fixed k. The interval {0, …, kN} gives m(N, k) ≤ kN + 1 ≤ (k + 1)N for N ≥ 1.",
+   "affected_theorems": [
+    "Green37.green_37_bigO"
+   ]
+  },
+  {
+   "declaration": "Green37.green_37_littleO",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The comparison function in the little-o bound was unconstrained, so f(N) = N² suffices for every fixed k. The interval {0, …, kN} gives m(N, k)/N² ≤ k/N + 1/N² for N ≥ 1, which tends to zero.",
+   "affected_theorems": [
+    "Green37.green_37_littleO"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "Both removed theorem types contain answer(sorry). The PR adds an explicit linear upper bound and Green's conjectured lower bound, each under a new name."
+}

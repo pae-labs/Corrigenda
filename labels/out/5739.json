@@ -1,0 +1,19 @@
+{
+ "number": 5739,
+ "declarations": [
+  {
+   "declaration": "Fuglede.FugledeConjecture.variants.dim_3_or_higher",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old statement negates the universal claim, so it requires Fuglede’s conjecture to fail in at least one dimension n ≥ 3. Tao’s dimension-5 counterexample suffices for the old statement, while the intended result requires failure in every dimension n ≥ 3, including dimensions 3 and 4.",
+   "affected_theorems": [
+    "Fuglede.FugledeConjecture.variants.dim_3_or_higher"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old theorem type uses answer(False). Its sorry appears only in the proof."
+}

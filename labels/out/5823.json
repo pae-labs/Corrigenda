@@ -1,0 +1,30 @@
+{
+ "number": 5823,
+ "declarations": [
+  {
+   "declaration": "Erdos1036.NoLargeInducedBipartite",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old predicate checks induced complete bipartite graphs of any part sizes in G and its complement. At threshold 12, the complete six-partite graph with six vertices per part passes the old check, yet splitting its parts into two groups of three gives an ordinary K_{18,18}.",
+   "affected_theorems": [
+    "Erdos1036.erdos_1036.variants.erdos_hajnal"
+   ]
+  },
+  {
+   "declaration": "Erdos1036.erdos_1036.variants.erdos_hajnal",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old hypothesis admits graphs the cited Erdős–Hajnal theorem excludes. For example, joining two equal-sized graphs whose clique and independence numbers are O(log n) keeps every induced complete bipartite graph in the join or its complement to O(log n) vertices, while the join contains an ordinary balanced biclique spanning all n vertices.",
+   "affected_theorems": [
+    "Erdos1036.erdos_1036.variants.erdos_hajnal"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The fixed hypothesis implies the old one after a constant rescaling of c. The old theorem also follows from Shelah’s result stated earlier in the file, since the old predicate bounds clique and independence numbers by allowing a part of size zero."
+}

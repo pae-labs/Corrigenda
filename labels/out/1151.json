@@ -1,0 +1,19 @@
+{
+ "number": 1151,
+ "declarations": [
+  {
+   "declaration": "Erdos128.erdos_128",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old density hypothesis quantifies over arbitrary subgraphs, including the spanning subgraph with all n vertices and zero edges. That subgraph meets the vertex threshold but fails the edge bound 0 > n², so the implication asserting a triangle is vacuously true.",
+   "affected_theorems": [
+    "Erdos128.erdos_128"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The fix counts the edges of each induced subgraph. The only affected theorem contains `answer(sorry)` in its old statement."
+}

@@ -1,0 +1,13 @@
+{
+ "number": 161,
+ "merged": "2025-06-06",
+ "group": "early",
+ "before": "4b5796d77c1bf69cdc6bda3431fea397d188e6be",
+ "after": "22d87e7f7ed214ca60d47477cf27dee1f27d9ada",
+ "file": "FormalConjectures/Wikipedia/BatemanHornConjecture.lean",
+ "lean_files": 1,
+ "toolchain": "v4.17.0",
+ "mentioned": true,
+ "number_only": true,
+ "rank": "bb668ca95563216088b98a62557fa1e26802563f3919ac78ae30533bb9ed422c"
+}

@@ -1,0 +1,19 @@
+{
+ "number": 5567,
+ "declarations": [
+  {
+   "declaration": "OeisA100475.conjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement requires one fixed answer proposition to agree with ultimate periodicity for every start x ≠ 1, including x = 0, whose orbit is constantly zero. For all sufficiently large starts the orbit instead strictly increases, since p_k > 10k eventually and reversing the digits of a prime gives a value greater than p_k/10.",
+   "affected_theorems": [
+    "OeisA100475.conjecture"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The large-start counterexample uses p_k/k → ∞. The PR adopts the existential reading of the OEIS question and restricts it to positive starts other than 1."
+}

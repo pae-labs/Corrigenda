@@ -1,0 +1,7 @@
+{
+ "number": 5760,
+ "declarations": [],
+ "denominator": "out_no_meaning_change",
+ "confidence": "high",
+ "notes": "The old file declared no theorems or definitions. Its docstring pointed to the unchanged `Erdos689.erdos_689`, which asks for at least two covering residue classes per integer, while Green's problem asks for at least ten. The PR corrects that reference and adds `Green45.green_45` with `answer(sorry)` in its statement."
+}

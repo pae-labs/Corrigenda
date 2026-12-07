@@ -1,0 +1,19 @@
+{
+ "number": 5505,
+ "declarations": [
+  {
+   "declaration": "Erdos694.erdos_694",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old hypotheses require a greatest and a least element of every totient fiber, but the fiber over 3 is empty, so the implication is vacuously true. Even with extrema required only on nonempty fibers, the identity fails at x = 1 because the fiber {1, 2} contributes a ratio of 2 to the supremum while the right-hand side is zero.",
+   "affected_theorems": [
+    "Erdos694.erdos_694"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old main theorem uses sorry only in its proof."
+}

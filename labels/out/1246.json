@@ -1,0 +1,19 @@
+{
+ "number": 1246,
+ "declarations": [
+  {
+   "declaration": "Selfridge.selfridge_conjecture.variants.pseudo_counterexample'",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement claims that 30889 is congruent to 3 modulo 5, but 30889 = 5 × 6177 + 4. Its `IsPseudoSelfridge` conjunct also requires the residue to be either 1 or 4.",
+   "affected_theorems": [
+    "Selfridge.selfridge_conjecture.variants.pseudo_counterexample'"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old theorem contains `sorry` only in its proof."
+}

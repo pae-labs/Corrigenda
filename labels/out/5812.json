@@ -1,0 +1,52 @@
+{
+ "number": 5812,
+ "declarations": [
+  {
+   "declaration": "Erdos283.Condition",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The predicate accepts only polynomials with integer coefficients, so it cannot express the condition for integer-valued polynomials such as p(x) = x(x−1)/2. This polynomial has positive leading coefficient and no fixed divisor greater than 1 because p(2) = 1.",
+   "affected_theorems": [
+    "Erdos283.erdos_283"
+   ]
+  },
+  {
+   "declaration": "Erdos283.erdos_283",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "Quantifying over ℤ[X] omits admissible integer-valued polynomials with fractional coefficients, such as p(x) = x(x−1)/2. The old theorem therefore gives no representation guarantee for that polynomial.",
+   "affected_theorems": [
+    "Erdos283.erdos_283"
+   ]
+  },
+  {
+   "declaration": "Erdos283.erdos_283.variants.graham_alpha",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The representation theorem for positive rational α quantifies only over ℤ[X], leaving out admissible integer-valued polynomials such as p(x) = x(x−1)/2.",
+   "affected_theorems": [
+    "Erdos283.erdos_283.variants.graham_alpha"
+   ]
+  },
+  {
+   "declaration": "Erdos283.erdos_283.variants.cassels",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The distinct-summand representation theorem covers only ℤ[X], so it omits admissible integer-valued polynomials with fractional coefficients, such as p(x) = x(x−1)/2.",
+   "affected_theorems": [
+    "Erdos283.erdos_283.variants.cassels"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "Graham’s p = X case and the two van Doorn variants are equivalent across the change. Their polynomials already have integer coefficients, and the cast to ℚ preserves evaluation at integers and the integer divisibility condition. The affected theorem types contain no sorry. The main theorem uses answer(True), and the sorry terms are in the proofs."
+}

@@ -1,0 +1,22 @@
+{
+ "number": 5510,
+ "declarations": [
+  {
+   "declaration": "Green42.CohnElkiesAdmissible",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old predicate imposed decay bounds but omitted continuity, so the function equal to 1 at the origin and 0 elsewhere in ℝ² was admissible because its Fourier transform vanishes. Starting with any function that satisfies the old scheme in ℝ², replacing its value at the origin by b times its Fourier transform at the origin preserves the scheme and realizes any positive bound b.",
+   "affected_theorems": [
+    "Green42.green_42",
+    "Green42.green_42.variants.dimension_one",
+    "Green42.green_42.variants.dimension_eight",
+    "Green42.green_42.variants.dimension_twenty_four"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "All four theorems depend on admissibility through CohnElkiesOptimal and SatisfiesCohnElkiesScheme. Only Green42.green_42 has answer(sorry) in its statement. Each dimension variant contains sorry only in its proof."
+}

@@ -1,0 +1,30 @@
+{
+ "number": 32,
+ "declarations": [
+  {
+   "declaration": "erdos_418.variants.sigma",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old theorem only requires that every existing natural density of S be positive, so it accepts a set with no natural density. Keeping alternating, sufficiently long blocks of the positive-density set supplied by the cited Erdős result gives such a witness among the integers omitted by σ(n) − n.",
+   "affected_theorems": [
+    "erdos_418.variants.sigma"
+   ]
+  },
+  {
+   "declaration": "erdos_418.variants.density",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old theorem accepts a subset of the complement of the range of n − φ(n) with no natural density, since the implication holds vacuously for every α. The fix requires the subset to have an existing, strictly positive natural density.",
+   "affected_theorems": [
+    "erdos_418.variants.density"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "For either complement, the old assertion is equivalent to positive upper natural density. A complement of upper density zero has only density-zero subsets. With positive upper density, one can retain long blocks containing a positive proportion of its elements and leave gaps long enough to drive the running proportion arbitrarily close to zero. The supplied material establishes the stronger sigma result, but gives only a density-zero family for the totient complement, leaving the truth of the weaker totient assertion unresolved here. The other statement edits are equivalent rewrites."
+}

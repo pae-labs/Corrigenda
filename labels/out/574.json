@@ -1,0 +1,19 @@
+{
+ "number": 574,
+ "declarations": [
+  {
+   "declaration": "conjecture_3_4",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old statement allows k = 0, so the required norm is 1 and the inner-product lower bound is 0. Take δ = 1/2 and choose b to be either the first standard basis vector or its negative, whichever has nonnegative inner product with a.",
+   "affected_theorems": [
+    "conjecture_3_4"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The fix requires k to be a positive natural number. The removed IsZLattice instance is unused by the theorem, and sorry appears only in the proof."
+}

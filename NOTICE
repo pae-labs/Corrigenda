@@ -1,0 +1,17 @@
+Corrigenda — Real Misformalizations Fixed in formal-conjectures
+Copyright 2026 pae-labs
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+-------------------------------------------------------------------------------
+Upstream Attribution
+-------------------------------------------------------------------------------
+
+Pull request diffs, commit identifiers, declaration names, and quoted Lean
+statements and comments (in `labels/pr/` and `labels/out/`, as well as the
+release git bundle `formal-conjectures-2026-12-03.bundle`) derive from
+`google-deepmind/formal-conjectures`
+(https://github.com/google-deepmind/formal-conjectures):
+
+  Copyright 2025-2026 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.

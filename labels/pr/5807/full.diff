@@ -1,0 +1,13 @@
+diff --git a/FormalConjectures/ErdosProblems/272.lean b/FormalConjectures/ErdosProblems/272.lean
+index fbb4ff8c..e4669ac1 100644
+--- a/FormalConjectures/ErdosProblems/272.lean
++++ b/FormalConjectures/ErdosProblems/272.lean
+@@ -46,7 +46,7 @@ arithmetic progression for all $i\neq j$?
+ -/
+ @[category research open, AMS 5]
+ theorem erdos_272 :
+-    (fun N ↦ (maxArithInterCard N : ℝ)) ~[atTop] (answer(sorry) : ℕ → ℝ) := by
++    ∀ N ≥ 1, maxArithInterCard N = (answer(sorry) : ℕ → ℕ) N := by
+   sorry
+ 
+ /--

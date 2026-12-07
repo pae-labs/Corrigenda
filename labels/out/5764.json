@@ -1,0 +1,19 @@
+{
+ "number": 5764,
+ "declarations": [
+  {
+   "declaration": "Erdos920.erdos_920.variants.lower_bound_k_ge_5",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "For k ≥ 5, the old lower bound used the smaller exponent 1 − 2/(k + 1) in place of Bradač’s 1 − 1/(k − 1). At k = 5 it gave 2/3 instead of 3/4, a gap that no fixed logarithmic factor can bridge, and the hypothesis also admitted k = 3 and k = 4.",
+   "affected_theorems": [
+    "Erdos920.erdos_920.variants.lower_bound_k_ge_5"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The separate k = 3 and k = 4 results imply the old bound in those cases, so the wider range adds no false cases. The old sorry appears only in the proof."
+}

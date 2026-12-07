@@ -1,0 +1,63 @@
+{
+ "number": 571,
+ "declarations": [
+  {
+   "declaration": "erdos_11",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement includes the odd input n = 1. Any representation 1 = k + 2^l over the naturals forces k = 0, which is not squarefree because 2² divides 0.",
+   "affected_theorems": [
+    "erdos_11"
+   ]
+  },
+  {
+   "declaration": "erdos_11.variants.not_four_dvd",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old hypothesis allows n = 1 because 4 does not divide 1. The required sum forces k = 0, which is not squarefree.",
+   "affected_theorems": [
+    "erdos_11.variants.not_four_dvd"
+   ]
+  },
+  {
+   "declaration": "erdos_11.variants.two_pow_two",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement includes the odd input n = 1. The two powers of 2 already sum to at least 2, so the required equality is impossible over the naturals.",
+   "affected_theorems": [
+    "erdos_11.variants.two_pow_two"
+   ]
+  },
+  {
+   "declaration": "erdos_11.variants.finite_bound1",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The input n = 1 is odd and below 10^7, so it satisfies the old hypotheses. The required sum forces k = 0, which is not squarefree.",
+   "affected_theorems": [
+    "erdos_11.variants.finite_bound1"
+   ]
+  },
+  {
+   "declaration": "erdos_11.variants.finite_bound2",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The input n = 1 is odd and below 2^50, so it satisfies the old hypotheses. The required sum forces k = 0, which is not squarefree.",
+   "affected_theorems": [
+    "erdos_11.variants.finite_bound2"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The fix adds 1 < n to all five statements. Each occurrence of sorry is in a proof body."
+}

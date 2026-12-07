@@ -1,0 +1,19 @@
+{
+ "number": 6502,
+ "declarations": [
+  {
+   "declaration": "WrittenOnTheWallII.GraphConjecture141.conjecture141",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old statement uses integer division, rounding down half the girth. At girth 5, it requires the largest induced tree to have at least L + 1 vertices, while the intended fractional bound requires at least L + 2, where L is the maximum neighborhood independence number.",
+   "affected_theorems": [
+    "WrittenOnTheWallII.GraphConjecture141.conjecture141"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old theorem was already proved. The girth-5 example compares the two lower bounds."
+}

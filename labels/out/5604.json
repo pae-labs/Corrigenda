@@ -1,0 +1,19 @@
+{
+ "number": 5604,
+ "declarations": [
+  {
+   "declaration": "Green3.green_3",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "no_error",
+   "what_is_wrong": "The old statement leaves the yes-or-no answer as `answer(sorry)`. The PR supplies the affirmative answer established by Franchi, Gowers, and Yip.",
+   "affected_theorems": [
+    "Green3.green_3"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The old statement correctly posed the open question. The change fills in the answer in the source and in the repository's `FormalConjecturesAnswerPostpone` build. The default build already elaborates the old propositional placeholder to `True`."
+}

@@ -1,0 +1,19 @@
+{
+ "number": 5525,
+ "declarations": [
+  {
+   "declaration": "Erdos392.erdos_392.variants.implication",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old theorem assumes the asymptotic for factors bounded by n² and concludes the asymptotic for factors bounded by n. Cambie's argument goes in the reverse direction: pairing consecutive factors each bounded by n produces factors bounded by n², and Stirling's approximation gives the matching lower bound.",
+   "affected_theorems": [
+    "Erdos392.erdos_392.variants.implication"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "Both component asymptotics are marked solved, so the old converse can hold independently of the intended derivation. The sorry appears only in the proof."
+}

@@ -1,0 +1,19 @@
+{
+ "number": 5726,
+ "declarations": [
+  {
+   "declaration": "Transcendental.transcendental_catalanConstant_or_gompertzConstant",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old statement uses Catalan's constant in the first disjunct, where Rivoal's theorem uses the Euler–Mascheroni constant. The resulting claim that at least one of Catalan's constant and the Gompertz constant is transcendental is unproved according to the PR.",
+   "affected_theorems": [
+    "Transcendental.transcendental_catalanConstant_or_gompertzConstant"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old declaration was tagged as solved. Its only `sorry` appears in the proof."
+}

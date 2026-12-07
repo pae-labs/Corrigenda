@@ -1,0 +1,19 @@
+{
+ "number": 5763,
+ "declarations": [
+  {
+   "declaration": "Kourovka.«1.74».kourovka_1_74",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old statement asks only whether a Tarski monster admits a non-discrete Hausdorff group topology, while Platonov's problem asks for a classification of all non-discrete Hausdorff topological groups whose proper closed subgroups are discrete. The additive real line belongs to that class because its proper closed subgroups are discrete, but it has an infinite proper subgroup ℤ and therefore fails the Tarski monster condition.",
+   "affected_theorems": [
+    "Kourovka.«1.74».kourovka_1_74"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The PR cites Klyachko–Olshanskii–Osin for the affirmative answer to the old existence question and retains it as a solved variant. The sole affected old theorem contains answer(sorry) in its type."
+}

@@ -1,0 +1,41 @@
+{
+ "number": 5445,
+ "declarations": [
+  {
+   "declaration": "Green14.green_14_polynomial",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old statement leaves the answer unspecified even though k = 4 already rules out the claimed universal polynomial bound. Since W(3, r) ≤ W(4, r), a polynomial upper bound for W(4, r) would contradict the known superpolynomial growth of W(3, r).",
+   "affected_theorems": [
+    "Green14.green_14_polynomial"
+   ]
+  },
+  {
+   "declaration": "Green14.green_14_lower_bound_green",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old statement allows c = 0 and o(r) = 0, making the exponential identically 1. Since W(3, r) ≥ 1 for r ≥ 2, the big-O bound holds with constant 1 and says nothing about growth.",
+   "affected_theorems": [
+    "Green14.green_14_lower_bound_green"
+   ]
+  },
+  {
+   "declaration": "Green14.green_14_lower_bound_hunter",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old statement allows c = 0 and o(r) = 0, making the exponential identically 1 despite the exponent involving (log r)^(2 - o(r)). Since W(3, r) ≥ 1 for r ≥ 2, the big-O bound holds with constant 1.",
+   "affected_theorems": [
+    "Green14.green_14_lower_bound_hunter"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "For green_14_polynomial, the edit supplies a definite answer of False and preserves the proposition on the right of the equivalence. The two lower-bound theorems have sorry only in their proofs, so they qualify the item for inclusion."
+}

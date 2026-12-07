@@ -1,0 +1,40 @@
+{
+ "number": 1241,
+ "declarations": [
+  {
+   "declaration": "Erdos358.intervalRepresentations",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old definition allowed zero as an endpoint. For A(i) = i and n = 1, it counts (0, 1) because 0 + 1 = 1, although the intended intervals start at positive indices.",
+   "affected_theorems": [
+    "Erdos358.f_id",
+    "Erdos358.erdos_358.parts.ii"
+   ]
+  },
+  {
+   "declaration": "Erdos358.intervalRepresentationsNonTrivial",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old condition u < v allowed u = 0. For A(i) = i and n = 1, it admits (0, 1) as a two-term representation even though the term at index 0 is outside the intended sequence.",
+   "affected_theorems": []
+  },
+  {
+   "declaration": "Erdos358.f_id",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "At n = 1, the old f id counts both (0, 1) and (1, 1), giving 2. The only odd divisor of 1 is 1, so the right-hand side gives 1.",
+   "affected_theorems": [
+    "Erdos358.f_id"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The right-hand side of f_id changes notation only. For strictly increasing sequences, excluding index 0 removes at most one representation per positive n, which preserves divergence in parts.i and unbounded limsup in prime_set. The extra prime prefix sums have zero upper density. The existential one_le statement is equivalent after reindexing a witness with A(0) > 0, or dropping the zero term from prefix representations of n > A(1) when A(0) = 0. For parts.ii, removing a prefix can change whether an individual n meets the threshold of two. Equivalence of the two existential assertions was not established."
+}

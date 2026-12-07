@@ -1,0 +1,30 @@
+{
+ "number": 5762,
+ "declarations": [
+  {
+   "declaration": "Green54.green_54",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The existence claim requires C to lie in the real dilation {10x | x ∈ K}, which is contained in the intended tenfold Minkowski sum. The containment can be strict for balanced compact K: for the union of two unit coordinate segments, the sumset contains 5e₀ + 5e₁, which the dilation excludes.",
+   "affected_theorems": [
+    "Green54.green_54"
+   ]
+  },
+  {
+   "declaration": "Green54.green_54_known_case",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old negation asserts that some admissible K has no qualifying C in the real dilation {2x | x ∈ K}. Since {2x | x ∈ K} ⊆ K + K, any K witnessing the intended negative result for K + K also witnesses the weaker old claim.",
+   "affected_theorems": [
+    "Green54.green_54_known_case"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The coordinate-segment example shows that the operations can differ. The PR supplies no counterexample to the old tenfold existence claim under its Gaussian measure hypothesis. The PR also changes answer(sorry) to answer(True) and flags the passage from the cited finite-dimensional result to the infinite-dimensional statement for review."
+}

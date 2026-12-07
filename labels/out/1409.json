@@ -1,0 +1,19 @@
+{
+ "number": 1409,
+ "declarations": [
+  {
+   "declaration": "Erdos1072.erdos_1072b",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old statement uses natural-number division. Wilson’s theorem gives f(p) ≤ p − 1 for every prime p, so the quotient rounds down to zero on all primes and the full prime set is a density-one witness.",
+   "affected_theorems": [
+    "Erdos1072.erdos_1072b"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The triviality applies to the proposition on the left of the equivalence. The right side is `answer(sorry)`, so the sole affected theorem has `sorry` in its type."
+}

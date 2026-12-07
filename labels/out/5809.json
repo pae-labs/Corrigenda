@@ -1,0 +1,19 @@
+{
+ "number": 5809,
+ "declarations": [
+  {
+   "declaration": "Erdos145.erdos_145.variants.le_eleven_thirds",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old hypothesis uses a closed upper endpoint, so at α = 11/3 it asserts that the normalized squarefree-gap moment converges to a real limit. The cited Huxley result covers only 0 ≤ α < 11/3.",
+   "affected_theorems": [
+    "Erdos145.erdos_145.variants.le_eleven_thirds"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR establishes that the endpoint is outside the cited result's range and gives no counterexample at that endpoint. The declaration's only sorry is in its proof."
+}

@@ -1,0 +1,23 @@
+{
+ "number": 5730,
+ "declarations": [
+  {
+   "declaration": "Taxicab.IsTaxicabFor'",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old definition checked length, positivity, and the sum only under the implication L ≠ M, so the singleton finset {[]} made every x qualify when n = 1. It also required distinct representations to have no term in common, which rejected 5 = 1 + 1 + 3 = 1 + 2 + 2 for k = 1, m = 3, n = 2.",
+   "affected_theorems": [
+    "Taxicab.taxicab_1729",
+    "Taxicab.taxicab_4'",
+    "Taxicab.taxicab_4",
+    "Taxicab.taxicab_for_5_2_2",
+    "Taxicab.taxicab_for_5_2_n"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The affected list counts direct uses and uses through IsTaxicabFor. The old and new predicates agree at the parameters of all five listed theorems: with m = 2, n ≥ 2, and k > 0, two equal-sum representations that share a term must also share the other term. Only the two fifth-power statements contain answer(sorry)."
+}

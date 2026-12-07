@@ -1,0 +1,19 @@
+{
+ "number": 1332,
+ "declarations": [
+  {
+   "declaration": "Mersenne.new_mersenne_conjecture.variants.prime",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old theorem allows the even prime p = 2. At p = 2, 2^p − 1 = 3 is prime and p has the special form 2^0 + 1, but GivesWagstaffPrime requires p to be odd, so the implication from those two conditions to GivesWagstaffPrime fails.",
+   "affected_theorems": [
+    "Mersenne.new_mersenne_conjecture.variants.prime"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The unchanged theorem Mersenne.new_mersenne_conjecture_of_prime still assumes the conjecture holds for every prime, so its hypothesis is impossible by the same p = 2 counterexample."
+}

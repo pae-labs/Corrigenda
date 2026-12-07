@@ -1,0 +1,19 @@
+{
+ "number": 1353,
+ "declarations": [
+  {
+   "declaration": "Erdos137.erdos_137.multiple_powerful_factors",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old quantifier order lets the threshold n₀ depend on both m and k. For fixed m and n ≥ m, each prime in ((m+n)/2, m+n] occurs to exponent one in the product, and the prime number theorem gives at least k such primes for all sufficiently large n.",
+   "affected_theorems": [
+    "Erdos137.erdos_137.multiple_powerful_factors"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The corrected conjecture requires a single threshold for each k that works for every positive m. The old declaration's sorry occurs only in the proof."
+}

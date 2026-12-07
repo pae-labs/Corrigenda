@@ -1,0 +1,43 @@
+{
+ "number": 4934,
+ "declarations": [
+  {
+   "declaration": "Erdos939.Erdos939Sums",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old definition admits zero as a summand because zero has no prime factors and satisfies `Nat.Full` vacuously. At `r = 4`, `{0, 1}` has the required size, gcd 1, and sum 1, so it gives a trivial witness for `Erdos939.erdos_939.variants.examples`.",
+   "affected_theorems": [
+    "Erdos939.erdos_939",
+    "Erdos939.erdos_939.variants.infinite",
+    "Erdos939.erdos_939.variants.examples",
+    "Erdos939.erdos_939.variants.seven",
+    "Erdos939.erdos_939.variants.eight"
+   ]
+  },
+  {
+   "declaration": "Erdos939.erdos_939.variants.triples",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": false,
+   "error": "no_error",
+   "what_is_wrong": "The old set admits exactly two triples with a zero summand, `(0, 1, 1)` and `(1, 0, 1)`, because coprimality forces the repeated entry to be 1. Removing those two triples preserves infinitude, and the old Prop-valued `answer(sorry)` already elaborates to `True` in the standard build.",
+   "affected_theorems": []
+  },
+  {
+   "declaration": "Erdos939.erdos_939.variants.euler",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old statement allows a counterexample set to contain 0, so a set of size `k - 1` can count with only `k - 2` positive kth powers. The Lander–Parkin identity witnesses the stronger statement with four positive fifth powers.",
+   "affected_theorems": [
+    "Erdos939.erdos_939.variants.euler"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The triples label uses the standard `FormalConjectures` build and counts `sorry` from the source text. The alternate `FormalConjecturesAnswerPostpone` target preserves the old answer placeholder. The change to Cambie's displayed identity is confined to the docstring."
+}

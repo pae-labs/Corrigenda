@@ -1,0 +1,28 @@
+{
+ "number": 161,
+ "declarations": [
+  {
+   "declaration": "IsIrreducibleWithPosLeading",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The predicate omits the positive-degree requirement. For example, the constant polynomial 2 is irreducible in ℤ[X] and has positive leading coefficient, so the old predicate accepts it.",
+   "affected_theorems": []
+  },
+  {
+   "declaration": "BatemanHornConstant",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old constant omits division by the product of the polynomial degrees, so the conjecture uses an unnormalized Euler product as its leading coefficient. For the singleton {X²}, every Euler factor is 1, so the old definition gives 1 and the corrected definition gives 1/2.",
+   "affected_theorems": [
+    "bateman_horn_conjecture"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The theorem uses IsIrreducibleWithPosLeading, but its compatibility hypothesis already excludes every positive irreducible constant because that constant is a prime dividing every product value. The normalization change affects the theorem's conclusion, and its only sorry is in the proof."
+}

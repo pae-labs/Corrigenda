@@ -1,0 +1,13 @@
+{
+ "number": 5755,
+ "merged": "2026-09-12",
+ "group": "main",
+ "before": "a5dc82414108b45ffa32501a292ca9914d7710fb",
+ "after": "5e960556ee1a279924b7aec74b7d342a216122b8",
+ "file": "FormalConjectures/Mathoverflow/10799.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "d885bca1f73f287e925bdbf235c9452b34a76f4208a1fbe6bd40e659be2c843b"
+}

@@ -1,0 +1,19 @@
+{
+ "number": 252,
+ "declarations": [
+  {
+   "declaration": "RatEllipticCurve.rank_height_count_asymptotic",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old equality applies at H = 1, where the right-hand side is 1 for every exponent. Every nonsingular curve in the file has naïve height at least 4, so the count on the left is 0.",
+   "affected_theorems": [
+    "RatEllipticCurve.rank_height_count_asymptotic"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The revised equality is still false at H = 2 and H = 3 because the count is zero and the real power is positive. The edit to RatEllipticCurve.twentyone_le_rank_height_count_asymptotic is equivalent to the old statement. Its old H = 1 inequality was automatically true, and extending the witness function to H = 0 preserves its limit at infinity."
+}

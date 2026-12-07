@@ -1,0 +1,19 @@
+{
+ "number": 6489,
+ "declarations": [
+  {
+   "declaration": "Erdos367.erdos_367.variants.higher_full_parts",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old right-hand side required the limsup to be infinite for every positive ε, whereas the intended question asks for some positive ε for each r and k. Taking r = 3, k = 2, and ε = 1 gives a quotient at most n(n+1)/n² ≤ 2 for n ≥ 1, since B 3 m divides m.",
+   "affected_theorems": [
+    "Erdos367.erdos_367.variants.higher_full_parts"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The counterexample refutes the proposition on the right of the equivalence. The left side is the answer(sorry) placeholder in the theorem type."
+}

@@ -1,0 +1,41 @@
+{
+ "number": 5810,
+ "declarations": [
+  {
+   "declaration": "Erdos142.erdos_142",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old Θ condition determines the growth rate only up to constant factors. For k = 3, the answer f₃(N) = 2r₃(N) satisfies it, but r₃(N)/f₃(N) is eventually 1/2, so it fails the intended asymptotic equivalence.",
+   "affected_theorems": [
+    "Erdos142.erdos_142"
+   ]
+  },
+  {
+   "declaration": "Erdos142.erdos_142.variants.upper",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old one-sided big-O condition accepts fₖ(N) = N because a subset of {1, …, N} has at most N elements. This witness fails to give the order of magnitude, for example at k = 3 where r₃(N) = o(N).",
+   "affected_theorems": [
+    "Erdos142.erdos_142.variants.upper"
+   ]
+  },
+  {
+   "declaration": "Erdos142.erdos_142.variants.three",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old Θ condition accepts f(N) = 2r₃(N). The ratio r₃(N)/f(N) is eventually 1/2, whereas the intended asymptotic formula requires the ratio to tend to 1.",
+   "affected_theorems": [
+    "Erdos142.erdos_142.variants.three"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "All three affected old theorem types contain `answer(sorry)`. The old `variants.upper` was replaced by `variants.isTheta`."
+}

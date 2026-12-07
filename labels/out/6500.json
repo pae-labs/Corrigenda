@@ -1,0 +1,30 @@
+{
+ "number": 6500,
+ "declarations": [
+  {
+   "declaration": "Erdos868.ncard_add_repr",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old definition counted ordered tuples, so permuting distinct summands produced additional representations. For A = {1, 2}, order 2, and n = 3, it counted (1, 2) and (2, 1) separately, giving 2 for a single unordered representation.",
+   "affected_theorems": [
+    "Erdos868.erdos_868.variants.fixed_ε"
+   ]
+  },
+  {
+   "declaration": "Erdos868.erdos_868.variants.fixed_ε",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old statement asserted the existence of a minimal asymptotic additive subbasis whenever the ordered representation count eventually exceeded log(n)/log(4/3). Erdős–Nathanson's theorem requires the unordered count to eventually exceed c log(n) for some fixed c > 1/log(4/3), so the old hypothesis was weaker and the resulting claim stronger.",
+   "affected_theorems": [
+    "Erdos868.erdos_868.variants.fixed_ε"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "For order two, the unordered count r and ordered count F satisfy r ≤ F ≤ 2r. This makes the divergence condition in parts.i and the universally quantified positive logarithmic bounds in parts.ii equivalent across the two conventions, with a rescaling of ε in parts.ii."
+}

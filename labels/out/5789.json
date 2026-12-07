@@ -1,0 +1,19 @@
+{
+ "number": 5789,
+ "declarations": [
+  {
+   "declaration": "Erdos448.erdos_448.variants.hall_tenenbaum_distribution",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old theorem requires the set of n with τ⁺(n)/τ(n) ≤ z to have natural density for every real z. The cited result guarantees this only at the continuity points of the limiting distribution function.",
+   "affected_theorems": [
+    "Erdos448.erdos_448.variants.hall_tenenbaum_distribution"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR gives no threshold at which natural density fails to exist. Density could still exist at a discontinuity of the limiting distribution. The old `sorry` occurs only in the proof."
+}

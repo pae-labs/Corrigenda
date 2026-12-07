@@ -1,0 +1,19 @@
+{
+ "number": 6504,
+ "declarations": [
+  {
+   "declaration": "Erdos682.erdos_682.variants.exceptional_count",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old statement bounded the count of exceptional gaps with indices 1 ≤ n ≤ N by O(N / (log N)^2). Gafni–Tao's O(X / (log X)^2) bound counts gaps whose lower prime p_n lies in [X, 2X], and summing over dyadic prime intervals and converting to the index scale gives O(N / log N).",
+   "affected_theorems": [
+    "Erdos682.erdos_682.variants.exceptional_count"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR reports a conditional asymptotic of c N / log N with c > 0 for the index count, which would contradict the old bound."
+}

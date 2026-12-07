@@ -1,0 +1,19 @@
+{
+ "number": 5771,
+ "declarations": [
+  {
+   "declaration": "Erdos891.erdos_891.variants.weisenberg",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_strong",
+   "what_is_wrong": "The old theorem omitted the hypothesis of Dickson's conjecture. It asserted unconditionally that for every k ≥ 2 there are infinitely many intervals of length p₁⋯pₖ − 1 whose integers each have at most k distinct prime factors, whereas Weisenberg's observation gives this conclusion under Dickson's conjecture.",
+   "affected_theorems": [
+    "Erdos891.erdos_891.variants.weisenberg"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The PR reports that the unconditional claim is open. The old declaration has a sorry in its proof only."
+}

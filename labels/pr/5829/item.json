@@ -1,0 +1,13 @@
+{
+ "number": 5829,
+ "merged": "2026-09-14",
+ "group": "main",
+ "before": "10dff33ccc1c37813a06660fd1a57157fac46c48",
+ "after": "503c56d91478837c1fdce1cc14ff3adfc752f8b6",
+ "file": "FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "997b0081a9cb967261b9554336e8edda0019827a98334da2cd3841bfb09c1bca"
+}

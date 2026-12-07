@@ -1,0 +1,17 @@
+{
+ "number": 5565,
+ "declarations": [
+  {
+   "declaration": "OeisA113271.conjecture1",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": false,
+   "error": "no_error",
+   "what_is_wrong": "The old bound 5 < n skipped index 5, but a(5) = 135457 = 7 × 37 × 523 is composite. The prime-index sets defined by the old and new bounds are therefore equal.",
+   "affected_theorems": []
+  }
+ ],
+ "denominator": "out_no_meaning_change",
+ "confidence": "high",
+ "notes": "The old docstring incorrectly listed a(5) = 543 as the third prime term. The third prime term is a(4) = 593, and both bounds exclude index 4."
+}

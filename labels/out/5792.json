@@ -1,0 +1,19 @@
+{
+ "number": 5792,
+ "declarations": [
+  {
+   "declaration": "Erdos377.erdos_377.variants.ae",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The cofinite condition and the vanishing error term force ordinary convergence to γ₀, requiring a finite exceptional set for each tolerance where the intended result requires density zero. For m = (3^(2^k) − 1)/2, the difference f(m) − f(m + 1) is at least 1/3 − o(1), which rules out ordinary convergence.",
+   "affected_theorems": [
+    "Erdos377.erdos_377.variants.ae"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "By the base-p carry criterion, 3 contributes at m, whose ternary digits are all 1, and drops out at m + 1, whose last ternary digit is 2. Any prime p that starts contributing at m + 1 must divide m + 1, since otherwise subtracting 1 changes only the units digit and preserves the no-carry condition. For k ≥ 1, m + 1 is odd, and each prime p dividing it has ord_p(3) = 2^(k+1), so p ≥ 2^(k+1) + 1. There are O(2^k/k) such prime factors by the size of m + 1, so their reciprocal sum is O(1/k)."
+}

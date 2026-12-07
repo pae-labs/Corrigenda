@@ -1,0 +1,7 @@
+{
+ "number": 5568,
+ "declarations": [],
+ "denominator": "out_no_meaning_change",
+ "confidence": "high",
+ "notes": "The PR adds literature references and changes the category tags of OeisA1818.conjecture1 and OeisA1818.conjecture2 from research open to research solved. Both theorem statements are identical at the two commits, and both occurrences of sorry are in proof bodies."
+}

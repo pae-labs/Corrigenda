@@ -1,0 +1,19 @@
+{
+ "number": 5802,
+ "declarations": [
+  {
+   "declaration": "Erdos326.erdos_326",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "unknown_status",
+   "what_is_wrong": "The old statement asks whether every additive basis of order 2 contains a subbasis of some finite order whose normalized enumeration has no real limit. The revised problem asks whether there exists an inclusion-minimal asymptotic additive basis of order 2 whose normalized enumeration converges to a nonzero real limit.",
+   "affected_theorems": [
+    "Erdos326.erdos_326"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The PR says the old statement matched the previous source wording and gives no proof or counterexample for that proposition. The Cassels variant received only a docstring edit."
+}

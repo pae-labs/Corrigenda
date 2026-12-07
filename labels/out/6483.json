@@ -1,0 +1,19 @@
+{
+ "number": 6483,
+ "declarations": [
+  {
+   "declaration": "Erdos35.erdos_35.variants.plunnecke",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement allows A to have zero Schnirelmann density. Take A = ∅, B = Set.univ, and k = 1, which satisfy the old hypotheses: the exponent is zero, Lean's real power gives 0^0 = 1, and A + B is empty, so the claimed inequality is 1 ≤ 0.",
+   "affected_theorems": [
+    "Erdos35.erdos_35.variants.plunnecke"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The variant's `sorry` occurs in the proof body. The edit to `Erdos35.erdos_35` is confined to its docstring."
+}

@@ -1,0 +1,13 @@
+{
+ "number": 5480,
+ "merged": "2026-09-10",
+ "group": "main",
+ "before": "e2640b91b659090e005a88e639b331e33fc5c992",
+ "after": "a46176ee710dbc04bd3860dd538ba2bff8466c1d",
+ "file": "FormalConjectures/Wikipedia/PierceBirkhoff.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "87269b28eaea324d2c35e97b0ecc837ebc9a244faf94e260c08b518580b9e164"
+}

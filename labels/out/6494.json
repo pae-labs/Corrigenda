@@ -1,0 +1,41 @@
+{
+ "number": 6494,
+ "declarations": [
+  {
+   "declaration": "Erdos542.erdos_542.parts.ii",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The lower bound allows n = 1 and A = {1}, which satisfies the pairwise LCM condition vacuously and leaves zero uncovered integers. This refutes the lower bound for every c > 0, making the full equivalence with `answer(False)` trivially true.",
+   "affected_theorems": [
+    "Erdos542.erdos_542.parts.ii"
+   ]
+  },
+  {
+   "declaration": "Erdos542.erdos_542.variants.schinzel_szekeres",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The statement allows n = 1 and A = {1}, which is LCM-free and has zero uncovered integers and reciprocal sum 1. This single witness satisfies both bounds for every positive ε and δ.",
+   "affected_theorems": [
+    "Erdos542.erdos_542.variants.schinzel_szekeres"
+   ]
+  },
+  {
+   "declaration": "Erdos542.erdos_542.variants.log_power",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "Taking c = 1 and A = {1} gives zero uncovered integers for every n ≥ 2, so the bound holds for arbitrarily large n. The old exponent also elaborates as a natural number, excluding intended real exponents between 0 and 1.",
+   "affected_theorems": [
+    "Erdos542.erdos_542.variants.log_power"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The three affected theorems contain `sorry` only in their proofs. The edit to `uncovered` corrects the divisibility direction in its docstring."
+}

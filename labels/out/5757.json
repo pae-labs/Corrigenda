@@ -1,0 +1,30 @@
+{
+ "number": 5757,
+ "declarations": [
+  {
+   "declaration": "Green41.green_41",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The real-valued answer slot under the ε quantifier asks only for an upper bound at sufficiently small ε, leaving the exact minimum undetermined. The known Kravitz–Leng triple-exponential bound supplies the answer because choosing C larger than its exponent makes the required upper inequality strict for 0 < ε < 1.",
+   "affected_theorems": [
+    "Green41.green_41"
+   ]
+  },
+  {
+   "declaration": "Green41.green_41.variants.exists_better_bound",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The existential proposition still allows a triple-exponential bound, so it does not require the intended saving of one exponential. Taking ans to be the known Kravitz–Leng bound and choosing C larger than its exponent witnesses the proposition on a sufficiently small interval below 1, so the answer is True.",
+   "affected_theorems": [
+    "Green41.green_41.variants.exists_better_bound"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "Both affected old theorem types contain answer(sorry). The Kravitz–Leng bound cited in the file is unchanged."
+}

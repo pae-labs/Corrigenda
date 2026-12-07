@@ -1,0 +1,30 @@
+{
+ "number": 5451,
+ "declarations": [
+  {
+   "declaration": "Arxiv.«math.0608009».poisson_conjecture.variants.dimension_two",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old statement asserts that every rank-two Poisson endomorphism over a characteristic-zero field is bijective. Long's rational Poisson endomorphism identifies (0, 0, 1/24, −1/8) and (1, 2/3, 247/96, −89/64), so every polynomial in its image agrees at those points while X₁ takes different values, proving failure of surjectivity.",
+   "affected_theorems": [
+    "Arxiv.«math.0608009».poisson_conjecture.variants.dimension_two"
+   ]
+  },
+  {
+   "declaration": "Arxiv.«math.0608009».poisson_conjecture.variants.dimension_ge_three",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The hypothesis 3 ≤ n excludes rank two, where Long's counterexample also disproves the Poisson conjecture. The corrected theorem covers every n ≥ 2.",
+   "affected_theorems": [
+    "Arxiv.«math.0608009».poisson_conjecture.variants.dimension_ge_three"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "Both old declarations have sorry only in their proofs. The second declaration was also renamed to dimension_ge_two."
+}

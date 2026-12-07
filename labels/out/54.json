@@ -1,0 +1,35 @@
+{
+ "number": 54,
+ "declarations": [
+  {
+   "declaration": "conjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": false,
+   "error": "no_error",
+   "what_is_wrong": "The old statement omits the documented restriction n ≥ 2. Extending f to be constant in two extra coordinates preserves both ranges, so the restricted theorem implies the old conjunction.",
+   "affected_theorems": []
+  },
+  {
+   "declaration": "conjecture.variants.bounded_iff",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": false,
+   "error": "no_error",
+   "what_is_wrong": "The old boundedness equivalence also covers n = 0 and n = 1. In each case, extending f to be constant in two extra coordinates gives a case covered by the fixed theorem with the same two ranges.",
+   "affected_theorems": []
+  },
+  {
+   "declaration": "conjecture.variant.bounded_only",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": false,
+   "error": "no_error",
+   "what_is_wrong": "The old statement allows n < 2. Extending f to be constant in two extra coordinates preserves both boundedness hypotheses and both suprema, so the fixed theorem yields the old statement.",
+   "affected_theorems": []
+  }
+ ],
+ "denominator": "out_no_meaning_change",
+ "confidence": "high",
+ "notes": "On the orthogonal product ℝⁿ × ℝ², define F(x,y) = f(x). Then F is C¹, its gradient is (∇f(x), 0), and F((x,y) + ∇F(x,y)) = f(x + ∇f(x)). Both relevant ranges are exactly preserved. Each fixed theorem at dimension n + 2 therefore implies its old version at dimension n. The converse follows by restricting n."
+}

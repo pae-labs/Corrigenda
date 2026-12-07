@@ -1,0 +1,13 @@
+{
+ "number": 5726,
+ "merged": "2026-09-13",
+ "group": "main",
+ "before": "85dabb589453ba5a3f0edfd3857c07d47d62b3ff",
+ "after": "cb27982e9ea9fafeba08c190fb1c5e61a8d4c97c",
+ "file": "FormalConjectures/Wikipedia/Transcendental.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "25ebe3918b0bfaf16e3e8c356a2cf5f8d6c113cf2c3721cbcf47a401bd5412d9"
+}

@@ -1,0 +1,19 @@
+{
+ "number": 5501,
+ "declarations": [
+  {
+   "declaration": "Erdos316.erdos_316.variants.generalized",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old theorem tests only partitions into exactly n nonempty parts, so A = {2} witnesses it for every n ≥ 2: its reciprocal sum is 1/2 < n and it has no such partition. The corrected bound includes the singleton's one-part partition, whose only part has reciprocal sum 1/2 < 1.",
+   "affected_theorems": [
+    "Erdos316.erdos_316.variants.generalized"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old declaration's only sorry is in its proof."
+}

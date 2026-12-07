@@ -1,0 +1,19 @@
+{
+ "number": 5507,
+ "declarations": [
+  {
+   "declaration": "Erdos1048.erdos_1048",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "trivial",
+   "what_is_wrong": "The old statement omitted the requirement that r be positive, so r = 0 and f = X satisfy every hypothesis. The open sublevel set is the unit disk, whose only connected component has diameter exactly 2, so the strict bound fails and the recorded negative answer follows immediately.",
+   "affected_theorems": [
+    "Erdos1048.erdos_1048"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The corrected question still has a negative answer via Pommerenke’s positive-radius construction. The old `sorry` occurs in the proof body."
+}

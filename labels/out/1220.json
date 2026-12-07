@@ -1,0 +1,17 @@
+{
+ "number": 1220,
+ "declarations": [
+  {
+   "declaration": "Set.IsIsosceles",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old definition omitted the requirement that the set be nonempty. The empty set satisfied the triplewise condition vacuously because it contains no triples of points.",
+   "affected_theorems": []
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The definition changes meaning, but no theorem statement in the audited file depends on it. The out_sorry condition therefore holds vacuously."
+}

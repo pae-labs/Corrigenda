@@ -1,0 +1,19 @@
+{
+ "number": 5766,
+ "declarations": [
+  {
+   "declaration": "Erdos973.erdos_973.variants.m2_bounds",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old theorem asserted the bounds for every n ≥ 2, although they hold for all sufficiently large n. At n = 2, every admissible pair a, b has max(|a² + b²|, |a³ + b³|) ≥ 2/5, so the greatest lower bound exceeds the claimed upper bound (1.745)⁻².",
+   "affected_theorems": [
+    "Erdos973.erdos_973.variants.m2_bounds"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "Relabel the pair so that |a| = 1. The identity 2a⁴ = (a² − ab − b²)(a² + b²) + (a + b)(a³ + b³) gives the 2/5 bound by the triangle inequality, since the two coefficients have norms at most 3 and 2. The set of admissible maxima is nonempty, as witnessed by a = b = 1."
+}

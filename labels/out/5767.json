@@ -1,0 +1,19 @@
+{
+ "number": 5767,
+ "declarations": [
+  {
+   "declaration": "Erdos90.sawin_lattice_reduction",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old statement omits the positive lower bound ρ on nonzero lattice-vector norms and the corresponding bound |U| ≤ (2R/ρ + 1)^(2d), so a planar set with enough unit pairs can witness the conclusion independently of the lattice. It also excludes 1 < R < 2 and uses the unordered unit-pair count, which is half the intended ordered count.",
+   "affected_theorems": [
+    "Erdos90.sawin_lattice_reduction"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "For an old witness, take U to be all subset sums of 2|S| planar unit vectors whose first coordinates are 3^(-j) for j = 1, …, 2|S|. The first coordinates distinguish the subset sums, and toggling one vector gives |S|·|U| distinct unordered unit pairs, which suffices for the old inequality."
+}

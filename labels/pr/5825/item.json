@@ -1,0 +1,13 @@
+{
+ "number": 5825,
+ "merged": "2026-09-13",
+ "group": "main",
+ "before": "141936eb6a459b2537351c6cc022b578bcddffcd",
+ "after": "b88a424b4325d8116a52d0fcad1455f7a0e6c1f1",
+ "file": "FormalConjectures/Arxiv/2504.17644/Margulis.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "999d493321747978b55c854adccc47234a0709a2cc854bc02df8c8319518fc41"
+}

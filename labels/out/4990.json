@@ -1,0 +1,19 @@
+{
+ "number": 4990,
+ "declarations": [
+  {
+   "declaration": "Erdos15.erdos_15",
+   "kind": "theorem",
+   "old_statement_has_sorry": true,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old `Summable` condition asks for unconditional summability in ℚ, while Erdős asks whether the ordered partial sums converge in ℝ. Unconditional summability in ℚ would imply absolute summability in ℝ, but the absolute terms n/pₙ are asymptotic to 1/log n and their series diverges.",
+   "affected_theorems": [
+    "Erdos15.erdos_15"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The false proposition is the old right-hand side of the equivalence. The only affected theorem has `answer(sorry)` in its type."
+}

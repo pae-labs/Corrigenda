@@ -1,0 +1,19 @@
+{
+ "number": 5839,
+ "declarations": [
+  {
+   "declaration": "UnionClosed.union_closed.variants.cardinality_even_of_union_closed_tight",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old hypothesis requires every ambient element to occur in exactly half the members, excluding tight families whose maximum occurrence count is half the family size and whose other counts are lower. For example, the union-closed family {∅, {0}} in Fin 2 has occurrence counts 1 and 0, so it is tight but fails the old hypothesis.",
+   "affected_theorems": [
+    "UnionClosed.union_closed.variants.cardinality_even_of_union_closed_tight"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The ambient type is nonempty, so the old hypothesis implies the fixed maximum condition. The example shows why the old theorem covers fewer families. The sorry appears only in the proof."
+}

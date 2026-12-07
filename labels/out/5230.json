@@ -1,0 +1,19 @@
+{
+ "number": 5230,
+ "declarations": [
+  {
+   "declaration": "OeisA108864.A",
+   "kind": "definition",
+   "old_statement_has_sorry": null,
+   "meaning_changes": true,
+   "error": "wrong_definition",
+   "what_is_wrong": "The old predicate tested whether |σ₁(n) − 2n| ≤ 10, but perfect deficiency is the remainder after greedily subtracting divisors in increasing order. The old test excludes 24, whose absolute divisor-sum difference is 12 and whose greedy remainder is 0, and admits 56, whose difference is 8 and whose greedy remainder is 20.",
+   "affected_theorems": [
+    "OeisA108864.conjecture"
+   ]
+  }
+ ],
+ "denominator": "out_sorry",
+ "confidence": "high",
+ "notes": "The five term tests still assert the same values at indices 0 through 4. The affected conjecture contains answer(sorry) in its statement. Despite the PR body's indexing claim, 1155 is at zero-based index 52 under the old predicate and 58 under the fixed predicate. The odd value 8925 at old index 67 falsifies the old conjecture's right-hand side."
+}

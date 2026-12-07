@@ -1,0 +1,13 @@
+diff --git a/FormalConjectures/ErdosProblems/36.lean b/FormalConjectures/ErdosProblems/36.lean
+index 1b33c95a..3115e671 100644
+--- a/FormalConjectures/ErdosProblems/36.lean
++++ b/FormalConjectures/ErdosProblems/36.lean
+@@ -261,7 +261,7 @@ by *Paul Erdős*, Riveon Lematematika 9, p.45-48,1955
+ -/
+ @[category textbook, AMS 5 11]
+ theorem minimum_overlap.variants.lower.erdos_1955 :
+-    (1 : ℝ) / 4 < atTop.liminf MinOverlapQuotient := by
++    (1 : ℝ) / 4 ≤ atTop.liminf MinOverlapQuotient := by
+   sorry
+ 
+ /--

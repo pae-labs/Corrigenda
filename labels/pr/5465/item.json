@@ -1,0 +1,13 @@
+{
+ "number": 5465,
+ "merged": "2026-09-11",
+ "group": "main",
+ "before": "2a0126f6ec4132a0acf3b9562cb2c1f4cfa4041c",
+ "after": "add65a6cddbb7167c8bd880ecd8b4e5454503cd3",
+ "file": "FormalConjecturesForMathlib/Combinatorics/SimpleGraph/DiamExtra.lean",
+ "lean_files": 1,
+ "toolchain": "v4.33.1",
+ "mentioned": false,
+ "number_only": false,
+ "rank": "b3e9ff4f6097909e2b668dfe1f3c92297e546c90d6099126a73bb14935c1c94e"
+}

@@ -1,0 +1,19 @@
+{
+ "number": 342,
+ "declarations": [
+  {
+   "declaration": "erdos_143.parts.ii",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "false",
+   "what_is_wrong": "The old partial sums run over all natural numbers, independently of A, so they contain the divergent series ∑_{n≥2} 1/(n log n). The set of primes viewed as reals satisfies WellSeparatedSet, since for distinct primes p and q and every positive integer k, kp − q is a nonzero integer.",
+   "affected_theorems": [
+    "erdos_143.parts.ii"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The proof contains sorry. The old theorem type contains none."
+}

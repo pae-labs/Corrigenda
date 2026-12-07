@@ -1,0 +1,19 @@
+{
+ "number": 5482,
+ "declarations": [
+  {
+   "declaration": "Erdos264.erdos_264.variants.ko_tao_neg",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old hypothesis uses a real-valued liminf, which is 0 when the set of eventual lower bounds is unbounded above, so the theorem omits sequences whose scaled tails tend to +∞. For a(n) = (n+1)² the reciprocal series converges and the scaled tail is at least (n+1)/16 by summing over n+1 ≤ k ≤ 2n+1, so the new hypothesis holds and the old one fails.",
+   "affected_theorems": [
+    "Erdos264.erdos_264.variants.ko_tao_neg"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old hypotheses are satisfiable. For a(n) = 2^n, the scaled tail is constantly 1/3. The old proof contains sorry, but its statement does not."
+}

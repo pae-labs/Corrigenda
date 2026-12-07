@@ -1,0 +1,19 @@
+{
+ "number": 5750,
+ "declarations": [
+  {
+   "declaration": "OeisA113213.conjecture",
+   "kind": "theorem",
+   "old_statement_has_sorry": false,
+   "meaning_changes": true,
+   "error": "too_weak",
+   "what_is_wrong": "The old statement only bounds `a n`, which defaults to `0` whenever no prime pair exists. If prime pairs ceased to exist beyond some threshold, the old bound would hold because `a n` would eventually be identically zero, while the intended eventual existence claim would fail.",
+   "affected_theorems": [
+    "OeisA113213.conjecture"
+   ]
+  }
+ ],
+ "denominator": "in",
+ "confidence": "high",
+ "notes": "The old bound is itself posed as an open conjecture. The PR body incorrectly says there is no pair at n = 1: m = 0 gives the prime 2 on both sides. This does not affect the asymptotic fix."
+}
