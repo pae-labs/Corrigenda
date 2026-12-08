@@ -80,18 +80,18 @@ Claude（`claude-opus-5-5`，high effort）按同一份 `prompt.md`，只读 `la
 | 错误类别 | 31 / 42 |
 | 受影响定理 | 37 / 42 |
 
-裁定后，原标签成立 39 条（其中 29 条与盲标完全一致），两种读法都说得通的 2 条（5567、5772），有误 1 条（5604，分母子类）。42 条是否计入分母全部维持原标签，所以 144 条分母不变。
+裁定后，原标签成立 40 条（其中 29 条与盲标完全一致），两种读法都说得通的 2 条（5567、5772），有误 0 条。42 条是否计入分母全部维持原标签，所以 144 条分母不变。2026-12-07 的初版裁定判 5604 有误，依据的是下一段已被推翻的读法，同日更正。
 
-裁定按 formal-conjectures 的默认构建读 `answer(sorry)`：命题型占位默认展开为 `True`（`FormalConjecturesUtil/Answer.lean`），所以 `answer(sorry) ↔ R` 断言 `R`。原标签一直这样读。盲标在 5815、5523、1222、5788 把占位当作没有答案的问题，分歧主要来自这种读法上的差异。
+被审计的模块里，`answer(sorry)` 保留 `sorry`。formal-conjectures 的 `google.answer` 选项自 2026-03-14 起默认为 `always_true`，在一个新文件里确实把命题型 `answer(sorry)` 展开为 `True`；但审计用的是编译好的模块，结果不同。在 item 6489 的构建里，`Erdos367.erdos_367.variants.higher_full_parts` 存储的类型是 `sorry ↔ …`；Refuto 在 #162 中的公理检查把 65 个 `out_sorry` 条目里标为“旧命题含 sorry”的 73 个声明全部判为 `unfinished-statement`，即命题本身依赖 `sorryAx`（记录在 oncology 的 `~/pae/refuto-fc/final/baseline-runs/<group>/<n>/subjects/*/open.json`）。2026-03-14 之前，`answer(sorry)` 一律展开为 `sorry`。所以审计环境中的 `answer(sorry) ↔ R` 并不断言 `R`。冻结标签 5604 和 5523 的 `notes` 说默认构建展开为 `True`，与此不符；标签本身不改。对 `answer(sorry) ↔ R` 这类声明，错误类别描述作者想表达的命题：标为 solved 时是代入已知答案后的命题，否则是 `R` 本身。原标签的 `what_is_wrong` 都是这样写的。盲标在 5815、5523、1222、5788 把占位当作没有答案的问题，分歧主要来自这种读法上的差异，都不影响分母。
 
 三个字段全一致的 29 条：566、5555、5557、5565、5566、5568、5574、5760、5836、5951、5452、5842、5810、6489、5747、5830、5794、5822、6488、342、5482、561、5505、1154、5818、5785、5723、5509、5776。
 
 | PR | 不一致的字段 | 原标签 | 盲标 | 裁定 |
 |---|---|---|---|---|
 | 54 | 分母、错误类别、受影响定理 | `out_no_meaning_change` | `in`，三条定理 `unknown_status`，低信心 | **原标签。** 在 ℝⁿ × ℝ² 上令 F(x, y) = f(x)：F 是 C¹，梯度是 (∇f(x), 0)，两个值域都不变。所以 n + 2 维的新命题推出 n 维的旧命题，新旧等价 |
-| 5604 | 分母 | `out_sorry`，`green_3` 含义改变、`no_error` | `out_no_meaning_change` | **盲标。** 默认构建下旧的 `answer(sorry)` 就是 `True`，新旧命题相同，原标签自己也记为 `no_error`。两者都在分母外 |
-| 5815 | 分母、错误类别 | `out_sorry`，`too_strong` | `out_no_meaning_change` | **原标签。** 旧命题标为 solved，默认构建下断言 ¬P，即存在 ℵ₁ 色数、且所有无三角形子图色数都小于 ℵ₁ 的图；Shelah 只证明了这与 ZFC 相容 |
-| 5567 | 错误类别 | `false` | `trivial` | **两种读法都成立。** `answer(sorry)` 在 x 的约束之下，答案可以随 x 取（`trivial`，原标签对 5830 的同类写法就是这样标的）；按默认的 `True` 读，它断言每个 x ≠ 1 都会进入循环，而大起点的轨道严格递增（`false`）。两种读法下都是 `out_sorry` |
+| 5604 | 分母 | `out_sorry`，`green_3` 含义改变、`no_error` | `out_no_meaning_change` | **原标签。** 审计的模块里旧命题是 `sorry ↔ R`，依赖 `sorryAx`；新命题 `answer(True) ↔ R` 断言 `R`。填入答案改变了命题，所以是 `out_sorry`，不是 `out_no_meaning_change`。`no_error` 也成立：旧命题正确地提出了问题。初版裁定按“默认展开为 `True`”判盲标对，已更正 |
+| 5815 | 分母、错误类别 | `out_sorry`，`too_strong` | `out_no_meaning_change` | **原标签。** 修复去掉了右边的否定，含义改变，而新旧命题都含 `answer(sorry)`，所以是 `out_sorry`。旧命题标为 solved，想表达的答案是“是”，即断言 ¬P：存在 ℵ₁ 色数、且所有无三角形子图色数都小于 ℵ₁ 的图；Shelah 只证明了这与 ZFC 相容，所以是 `too_strong` |
+| 5567 | 错误类别 | `false` | `trivial` | **两种读法都成立。** `answer(sorry)` 在 x 的约束之下，答案可以随 x 取（`trivial`，原标签对 5830 的同类写法就是这样标的）；若把占位读作不随 x 变的固定命题，它要与每个 x ≠ 1 的轨道是否最终周期相等，而 x = 0 的轨道是常数、大起点的轨道严格递增（`false`）。旧命题写作 `answer(sorry) = …`，审计中同样判为 `unfinished-statement`。两种读法下都是 `out_sorry` |
 | 5772 | 错误类别 | `unknown_status` | `too_weak` | **两种读法都成立。** 新命题推出旧命题，但旧命题真假未知，而 `too_weak` 要求命题为真 |
 | 5523 | 错误类别 | `false` | `unknown_status` | **原标签。** 旧右边断言所有 pretriangulated 范畴都是 triangulated；Chen、Liu、Lu、Zhang（[arXiv:2608.09777](https://arxiv.org/abs/2608.09777)）构造了不满足 TR4 的反例 |
 | 1222 | 错误类别 | `false` | `trivial` | **原标签。** k = 0 时上界是 exp 0 = 1，小于素数 q 0，所以旧右边为假，PR 也称之为反例。`trivial` 指命题因平凡原因为真 |
