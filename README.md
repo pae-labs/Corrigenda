@@ -17,6 +17,8 @@ Requires Python 3.12+ and Lean's toolchain manager [`elan`](https://lean-lang.or
 uv run corrigenda verify
 uv run corrigenda list --denominator in
 uv run corrigenda info 561 --diff
+uv run corrigenda review --scope sample
+uv run corrigenda review 5482
 
 # Check out and compile item 561 at its faulty (`before`) or fixed (`after`) version
 uv run corrigenda checkout 561 --at before -w /tmp/corrigenda-561-before
@@ -38,6 +40,7 @@ uv run corrigenda warmup --toolchain heldout
 | `corrigenda verify [--json]` | Verify `SHA256SUMS`, the frozen `selection.json` SHA-256 (`7491e8c0…`), all 220 blind labels, PR material, and the denominator table |
 | `corrigenda list [-g main\|early\|pilot] [-d in\|out_sorry\|out_no_meaning_change] [-e <error>] [--json]` | List items with toolchain, Lean file, module name, denominator status, and error category |
 | `corrigenda info <number> [--diff] [--json]` | Display commits, PR title/URL, declaration-level blind labels, affected theorems, and optional unified diff |
+| `corrigenda review [<number>] [-s sample\|all] [--json]` | Mechanically verify `old_statement_has_sorry`, `answer(sorry)` scope, syntactic `affected_theorems`, and `denominator`, and unfold Lean 4 / Mathlib conventions into pure-math review cards |
 | `corrigenda warmup [-t heldout\|all\|v4.17.0\|v4.22.0\|v4.33.1]` | Fetch the upstream git bundle and prepare shared per-toolchain Mathlib `.lake` caches |
 | `corrigenda checkout <number> -w <dir> [--at before\|after] [--build/--no-build] [--sandbox auto\|bwrap\|none]` | Materialize a history-free Lean workspace at `before` or `after`, compile `+<Module>`, and write `.corrigenda.json` |
 
@@ -58,7 +61,7 @@ Environment overrides:
 | `labels/prompt.md` | Prompt used to write each blind label from its pull request alone |
 | `labels/out/<number>.json` | The 220 blind labels |
 | `labels/pr/<number>/` | The pull request material each label read (`item.json`, `pr.json`, `full.diff`) |
-| `labels/review.md` | Frozen 42-item spot-check sample, with a blind relabel by a second model and the ruling on each difference (human per-label verdicts pending) |
+| `labels/review.md` | Frozen 42-item spot-check sample, second-model blind relabel rulings, and mechanical discharge of `answer(sorry)`/Mathlib layers (`corrigenda review`; human math verdicts pending) |
 | `labels/review-relabel.json` | The second model's blind labels of the 42 sampled items, in the format of `labels/out/` |
 | `archive/` | Original provenance scripts from the 2026-12-03/06 freeze (`lock.py`, `select.py`, `build.sh`, `build_after.sh`, `run_label.sh`) |
 | `src/corrigenda/` | Typed Typer + Pydantic CLI and workspace builder |

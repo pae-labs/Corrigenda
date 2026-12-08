@@ -33,6 +33,18 @@ VersionSide = Literal["before", "after"]
 SandboxMode = Literal["auto", "bwrap", "none"]
 ToolchainName = Literal["v4.17.0", "v4.22.0", "v4.27.0", "v4.33.1"]
 ToolchainTarget = Literal["v4.17.0", "v4.22.0", "v4.27.0", "v4.33.1", "heldout", "all"]
+ReviewScope = Literal["sample", "all"]
+MathlibConventionId = Literal[
+    "real_liminf_limsup",
+    "unconditional_tprod_tsum",
+    "zmod_zero",
+    "empty_fin_or_carrier",
+    "nat_truncation_and_div_zero",
+    "extremum_and_diam_defaults",
+    "fixed_universe_zero",
+    "partial_def_opaque",
+    "asymptotic_filter_bounds",
+]
 
 FROZEN_SELECTION_SHA256: str = "7491e8c0173824ec5e3954650ca9e33a941703c16df42c75de8493bf3929619f"
 
@@ -209,3 +221,84 @@ class CheckoutReceipt(BaseModel):
     built: bool
     sandbox_used: str
     build_seconds: float | None = None
+
+
+class AnswerSlotInfo(BaseModel):
+    """Syntactic inspection of one `answer(...)` macro occurrence in a statement."""
+
+    model_config = ConfigDict(frozen=True)
+
+    argument: str
+    is_sorry: bool
+    scoped_under_binders: bool
+
+
+class MathlibSemanticNote(BaseModel):
+    """Pure-mathematics unfolding of a Lean 4 or Mathlib convention in an item."""
+
+    model_config = ConfigDict(frozen=True)
+
+    convention: MathlibConventionId
+    triggers: list[str]
+    math_meaning: str
+
+
+class DeclarationMechanicalCheck(BaseModel):
+    """Mechanical verification of sorry status, answer slots, and syntactic dependents."""
+
+    model_config = ConfigDict(frozen=True)
+
+    declaration: str
+    found_in_before: bool
+    found_in_after: bool
+    before_kind: DeclarationKind | None
+    before_category: str | None = None
+    after_category: str | None = None
+    before_signature: str | None = None
+    after_signature: str | None = None
+    mechanical_old_has_sorry: bool | None
+    labelled_old_has_sorry: bool | None
+    sorry_matches_label: bool
+    before_answer_slots: list[AnswerSlotInfo]
+    after_answer_slots: list[AnswerSlotInfo]
+    syntactic_dependent_theorems: list[str]
+    labelled_affected_theorems: list[str]
+    affected_theorems_found_in_before: bool
+
+
+class ItemMechanicalReview(BaseModel):
+    """Mechanical pre-check and pure-math review packet for one held-out item."""
+
+    model_config = ConfigDict(frozen=True)
+
+    number: int
+    split: SplitGroup
+    file: str
+    pr_title: str | None = None
+    pr_url: str
+    labelled_denominator: DenominatorStatus
+    mechanical_denominator: DenominatorStatus
+    denominator_matches_label: bool
+    all_declarations_found: bool
+    all_sorry_flags_match: bool
+    all_affected_theorems_found: bool
+    answer_convention_notes: list[str]
+    mathlib_notes: list[MathlibSemanticNote]
+    declarations: list[DeclarationMechanicalCheck]
+
+
+class MechanicalBatchSummary(BaseModel):
+    """Aggregated mechanical check report across the 42-item sample or all 220 items."""
+
+    model_config = ConfigDict(frozen=True)
+
+    scope: ReviewScope
+    items_checked: int
+    declarations_checked: int
+    all_declarations_found: bool
+    sorry_mismatches: list[int]
+    denominator_mismatches: list[int]
+    affected_theorem_lookup_failures: list[int]
+    items_with_answer_slots: int
+    items_with_mathlib_notes: int
+    items: list[ItemMechanicalReview]

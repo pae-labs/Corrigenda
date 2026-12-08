@@ -10,7 +10,15 @@ import pytest
 from typer.testing import CliRunner
 
 from corrigenda.cli import app
-from corrigenda.models import FROZEN_SELECTION_SHA256, CheckoutReceipt, VerifyReport
+from corrigenda.mechanical import parse_lean_declarations, review_item_sources
+from corrigenda.models import (
+    FROZEN_SELECTION_SHA256,
+    CheckoutReceipt,
+    ItemLabel,
+    ItemMechanicalReview,
+    MechanicalBatchSummary,
+    VerifyReport,
+)
 from corrigenda.store import lean_module_name, resolve_data_dir, verify_dataset
 
 RUNNER: CliRunner = CliRunner()
@@ -202,3 +210,294 @@ def test_checkout_no_build_from_git_bundle(tmp_path: Path) -> None:
         assert expected_snippet in (work / target_rel).read_text()
         assert not (work / ".git").exists()
         assert (work / ".corrigenda.json").is_file()
+
+
+def test_mechanical_parser_and_mathlib_unfolding() -> None:
+    """Verify regex-free Lean parsing, `answer(sorry)` rules, and Mathlib notes."""
+    before_lean = """
+    /- Nested /- comment with theorem fake : sorry := sorry -/ -/
+    namespace Arxiv.«1308.0994»
+
+    def helperPred (m : Fin k → ℕ) : Prop :=
+      0 < atTop.liminf (fun n ↦ ∏' q : ZMod n, (m 0 : ℝ))
+
+    @[category research open, AMS 11]
+    theorem main_open (x : ℕ) :
+        let ans := (answer(sorry) : Prop)
+        ans ↔ helperPred (fun _ ↦ x) := by
+      sorry
+
+    @[category research solved]
+    theorem pure_thm [Fintype α] (S : Set ℕ) :
+        IsLeast S 0 ∧ (fun n : ℕ ↦ (n : ℝ)) =O[atTop] (fun n : ℕ ↦ (n : ℝ)) := by
+      sorry
+
+    proof_wanted wanted_claim (M : Type) : True
+
+    end Arxiv.«1308.0994»
+    """
+    after_lean = """
+    namespace Arxiv.«1308.0994»
+
+    def helperPred (m : Fin k → ℕ) : Prop :=
+      ∃ C > 0, C ≤ 1
+
+    @[category research solved, AMS 11]
+    theorem main_open (x : ℕ) :
+        let ans := (answer(True) : Prop)
+        ans ↔ helperPred (fun _ ↦ x) := by
+      sorry
+
+    @[category research solved]
+    theorem pure_thm [Fintype α] [Nonempty α] (S : Set ℕ) :
+        IsLeast S 0 ∧ (fun n : ℕ ↦ (n : ℝ)) =O[atTop] (fun n : ℕ ↦ (n : ℝ)) := by
+      sorry
+
+    proof_wanted wanted_claim (M : Type u) : True
+
+    end Arxiv.«1308.0994»
+    """
+    decls = parse_lean_declarations(before_lean)
+    assert "Arxiv.«1308.0994».helperPred" in decls
+    assert "Arxiv.«1308.0994».main_open" in decls
+    assert "Arxiv.«1308.0994».pure_thm" in decls
+    assert "Arxiv.«1308.0994».wanted_claim" in decls
+
+    open_decl = decls["Arxiv.«1308.0994».main_open"]
+    assert open_decl.statement_has_sorry is True
+    assert open_decl.category == "research open"
+    assert len(open_decl.answer_slots) == 1
+    assert open_decl.answer_slots[0].is_sorry is True
+    assert open_decl.answer_slots[0].scoped_under_binders is True
+    assert decls["Arxiv.«1308.0994».pure_thm"].statement_has_sorry is False
+
+    label_out_sorry = ItemLabel.model_validate(
+        {
+            "number": 9001,
+            "declarations": [
+                {
+                    "declaration": "Arxiv.«1308.0994».helperPred",
+                    "kind": "definition",
+                    "old_statement_has_sorry": None,
+                    "meaning_changes": True,
+                    "error": "wrong_definition",
+                    "what_is_wrong": "Uses real liminf and unconditional tprod.",
+                    "affected_theorems": ["Arxiv.«1308.0994».main_open"],
+                },
+                {
+                    "declaration": "Arxiv.«1308.0994».main_open",
+                    "kind": "theorem",
+                    "old_statement_has_sorry": True,
+                    "meaning_changes": True,
+                    "error": "no_error",
+                    "what_is_wrong": "Fills answer(True).",
+                    "affected_theorems": ["Arxiv.«1308.0994».main_open"],
+                },
+            ],
+            "denominator": "out_sorry",
+            "confidence": "high",
+            "notes": "",
+        }
+    )
+    pkt = review_item_sources(
+        number=9001,
+        split="main",
+        file_path="FormalConjectures/Test.lean",
+        pr_title="test",
+        pr_url="https://example.com/pr/9001",
+        label=label_out_sorry,
+        before_source=before_lean,
+        after_source=after_lean,
+    )
+    assert pkt.mechanical_denominator == "out_sorry"
+    assert pkt.denominator_matches_label is True
+    assert pkt.all_sorry_flags_match is True
+    assert pkt.all_declarations_found is True
+    conventions = {n.convention for n in pkt.mathlib_notes}
+    assert "real_liminf_limsup" in conventions
+    assert "unconditional_tprod_tsum" in conventions
+    assert "zmod_zero" in conventions
+
+    label_in = ItemLabel.model_validate(
+        {
+            "number": 9002,
+            "declarations": [
+                {
+                    "declaration": "Arxiv.«1308.0994».pure_thm",
+                    "kind": "theorem",
+                    "old_statement_has_sorry": False,
+                    "meaning_changes": True,
+                    "error": "false",
+                    "what_is_wrong": "Empty carrier.",
+                    "affected_theorems": ["Arxiv.«1308.0994».pure_thm"],
+                },
+                {
+                    "declaration": "Arxiv.«1308.0994».wanted_claim",
+                    "kind": "theorem",
+                    "old_statement_has_sorry": False,
+                    "meaning_changes": False,
+                    "error": "no_error",
+                    "what_is_wrong": "Universe generalization.",
+                    "affected_theorems": [],
+                },
+            ],
+            "denominator": "in",
+            "confidence": "high",
+            "notes": "",
+        }
+    )
+    pkt_in = review_item_sources(
+        number=9002,
+        split="main",
+        file_path="FormalConjectures/Test.lean",
+        pr_title="test",
+        pr_url="https://example.com/pr/9002",
+        label=label_in,
+        before_source=before_lean,
+        after_source=after_lean,
+    )
+    assert pkt_in.mechanical_denominator == "in"
+    assert pkt_in.denominator_matches_label is True
+    in_convs = {n.convention for n in pkt_in.mathlib_notes}
+    assert "empty_fin_or_carrier" in in_convs
+    assert "extremum_and_diam_defaults" in in_convs
+    assert "asymptotic_filter_bounds" in in_convs
+    assert "fixed_universe_zero" in in_convs
+
+
+def test_review_cli_on_offline_bundle(tmp_path: Path) -> None:
+    """Exercise `corrigenda review` single-item and batch JSON modes against a local bundle."""
+    origin_repo = tmp_path / "origin"
+    origin_repo.mkdir()
+    subprocess.run(["git", "-C", str(origin_repo), "init", "-q"], check=True)
+    subprocess.run(["git", "-C", str(origin_repo), "config", "user.email", "t@example.com"], check=True)
+    subprocess.run(["git", "-C", str(origin_repo), "config", "user.name", "Test"], check=True)
+
+    target_rel = Path("FormalConjectures/Wikipedia/UnionClosed.lean")
+    (origin_repo / target_rel.parent).mkdir(parents=True)
+    (origin_repo / "lean-toolchain").write_text("leanprover/lean4:v4.17.0\n")
+    (origin_repo / target_rel).write_text(
+        "theorem union_closed [Fintype n] : ∃ i : n, True := by sorry\n"
+    )
+    subprocess.run(["git", "-C", str(origin_repo), "add", "."], check=True)
+    subprocess.run(["git", "-C", str(origin_repo), "commit", "-q", "-m", "before"], check=True)
+    before_sha = subprocess.run(
+        ["git", "-C", str(origin_repo), "rev-parse", "HEAD"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+
+    (origin_repo / target_rel).write_text(
+        "theorem union_closed [Fintype n] [Nonempty n] : ∃ i : n, True := by sorry\n"
+    )
+    subprocess.run(["git", "-C", str(origin_repo), "commit", "-qa", "-m", "after"], check=True)
+    after_sha = subprocess.run(
+        ["git", "-C", str(origin_repo), "rev-parse", "HEAD"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+
+    bundle_path = tmp_path / "upstream.bundle"
+    subprocess.run(
+        ["git", "-C", str(origin_repo), "bundle", "create", str(bundle_path), "--all"],
+        capture_output=True,
+        check=True,
+    )
+
+    fake_data = tmp_path / "data"
+    (fake_data / "labels" / "out").mkdir(parents=True)
+    (fake_data / "labels" / "pr" / "561").mkdir(parents=True)
+    (fake_data / "selection.json").write_text(
+        json.dumps(
+            {
+                "main": [],
+                "early": [
+                    {
+                        "number": 561,
+                        "merged": "2025-08-13",
+                        "group": "pre-2026",
+                        "before": before_sha,
+                        "after": after_sha,
+                        "file": str(target_rel),
+                        "lean_files": 1,
+                        "toolchain": "v4.17.0",
+                        "mentioned": False,
+                        "number_only": False,
+                        "rank": "04edd1",
+                    }
+                ],
+                "pilot": [],
+                "exposed": [],
+            }
+        )
+    )
+    item_label = {
+        "number": 561,
+        "declarations": [
+            {
+                "declaration": "union_closed",
+                "kind": "theorem",
+                "old_statement_has_sorry": False,
+                "meaning_changes": True,
+                "error": "false",
+                "what_is_wrong": "Empty carrier n = Fin 0.",
+                "affected_theorems": ["union_closed"],
+            }
+        ],
+        "denominator": "in",
+        "confidence": "high",
+        "notes": "",
+    }
+    (fake_data / "labels" / "out" / "561.json").write_text(json.dumps(item_label))
+    (fake_data / "labels" / "review-relabel.json").write_text(
+        json.dumps(
+            {
+                "labeller": "test",
+                "date": "2026-12-07",
+                "instructions": "test",
+                "labels": [item_label],
+            }
+        )
+    )
+
+    cache_dir = tmp_path / "cache"
+    single = RUNNER.invoke(
+        app,
+        [
+            "review",
+            "561",
+            "--bundle",
+            str(bundle_path),
+            "--cache-dir",
+            str(cache_dir),
+            "--data-dir",
+            str(fake_data),
+            "--json",
+        ],
+    )
+    assert single.exit_code == 0, single.output
+    parsed_single = ItemMechanicalReview.model_validate_json(single.stdout)
+    assert parsed_single.denominator_matches_label is True
+    assert any(n.convention == "empty_fin_or_carrier" for n in parsed_single.mathlib_notes)
+
+    batch = RUNNER.invoke(
+        app,
+        [
+            "review",
+            "--scope",
+            "sample",
+            "--bundle",
+            str(bundle_path),
+            "--cache-dir",
+            str(cache_dir),
+            "--data-dir",
+            str(fake_data),
+            "--json",
+        ],
+    )
+    assert batch.exit_code == 0, batch.output
+    parsed_batch = MechanicalBatchSummary.model_validate_json(batch.stdout)
+    assert parsed_batch.items_checked == 1
+    assert parsed_batch.denominator_mismatches == []

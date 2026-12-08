@@ -1,6 +1,6 @@
 # Codex 初标：抽查表（42 条抽查清单）
 
-> **Status (2026-12-07):** A second model has relabelled all 42 items blind and the differences are ruled in section 5. **No human verdicts have been recorded yet** (tracked in [#179](https://github.com/pae-labs/Refuto/issues/179)). This file freezes the 42-item spot-check sample drawn before any audit certificate was opened: all 11 items marked `out_no_meaning_change`, the first 15 `out_sorry` items by hash rank, the first 15 `in` items by hash rank, and both items without an auditable theorem (`5452` and `5760`, where `5760` appears in two sections, giving 42 distinct items).
+> **Status (2026-12-07):** A second model has relabelled all 42 items blind and the differences are ruled in section 5; `answer(sorry)` / `denominator` checks and Lean 4 / Mathlib partial-function or type conventions are mechanically discharged and unfolded in section 6 (`uv run corrigenda review`). **Human mathematical verdicts have not been recorded yet** (tracked in [#179](https://github.com/pae-labs/Refuto/issues/179)). This file freezes the 42-item spot-check sample drawn before any audit certificate was opened: all 11 items marked `out_no_meaning_change`, the first 15 `out_sorry` items by hash rank, the first 15 `in` items by hash rank, and both items without an auditable theorem (`5452` and `5760`, where `5760` appears in two sections, giving 42 distinct items).
 
 标签在 `labels/out/<n>.json`，材料在 `labels/pr/<n>/`。
 
@@ -101,3 +101,23 @@ Claude（`claude-opus-5-5`，high effort）按同一份 `prompt.md`，只读 `la
 | 5835 | 错误类别 | 只列定义 `FirstHardyLittlewoodConjectureFor` | 另把定理 `first_hardy_littlewood_conjecture` 列为 `false` | **原标签。** 该定理的文本没有改，已在受影响定理里；重复偏移的例子只与猜想中的渐近式冲突，不能说明它为假 |
 | 5741 | 错误类别 | `mean_value_problem_of_roots_same_norm`：`unknown_status` | `too_strong` | **原标签。** 新旧假设互不包含，盲标的备注也这么写 |
 | 1241 | 受影响定理 | `parts.ii`、`f_id` | 另加 `parts.i`、`variants.one_le`、`variants.prime_set`、`variants.prime_set_density_representation` | **原标签。** 去掉下标 0 后，每个 n 最多少一种表示；原标签的备注说明了这几条在新旧定义下等价。盲标列的是用到该定义的定理，而不是含义改变的定理 |
+
+## 6. 形式化层的机械核验与 Mathlib 约定展开（`corrigenda review`）
+
+标签中的两类形式化细节由 `corrigenda review`（`src/corrigenda/mechanical.py`）直接在 `before` / `after` Lean 源码上机械核验并展开，无需人工审校者具备 Lean 4 或 Mathlib 背景：
+
+1. **`answer(sorry)`、语法依赖与分母归类（全量零误差）**：在 42 条抽查样本（51 个声明）及全部 220 条留出样本（310 个声明）上，`uv run corrigenda review --scope all` 机械核验了所有声明的存在性、定理题面 `old_statement_has_sorry` 标记（含 `let ans := (answer(sorry) : …)` 与受约束变量作用域下的 `answer(sorry)`）、文件内定理对被修改定义的语法依赖图，以及由 `(meaning_changes, affected_theorems, old_statement_has_sorry)` 确定性导出的 `denominator`（`in` / `out_sorry` / `out_no_meaning_change`），**不一致数为 0 / 220**。
+2. **Lean 4 与 Mathlib 偏函数/类型约定的纯数学展开**：`uv run corrigenda review <number>` 自动检测题面与定义中的 Lean 4 / Mathlib 特殊约定并展开为分段纯数学定义。抽查样本中涉及的关键约定如下：
+
+| 约定类别 | 抽查样本代表 PR | 纯数学展开含义 |
+|---|---|---|
+| `real_liminf_limsup` | 5482 | 条件完备格（`ℝ`、`ℕ`）上的 `liminf` / `limsup` / `sSup` / `sInf` 在界集为空或无界时返回 `0`（非 `±∞`）；如实数列趋于 `+∞` 时 `atTop.liminf = 0` |
+| `unconditional_tprod_tsum` | 5835 | `∏'`（`tprod`）与 `∑'`（`tsum`）为全指标集无条件乘积/级数，发散或仅条件收敛时求值为 `1`（`∏'`）或 `0`（`∑'`） |
+| `zmod_zero` | 5788 | 模 `0` 时 `ZMod 0 = ℤ`（完整整数环），仅当 `n > 0` 时为剩余类环 `ℤ/nℤ` |
+| `empty_fin_or_carrier` | 561 | `Fin 0` 及未加 `[Nonempty α]` 的有限载体 `[Fintype α]` 允许空集 `∅`，使全称前提恒真、存在结论为假 |
+| `extremum_and_diam_defaults` | 5794 | `IsLeast S x` 定义为 `x ∈ S ∧ ∀ y ∈ S, x ≤ y`（隐含 `S` 非空，不同于 `sInf ∅ = 0`） |
+| `fixed_universe_zero` | 5951 | `(M : Type)` 仅在 `Type 0` 宇宙上量化；对基数不超过连续统的结构（如与 `𝕊ⁿ` 同伦等价的流形），任意 `Type u` 实例在 `Type 0` 中均有同构代表 |
+| `asymptotic_filter_bounds` | 5842、5810、5835 | `f =O[l] g` 表示最终 `‖f x‖ ≤ C ‖g x‖`（比较范数，允许零函数与负值，且不固定首项常数；`=Θ` 仅确定到正数常数倍） |
+| `nat_truncation_and_div_zero` | 5835、5794、5567 | `ℕ` 上减法截断到 `0`（`a ≤ b` 时 `a - b = 0`）、除法向下取整；域上除以 `0` 返回 `0` |
+
+人工审校（[#179](https://github.com/pae-labs/Refuto/issues/179)）只需运行 `uv run corrigenda review <number>` 阅读展开后的纯数学命题，裁定 `meaning_changes`、`error`（含反例或平凡见证是否成立）以及语法依赖定理中哪些发生了数学含义改变。

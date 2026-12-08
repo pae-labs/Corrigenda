@@ -7,10 +7,12 @@ from typing import Annotated
 import typer
 from pydantic import TypeAdapter
 
+from .mechanical import review_batch, review_single_item
 from .models import (
     DenominatorStatus,
     ErrorCategory,
     ListedItem,
+    ReviewScope,
     SandboxMode,
     SplitGroup,
     ToolchainTarget,
@@ -253,6 +255,143 @@ def cmd_checkout(
         else "source exported (--no-build)"
     )
     print(f"Checked out item {receipt.number} ({receipt.at} @ {receipt.commit[:12]}) -> {receipt.workdir} [{status}]")
+
+
+@app.command("review")
+def cmd_review(
+    number: Annotated[
+        int | None,
+        typer.Argument(
+            help="Optional item number to render a pure-math review packet (omit for batch check)."
+        ),
+    ] = None,
+    scope: Annotated[
+        ReviewScope,
+        typer.Option(
+            "--scope",
+            "-s",
+            help="Batch scope when <number> is omitted ('sample' = 42 spot-check items, 'all' = 220).",
+        ),
+    ] = "sample",
+    cache_dir: Annotated[
+        Path | None,
+        typer.Option("--cache-dir", help="Cache directory (default: ~/.cache/corrigenda)."),
+    ] = None,
+    upstream_repo: Annotated[
+        Path | None,
+        typer.Option("--upstream-repo", help="Existing local clone of formal-conjectures."),
+    ] = None,
+    bundle: Annotated[
+        Path | None,
+        typer.Option("--bundle", help="Path to formal-conjectures-2026-12-03.bundle."),
+    ] = None,
+    as_json: Annotated[
+        bool,
+        typer.Option("--json", help="Emit structured JSON output."),
+    ] = False,
+    data_dir: DataDirOption = None,
+) -> None:
+    """Mechanically discharge `answer(sorry)`/denominator checks and unfold Mathlib conventions."""
+    root = resolve_data_dir(data_dir)
+    if number is not None:
+        try:
+            packet = review_single_item(
+                data_dir=root,
+                number=number,
+                cache_dir=cache_dir,
+                upstream_repo=upstream_repo,
+                bundle=bundle,
+            )
+            detail = get_item_detail(root, number, include_diff=False)
+        except (KeyError, ValueError, FileNotFoundError) as exc:
+            typer.echo(str(exc), err=True)
+            raise typer.Exit(code=1) from exc
+
+        if as_json:
+            print(packet.model_dump_json(indent=2))
+            return
+
+        print(f"Item:        {packet.number} ({packet.split})")
+        if packet.pr_title:
+            print(f"PR Title:    {packet.pr_title}")
+        print(f"PR URL:      {packet.pr_url}")
+        print(f"File:        {packet.file}")
+        print("\n[1] Mechanical Checks (discharged automatically)")
+        print(
+            f"  Denominator: {packet.mechanical_denominator} "
+            f"(matches label {packet.labelled_denominator}: {packet.denominator_matches_label})"
+        )
+        print(
+            f"  Declarations found: {packet.all_declarations_found} | "
+            f"sorry flags match: {packet.all_sorry_flags_match} | "
+            f"affected theorems found: {packet.all_affected_theorems_found}"
+        )
+        for note in packet.answer_convention_notes:
+            print(f"  - {note}")
+        for dchk in packet.declarations:
+            extra_deps = [
+                t
+                for t in dchk.syntactic_dependent_theorems
+                if t not in dchk.labelled_affected_theorems
+            ]
+            if extra_deps:
+                print(
+                    f"  - Syntactic dependents of `{dchk.declaration}` judged unchanged in meaning: "
+                    f"{', '.join(extra_deps)}"
+                )
+
+        print("\n[2] Lean 4 / Mathlib Semantics (unfolded to pure math)")
+        if not packet.mathlib_notes:
+            print("  None (standard mathematical notation throughout).")
+        else:
+            for mnote in packet.mathlib_notes:
+                triggers = ", ".join(mnote.triggers)
+                print(f"  - [{mnote.convention}] ({triggers}): {mnote.math_meaning}")
+
+        print("\n[3] Pure-Mathematical Claims for Human Review")
+        if detail.label is not None and not detail.label.declarations:
+            print("  No auditable declaration changed mathematical meaning.")
+        elif detail.label is not None:
+            chk_by_name = {c.declaration: c for c in packet.declarations}
+            for decl in detail.label.declarations:
+                c = chk_by_name[decl.declaration]
+                print(
+                    f"  * {decl.declaration} [{decl.kind}] "
+                    f"meaning_changes={decl.meaning_changes}, error={decl.error}"
+                )
+                print(f"    Claim: {decl.what_is_wrong}")
+                if c.before_signature:
+                    print(f"    Before: {c.before_signature}")
+                if c.after_signature:
+                    print(f"    After:  {c.after_signature}")
+        return
+
+    summary = review_batch(
+        data_dir=root,
+        scope=scope,
+        cache_dir=cache_dir,
+        upstream_repo=upstream_repo,
+        bundle=bundle,
+    )
+    if as_json:
+        print(summary.model_dump_json(indent=2))
+    else:
+        print(f"Scope:                  {summary.scope} ({summary.items_checked} items)")
+        print(f"Declarations checked:   {summary.declarations_checked}")
+        print(f"All declarations found: {summary.all_declarations_found}")
+        print(f"Sorry flag mismatches:  {len(summary.sorry_mismatches)}")
+        print(f"Denominator mismatches: {len(summary.denominator_mismatches)}")
+        print(f"Affected lookup fails:  {len(summary.affected_theorem_lookup_failures)}")
+        print(f"Items w/ answer(sorry): {summary.items_with_answer_slots}")
+        print(f"Items w/ Mathlib notes: {summary.items_with_mathlib_notes}")
+
+    if (
+        not summary.all_declarations_found
+        or summary.sorry_mismatches
+        or summary.denominator_mismatches
+        or summary.affected_theorem_lookup_failures
+    ):
+        raise typer.Exit(code=1)
 
 
 def main() -> None:
