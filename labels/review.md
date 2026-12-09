@@ -121,3 +121,16 @@ Claude（`claude-opus-5-5`，high effort）按同一份 `prompt.md`，只读 `la
 | `nat_truncation_and_div_zero` | 5835、5794、5567 | `ℕ` 上减法截断到 `0`（`a ≤ b` 时 `a - b = 0`）、除法向下取整；域上除以 `0` 返回 `0` |
 
 人工审校（[#179](https://github.com/pae-labs/Refuto/issues/179)）只需运行 `uv run corrigenda review <number>` 阅读展开后的纯数学命题，裁定 `meaning_changes`、`error`（含反例或平凡见证是否成立）以及语法依赖定理中哪些发生了数学含义改变。
+
+## 7. 全部 144 条计分条目的三方盲评交叉核验与人工裁决
+
+为进一步核验全部 144 条 `denominator == "in"` 计分条目的条目级错误分类（`false`、`trivial`、`wrong_definition`、`too_weak`、`too_strong`、`unknown_status`、`mixed`），我们在不提供原标签、彼此输出或任何 Refuto 审计证书的前提下，另用两个独立模型家族（`gpt-6.2-astra` 与 `gemini-4-carbon`）执行了全量盲评，并与初标（`gpt-6.2-sol`）按排除 `no_error` 伴随声明后的统一条目聚合口径（`ItemLabel.error_category()`）做三方比对：
+
+- **三方一致率与多数共识**：118 / 144 条（81.9%）三方完全一致，**144 / 144 条（100%）达成至少两方多数共识**（Fleiss's $\kappa = 0.85$；三对两两一致率分别为 `carbon` × 初标 129 / 144 = 89.6%、`astra` × 初标 128 / 144 = 88.9%、`carbon` × `astra` 123 / 144 = 85.4%）。另 `carbon` 对全部 220 条留出样本的分母盲评与原标签一致 213 / 220（96.8%），7 条边界差异复核后 144 条计分分母维持不变。
+- **26 条非全同条目的逐条数学复核与 4 项更新**：对任一模型存在差异的全部 26 条计分 PR 逐一复核后，22 条维持原判，4 条更新了条目级错误类别：
+  1. **PR 5797**（`trivial` → `too_weak`）：旧结论统计两两不交连通子集，虽可在单连通好区间 `(1, 3/2)`（`t = 1/2`）内切分 $k$ 段，但证明该区间内 $\lfloor t\alpha^n \rfloor$ 有限子集和覆盖自然数仍依赖实质性的 Graham 归纳完全序列论证（与第 5 节 PR 1353 口径一致）。
+  2. **PR 5813**（`too_strong` → `false`）：`schoen` 与 `baier` 要求全称渐近上界 `=O[atTop]` 而非无穷多处成立；归纳选取快速增长尺度下模前序块乘积余 $1$ 的区间 $(M_k, \tfrac{3}{2}M_k)$ 素数块之并 $A = \bigcup_k A_k$，满足无穷、两两互素与 `IsGood A`，但由 Dirichlet 等差数列素数定理在 $N_k = \lfloor \tfrac{3}{2}M_k \rfloor$ 处超出 $k N_k^{2/3}$，证伪两条旧命题。
+  3. **PR 5837**（`mixed` → `wrong_definition`）：`phiSeq` 为 `wrong_definition`，伴随的 `variants.totient_le` 原本标为 `no_error`（旧过滤器下旧不等式本身成立）；修复 `ItemLabel.error_category()` 在聚合 `distinct` 错误集合时排除 `"no_error"` 后，条目类别归回 `wrong_definition`。
+  4. **PR 5445**（`mixed` → `trivial`）：`green_14_polynomial` 旧题面含 `answer(sorry)`（审计模块保留 `sorryAx`）且右侧命题未改，填入已知否定答案 `answer(False)` 与第 5 节 PR 5604 同属 `error = "no_error"`；条目内两条无 `sorry` 下界定理均为 `c = 0` 的 `trivial`。
+
+裁决更新后，144 条计分条目的类别分布为：`false` 50（`main` 30、`early` 20）、`trivial` 17（`main` 11、`early` 6）、`wrong_definition` 13（`main` 12、`early` 1）、`too_weak` 19（`main` 18、`early` 1）、`too_strong` 18（`main` 18、`early` 0）、`unknown_status` 6（`main` 6、`early` 0）、`mixed` 21（`main` 17、`early` 4）。

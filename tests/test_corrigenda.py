@@ -84,6 +84,24 @@ def test_verify_dataset_and_cli() -> None:
     assert res.exit_code == 0, res.output
     parsed = VerifyReport.model_validate_json(res.stdout)
     assert parsed == report
+    assert report.errors_by_group == {
+        "main": {
+            "false": 30,
+            "mixed": 17,
+            "too_strong": 18,
+            "too_weak": 18,
+            "trivial": 11,
+            "unknown_status": 6,
+            "wrong_definition": 12,
+        },
+        "early": {
+            "false": 20,
+            "mixed": 4,
+            "too_weak": 1,
+            "trivial": 6,
+            "wrong_definition": 1,
+        },
+    }
 
 
 def test_list_and_info_commands() -> None:
@@ -110,6 +128,13 @@ def test_list_and_info_commands() -> None:
     assert detail["module"] == "FormalConjectures.Wikipedia.UnionClosed"
     assert detail["label"]["denominator"] == "in"
     assert "[Nonempty n]" in detail["diff"]
+
+    # Accompanying `no_error` declarations do not turn a single-category item into `mixed`.
+    for pr_num, expected_cat in ((5837, "wrong_definition"), (5445, "trivial"), (5797, "too_weak"), (5813, "false")):
+        adjudicated_res = RUNNER.invoke(app, ["info", str(pr_num), "--json"])
+        assert adjudicated_res.exit_code == 0
+        adjudicated_label = ItemLabel.model_validate(json.loads(adjudicated_res.stdout)["label"])
+        assert adjudicated_label.error_category() == expected_cat
 
     missing_res = RUNNER.invoke(app, ["info", "999999"])
     assert missing_res.exit_code == 1

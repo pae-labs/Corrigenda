@@ -61,7 +61,7 @@ Environment overrides:
 | `labels/prompt.md` | Prompt used to write each blind label from its pull request alone |
 | `labels/out/<number>.json` | The 220 blind labels |
 | `labels/pr/<number>/` | The pull request material each label read (`item.json`, `pr.json`, `full.diff`) |
-| `labels/review.md` | Frozen 42-item spot-check sample, second-model blind relabel rulings, and mechanical discharge of `answer(sorry)`/Mathlib layers (`corrigenda review`; human math verdicts pending) |
+| `labels/review.md` | Frozen 42-item spot-check sample, mechanical discharge of `answer(sorry)`/Mathlib layers (`corrigenda review`), and three-way blind LLM-judge cross-check + manual adjudication across all 144 scored items |
 | `labels/review-relabel.json` | The second model's blind labels of the 42 sampled items, in the format of `labels/out/` |
 | `archive/` | Original provenance scripts from the 2026-12-03/06 freeze (`lock.py`, `select.py`, `build.sh`, `build_after.sh`, `run_label.sh`) |
 | `src/corrigenda/` | Typed Typer + Pydantic CLI and workspace builder |

@@ -6,7 +6,7 @@
    "kind": "theorem",
    "old_statement_has_sorry": false,
    "meaning_changes": true,
-   "error": "trivial",
+   "error": "too_weak",
    "what_is_wrong": "The old conclusion counts disjoint subintervals of the good set, so all k witnesses can lie in a single connected component. For every k, the same t = 1/2 works by subdividing the good interval (1, 3/2) into k disjoint nondegenerate open subintervals.",
    "affected_theorems": [
     "Erdos349.exists_t_for_k_disjoint_segments"
@@ -15,5 +15,5 @@
  ],
  "denominator": "in",
  "confidence": "high",
- "notes": "For t = 1/2 and 1 < α < 3/2, the distinct positive values of floor(t α^n) start at 1, are unbounded, and each is at most twice its predecessor. Inductively, their finite subset sums cover every nonnegative integer."
+ "notes": "For t = 1/2 and 1 < α < 3/2, the distinct positive values of floor(t α^n) start at 1, are unbounded, and each is at most twice its predecessor. Inductively, their finite subset sums cover every nonnegative integer (Graham's completeness argument), making the weakened statement true for a substantive rather than degenerate reason."
 }

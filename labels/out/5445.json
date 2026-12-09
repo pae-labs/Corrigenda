@@ -6,8 +6,8 @@
    "kind": "theorem",
    "old_statement_has_sorry": true,
    "meaning_changes": true,
-   "error": "unknown_status",
-   "what_is_wrong": "The old statement leaves the answer unspecified even though k = 4 already rules out the claimed universal polynomial bound. Since W(3, r) ≤ W(4, r), a polynomial upper bound for W(4, r) would contradict the known superpolynomial growth of W(3, r).",
+   "error": "no_error",
+   "what_is_wrong": "The old statement poses the yes-or-no question via `answer(sorry)` (which retains `sorryAx` in the audited module) with an unchanged right-hand proposition; the PR supplies `answer(False)` because k = 4 already rules out a polynomial bound via W(3, r) ≤ W(4, r).",
    "affected_theorems": [
     "Green14.green_14_polynomial"
    ]

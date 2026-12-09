@@ -6,8 +6,8 @@
    "kind": "theorem",
    "old_statement_has_sorry": false,
    "meaning_changes": true,
-   "error": "too_strong",
-   "what_is_wrong": "The old `=O[atTop]` bound requires one constant C > 0 to satisfy |A ∩ [1,N]| ≤ C N^(2/3) for every sufficiently large N. Schoen's result guarantees the inequality for infinitely many N.",
+   "error": "false",
+   "what_is_wrong": "The old `=O[atTop]` bound requires |A ∩ [1,N]| ≤ C N^(2/3) for every sufficiently large N rather than infinitely many N. Inductively taking blocks A_k of primes p ∈ (M_k, 3 M_k / 2) with p ≡ 1 (mod Q_k), where Q_k is the product of earlier blocks and M_k grows rapidly, yields an infinite pairwise-coprime IsGood set A = ⋃_k A_k with |A ∩ [1, ⌊3 M_k / 2⌋]| ≫_k M_k / log M_k > k · M_k^(2/3) by Dirichlet's theorem.",
    "affected_theorems": [
     "Erdos12.erdos_12.variants.schoen"
    ]
@@ -17,8 +17,8 @@
    "kind": "theorem",
    "old_statement_has_sorry": false,
    "meaning_changes": true,
-   "error": "too_strong",
-   "what_is_wrong": "The old `=O[atTop]` bound requires one constant C > 0 to satisfy |A ∩ [1,N]| ≤ C N^(2/3)/log N for every sufficiently large N. Baier's result guarantees the inequality for infinitely many N.",
+   "error": "false",
+   "what_is_wrong": "The old `=O[atTop]` bound requires |A ∩ [1,N]| ≤ C N^(2/3)/log N for every sufficiently large N rather than infinitely many N. The same prime-block union A = ⋃_k A_k satisfies IsGood and pairwise coprimality while exceeding k · N_k^(2/3) at N_k = ⌊3 M_k / 2⌋.",
    "affected_theorems": [
     "Erdos12.erdos_12.variants.baier"
    ]
@@ -26,5 +26,5 @@
  ],
  "denominator": "in",
  "confidence": "high",
- "notes": "The PR gives no counterexample to either old bound. Both occurrences of `sorry` are in proof bodies."
+ "notes": "Adjudicated from too_strong to false via the prime-block counterexample: within block i, 2a < b + c < 3a; across two later blocks, b + c ≡ 2 (mod a) with prime a > 10; with one same-block and one later-block element, a < b + 1 < 2a while b + c ≡ b + 1 (mod a), so a ∤ b + c everywhere. Both occurrences of `sorry` are in proof bodies."
 }

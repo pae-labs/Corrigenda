@@ -125,13 +125,13 @@ class ItemLabel(BaseModel):
         """Return the item-level error category for denominator=='in' items, or None."""
         if self.denominator != "in":
             return None
-        distinct: set[ErrorKind] = {
-            decl.error for decl in self.declarations if decl.meaning_changes
+        distinct: set[ErrorCategory] = {
+            decl.error
+            for decl in self.declarations
+            if decl.meaning_changes and decl.error != "no_error"
         }
         if len(distinct) == 1:
-            only = next(iter(distinct))
-            if only != "no_error":
-                return only
+            return next(iter(distinct))
         return "mixed"
 
 
