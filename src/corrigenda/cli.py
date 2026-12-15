@@ -7,11 +7,13 @@ from typing import Annotated
 import typer
 from pydantic import TypeAdapter
 
+from .html_review import build_human_audit_packet, render_interactive_html
 from .mechanical import review_batch, review_single_item
 from .models import (
     DenominatorStatus,
     ErrorCategory,
     ListedItem,
+    ReviewFormat,
     ReviewScope,
     SandboxMode,
     SplitGroup,
@@ -287,12 +289,45 @@ def cmd_review(
     ] = None,
     as_json: Annotated[
         bool,
-        typer.Option("--json", help="Emit structured JSON output."),
+        typer.Option("--json", help="Emit structured JSON output (shorthand for --format json)."),
     ] = False,
+    fmt: Annotated[
+        ReviewFormat,
+        typer.Option("--format", "-f", help="Output format: text, json, or html (interactive audit page)."),
+    ] = "text",
+    out: Annotated[
+        Path | None,
+        typer.Option("--out", "-o", help="Write rendered output to a file path instead of stdout."),
+    ] = None,
     data_dir: DataDirOption = None,
 ) -> None:
     """Mechanically discharge `answer(sorry)`/denominator checks and unfold Mathlib conventions."""
     root = resolve_data_dir(data_dir)
+    effective_fmt: ReviewFormat = "json" if (as_json and fmt == "text") else fmt
+
+    if effective_fmt == "html":
+        try:
+            audit_packet = build_human_audit_packet(
+                data_dir=root,
+                number=number,
+                scope=scope,
+                cache_dir=cache_dir,
+                upstream_repo=upstream_repo,
+                bundle=bundle,
+            )
+        except (KeyError, ValueError, FileNotFoundError) as exc:
+            typer.echo(str(exc), err=True)
+            raise typer.Exit(code=1) from exc
+        rendered_html = render_interactive_html(audit_packet)
+        if out is not None:
+            out_path = out.expanduser().resolve()
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(rendered_html, encoding="utf-8")
+            print(f"Wrote {out_path} ({audit_packet.card_count} cards, packet={audit_packet.packet_id})")
+        else:
+            print(rendered_html, end="")
+        return
+
     if number is not None:
         try:
             packet = review_single_item(
@@ -307,8 +342,15 @@ def cmd_review(
             typer.echo(str(exc), err=True)
             raise typer.Exit(code=1) from exc
 
-        if as_json:
-            print(packet.model_dump_json(indent=2))
+        if effective_fmt == "json":
+            rendered_json = packet.model_dump_json(indent=2)
+            if out is not None:
+                out_path = out.expanduser().resolve()
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(rendered_json + "\n", encoding="utf-8")
+                print(f"Wrote {out_path}")
+            else:
+                print(rendered_json)
             return
 
         print(f"Item:        {packet.number} ({packet.split})")
@@ -373,8 +415,15 @@ def cmd_review(
         upstream_repo=upstream_repo,
         bundle=bundle,
     )
-    if as_json:
-        print(summary.model_dump_json(indent=2))
+    if effective_fmt == "json":
+        rendered_summary = summary.model_dump_json(indent=2)
+        if out is not None:
+            out_path = out.expanduser().resolve()
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(rendered_summary + "\n", encoding="utf-8")
+            print(f"Wrote {out_path}")
+        else:
+            print(rendered_summary)
     else:
         print(f"Scope:                  {summary.scope} ({summary.items_checked} items)")
         print(f"Declarations checked:   {summary.declarations_checked}")

@@ -526,3 +526,30 @@ def test_review_cli_on_offline_bundle(tmp_path: Path) -> None:
     parsed_batch = MechanicalBatchSummary.model_validate_json(batch.stdout)
     assert parsed_batch.items_checked == 1
     assert parsed_batch.denominator_mismatches == []
+
+    html_out = tmp_path / "audit.html"
+    html_res = RUNNER.invoke(
+        app,
+        [
+            "review",
+            "--scope",
+            "sample",
+            "--bundle",
+            str(bundle_path),
+            "--cache-dir",
+            str(cache_dir),
+            "--data-dir",
+            str(fake_data),
+            "--format",
+            "html",
+            "--out",
+            str(html_out),
+        ],
+    )
+    assert html_res.exit_code == 0, html_res.output
+    html_text = html_out.read_text(encoding="utf-8")
+    assert "Corrigenda Human Mathematical Audit" in html_text
+    assert 'id="corrigenda-packet-data"' in html_text
+    assert "empty_fin_or_carrier" in html_text
+    assert "Export Audit JSON" in html_text
+    assert "Empty carrier n = Fin 0." in html_text

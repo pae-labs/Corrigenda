@@ -34,6 +34,7 @@ SandboxMode = Literal["auto", "bwrap", "none"]
 ToolchainName = Literal["v4.17.0", "v4.22.0", "v4.27.0", "v4.33.1"]
 ToolchainTarget = Literal["v4.17.0", "v4.22.0", "v4.27.0", "v4.33.1", "heldout", "all"]
 ReviewScope = Literal["sample", "all"]
+ReviewFormat = Literal["text", "json", "html"]
 MathlibConventionId = Literal[
     "real_liminf_limsup",
     "unconditional_tprod_tsum",
@@ -302,3 +303,64 @@ class MechanicalBatchSummary(BaseModel):
     items_with_answer_slots: int
     items_with_mathlib_notes: int
     items: list[ItemMechanicalReview]
+
+
+class HumanAuditDeclaration(BaseModel):
+    """One labelled declaration paired with its mechanical signatures and dependents."""
+
+    model_config = ConfigDict(frozen=True)
+
+    declaration: str
+    kind: DeclarationKind
+    meaning_changes: bool
+    error: ErrorKind
+    what_is_wrong: str
+    old_statement_has_sorry: bool | None
+    before_signature: str | None = None
+    after_signature: str | None = None
+    labelled_affected_theorems: list[str]
+    syntactic_dependent_theorems: list[str]
+    extra_syntactic_dependents: list[str]
+
+
+class HumanAuditCard(BaseModel):
+    """Self-contained pure-math spot-check card for one Corrigenda PR."""
+
+    model_config = ConfigDict(frozen=True)
+
+    card_id: str
+    number: int
+    split: SplitGroup
+    toolchain: str
+    file: str
+    pr_title: str
+    pr_url: str
+    pr_body: str
+    pr_comments: list[str]
+    labelled_denominator: DenominatorStatus
+    mechanical_denominator: DenominatorStatus
+    denominator_matches_label: bool
+    error_category: ErrorCategory | None
+    label_confidence: ConfidenceLevel
+    label_notes: str
+    all_declarations_found: bool
+    all_sorry_flags_match: bool
+    all_affected_theorems_found: bool
+    answer_convention_notes: list[str]
+    mathlib_notes: list[MathlibSemanticNote]
+    declarations: list[HumanAuditDeclaration]
+    unified_diff: str
+    before_source: str
+    after_source: str
+
+
+class HumanAuditPacket(BaseModel):
+    """Interactive HTML / JSON spot-check audit packet for Corrigenda."""
+
+    model_config = ConfigDict(frozen=True)
+
+    packet_id: str
+    benchmark: str = "Corrigenda"
+    scope: str
+    card_count: int
+    cards: list[HumanAuditCard]
