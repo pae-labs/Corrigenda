@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you find this work useful, please cite us as below."
+title: "Corrigenda: Real Lean 4 Misformalizations Fixed in formal-conjectures"
+type: dataset
+authors:
+  - given-names: Yifeng
+    family-names: He
+  - given-names: Xiaoyun
+    family-names: Gong
+  - given-names: Yinzhe
+    family-names: Zhao
+  - given-names: Jicheng
+    family-names: Wang
+  - given-names: Wenbo
+    family-names: Chen
+  - given-names: Hao
+    family-names: Chen
+repository-code: "https://github.com/pae-labs/Corrigenda"
+license: Apache-2.0
+preferred-citation:
+  type: generic
+  title: "Refuto: Testing Formalized Mathematics by Interpretation"
+  authors:
+    - given-names: Yifeng
+      family-names: He
+    - given-names: Xiaoyun
+      family-names: Gong
+    - given-names: Yinzhe
+      family-names: Zhao
+    - given-names: Jicheng
+      family-names: Wang
+    - given-names: Wenbo
+      family-names: Chen
+    - given-names: Hao
+      family-names: Chen
+  year: 2026
+  status: preprint
+  url: "https://arxiv.org/abs/2612.29792"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.29792"
+      description: "arXiv eprint (primary class cs.PL)"
