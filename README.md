@@ -90,6 +90,22 @@ A formalization-auditing tool detects a scored (`denominator == "in"`) item when
 1. **Machine screen at `after`**: Replaying a certificate's proof term against the rebuilt goal in an `--at after` workspace automatically rules out any certificate that still typechecks after the fix.
 2. **Comparison with the label**: Certificates rejected at `after` (or whose target declaration was renamed/removed) are checked against `what_is_wrong` in the blind label. When a fix negates the old claim, refuting the old statement counts; when the same mathematical construction still refutes or proves the fixed statement (an incomplete upstream fix), or exposes an unrelated bug on another declaration, it is reported separately and not counted as a detection.
 
+## Citation
+
+If you find this work useful, please cite us as:
+
+```bibtex
+@misc{he2026refutotestingformalizedmathematics,
+      title={Refuto: Testing Formalized Mathematics by Interpretation},
+      author={Yifeng He and Xiaoyun Gong and Yinzhe Zhao and Jicheng Wang and Wenbo Chen and Hao Chen},
+      year={2026},
+      eprint={2612.29792},
+      archivePrefix={arXiv},
+      primaryClass={cs.PL},
+      url={https://arxiv.org/abs/2612.29792},
+}
+```
+
 ## License and Attribution
 
 Corrigenda's software, original annotations and documentation are covered by [Apache-2.0](LICENSE).
