@@ -1,17 +1,41 @@
-Corrigenda — Real Misformalizations Fixed in formal-conjectures
+Corrigenda
 Copyright 2026 pae-labs
 
-This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+The Corrigenda software, original annotations and original documentation
+are licensed under the Apache License, Version 2.0 (see LICENSE).
+Upstream material retains its own terms.
 
--------------------------------------------------------------------------------
-Upstream Attribution
--------------------------------------------------------------------------------
+Formal Conjectures
+Copyright 2025 The Formal Conjectures Authors.
+https://github.com/google-deepmind/formal-conjectures
 
-Pull request diffs, commit identifiers, declaration names, and quoted Lean
-statements and comments (in `labels/pr/` and `labels/out/`, as well as the
-release git bundle `formal-conjectures-2026-12-03.bundle`) derive from
-`google-deepmind/formal-conjectures`
-(https://github.com/google-deepmind/formal-conjectures):
+The frozen upstream revision is bb87df1a4a333c53c2bca4ea3dd638a713bb3329.
+Its licensing statement and contributor list are available at
+https://github.com/google-deepmind/formal-conjectures/blob/bb87df1a4a333c53c2bca4ea3dd638a713bb3329/README.md#licensing
+https://github.com/google-deepmind/formal-conjectures/blob/bb87df1a4a333c53c2bca4ea3dd638a713bb3329/AUTHORS
 
-  Copyright 2025-2026 The Formal Conjectures Authors.
-  Licensed under the Apache License, Version 2.0.
+The upstream software is licensed under Apache-2.0 (see LICENSE).
+Other upstream material is licensed under CC BY 4.0, subject to the
+source-specific terms below.
+https://creativecommons.org/licenses/by/4.0/
+
+The upstream project identifies these third-party sources:
+- Wikipedia, MathOverflow and OEIS material carries CC BY-SA 4.0.
+  https://creativecommons.org/licenses/by-sa/4.0/
+- bbchallenge.org material carries CC BY 4.0.
+- Equational Theories Project material carries Apache-2.0.
+- For arXiv material, consult the license of the cited paper.
+
+Corrigenda selects pull requests, extracts metadata, presents changes as
+unified diffs and adds its own labels and commentary. Each labels/pr/<n>/
+directory identifies the contributors via the upstream pull request URL
+in pr.json. The before and after commits and path in item.json identify
+the exact source files for full.diff and for excerpts in the corresponding
+label and review records. To see source credits, references and license
+headers omitted from the diff context, use either commit and its file path:
+https://github.com/google-deepmind/formal-conjectures/blob/<commit>/<path>
+
+The release asset formal-conjectures-2026-12-03.bundle contains upstream
+Git history, including the original files, notices and author records.
+The same source-specific terms apply to that history. No endorsement by
+Google or the upstream contributors is implied.

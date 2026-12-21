@@ -1,7 +1,10 @@
 """Choose development, pilot and held-out items by fixed rules. Prints numbers and counts only."""
 import json,re,collections,hashlib
+import os
+from typing import Any
 from pathlib import Path
-N=Path('/home/yfhe/pae/refuto-research'); rows=json.loads(Path('items.json').read_text()); by={r['number']:r for r in rows}
+N = (Path(os.environ["CORRIGENDA_ARCHIVE_ROOT"]) / "refuto-research").resolve(strict=True)
+rows=json.loads(Path('items.json').read_text()); by={r['number']:r for r in rows}
 text='\n'.join(f.read_text() for f in [*N.rglob('research_notes/**/*.md'),*N.rglob('reports/*.md')])
 strict={int(x) for x in re.findall(r'formal-conjectures/(?:pull|issues)/(\d+)',text)}|{int(x) for x in re.findall(r'FC ?#(\d+)',text)}
 only={161,179,241,1164,1174,1189,1194,1217,1220,1241,1243,1266,1410,1422}
@@ -14,7 +17,7 @@ print('pre-2026 definition list',len(defs),'described',len(defs-only));
 for g in ('pre-2026','2026-01..08','2026-09+'): print(g,'exposed',len([n for n in exposed if by[n]['group']==g]))
 exposed_files={by[n]['file'] for n in exposed if by[n]['file']}
 dev=[r for r in rows if r['group']=='2026-01..08' or r['number'] in exposed]; dev_files={r['file'] for r in dev if r['file']}
-def independent(x):
+def independent(x: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """one item per file: the earliest wrong version"""
     first={}
     for r in sorted(x,key=lambda r:(r['merged'],r['number'])): first.setdefault(r['file'],r)

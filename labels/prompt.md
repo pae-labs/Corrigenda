@@ -2,9 +2,9 @@ You are labelling one pull request of google-deepmind/formal-conjectures for an 
 
 Material for this item, in the directory `pr/{N}/`:
 - `item.json`: the PR number, the commits `before` (old, wrong) and `after` (fixed), and `file`, the changed Lean file whose theorems were audited.
-- `pr.json`: title, body, review comments.
+- `pr.json`: title and URL, plus the description and review comments when supplied.
 - `full.diff`: `git diff before after`.
-The full repository is at `/home/yfhe/pae/refuto-fc/repo` (use `git -C /home/yfhe/pae/refuto-fc/repo show <commit>:<path>` to read a file at either version). Read only this material and that repository. Do not look for, open or search any other directory: in particular no audit results, logs or reports. Do not run Lean.
+The full repository is at `../repo` (use `git -C ../repo show <commit>:<path>` to read a file at either version). Read only this material and that repository. Do not look for, open or search any other directory: in particular no audit results, logs or reports. Do not run Lean.
 
 Decide, for every declaration that the fix changed in a way relevant to its mathematical meaning:
 - `declaration`: its full Lean name in the OLD version (namespace included).

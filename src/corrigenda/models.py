@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 SplitGroup = Literal["main", "early", "pilot"]
 HeldOutGroup = Literal["main", "early"]
@@ -143,12 +143,14 @@ class PullRequestMetadata(BaseModel):
 
     number: int
     title: str
-    body: str | None = None
     url: str
     mergedAt: str
-    comments: list[dict[str, Any]]
-    reviews: list[dict[str, Any]]
     files: list[dict[str, Any]]
+
+    # Older archives and locally supplied records may include the discussion.
+    body: str | None = None
+    comments: list[dict[str, Any]] = Field(default_factory=list)
+    reviews: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class ListedItem(BaseModel):

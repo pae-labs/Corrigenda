@@ -1,8 +1,10 @@
 """Lock the formal-conjectures item list. Reads PR numbers, merge dates, commits, changed paths and toolchains only."""
 import hashlib,json,re,subprocess,collections
+import os
 from pathlib import Path
-R=Path('repo'); N=Path('/home/yfhe/pae/refuto-research')
-def git(*a): return subprocess.run(['git','-C',str(R),*a],capture_output=True,text=True,check=True).stdout
+R = Path('repo')
+N = (Path(os.environ["CORRIGENDA_ARCHIVE_ROOT"]) / "refuto-research").resolve(strict=True)
+def git(*a: str) -> str: return subprocess.run(['git','-C',str(R),*a],capture_output=True,text=True,check=True).stdout
 frame=sorted(json.loads(Path('frame.json').read_text()),key=lambda p:p['number'])
 nums={p['number'] for p in frame}
 # numbers the research notes or the report mention: exposed, unless the report lists them as number-only

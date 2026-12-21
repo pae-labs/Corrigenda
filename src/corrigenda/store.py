@@ -259,7 +259,13 @@ def verify_dataset(data_dir: Path) -> VerifyReport:
                 errors_by_group[group][cat] = errors_by_group[group].get(cat, 0) + 1
 
             pr_dir = data_dir / "labels" / "pr" / str(record.number)
-            for req in ("item.json", "pr.json", "full.diff"):
+            pr = load_pr_metadata(data_dir, record.number)
+            if pr is None:
+                raise FileNotFoundError(f"Missing PR metadata for item {record.number}")
+            expected_url = f"https://github.com/google-deepmind/formal-conjectures/pull/{record.number}"
+            if pr.number != record.number or pr.url != expected_url:
+                raise ValueError(f"Incorrect upstream PR link for item {record.number}")
+            for req in ("item.json", "full.diff"):
                 if not (pr_dir / req).is_file():
                     raise FileNotFoundError(f"Missing PR material {pr_dir / req}")
             pr_dirs_present += 1

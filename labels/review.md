@@ -1,6 +1,6 @@
 # Codex 初标：抽查表（42 条抽查清单）
 
-> **Status (2026-12-07):** A second model has relabelled all 42 items blind and the differences are ruled in section 5; `answer(sorry)` / `denominator` checks and Lean 4 / Mathlib partial-function or type conventions are mechanically discharged and unfolded in section 6 (`uv run corrigenda review`). **Human mathematical verdicts have not been recorded yet** (tracked in [#179](https://github.com/pae-labs/Refuto/issues/179)). This file freezes the 42-item spot-check sample drawn before any audit certificate was opened: all 11 items marked `out_no_meaning_change`, the first 15 `out_sorry` items by hash rank, the first 15 `in` items by hash rank, and both items without an auditable theorem (`5452` and `5760`, where `5760` appears in two sections, giving 42 distinct items).
+> **Status (2026-12-07):** A second model has relabelled all 42 items blind and the differences are ruled in section 5; `answer(sorry)` / `denominator` checks and Lean 4 / Mathlib partial-function or type conventions are mechanically discharged and unfolded in section 6 (`uv run corrigenda review`). **Human mathematical verdicts have not been recorded yet**. This file freezes the 42-item spot-check sample drawn before any audit certificate was opened: all 11 items marked `out_no_meaning_change`, the first 15 `out_sorry` items by hash rank, the first 15 `in` items by hash rank, and both items without an auditable theorem (`5452` and `5760`, where `5760` appears in two sections, giving 42 distinct items).
 
 标签在 `labels/out/<n>.json`，材料在 `labels/pr/<n>/`。
 
@@ -82,7 +82,7 @@ Claude（`claude-opus-5-5`，high effort）按同一份 `prompt.md`，只读 `la
 
 裁定后，原标签成立 40 条（其中 29 条与盲标完全一致），两种读法都说得通的 2 条（5567、5772），有误 0 条。42 条是否计入分母全部维持原标签，所以 144 条分母不变。2026-12-07 的初版裁定判 5604 有误，依据的是下一段已被推翻的读法，同日更正。
 
-被审计的模块里，`answer(sorry)` 保留 `sorry`。formal-conjectures 的 `google.answer` 选项自 2026-03-14 起默认为 `always_true`，在一个新文件里确实把命题型 `answer(sorry)` 展开为 `True`；但审计用的是编译好的模块，结果不同。在 item 6489 的构建里，`Erdos367.erdos_367.variants.higher_full_parts` 存储的类型是 `sorry ↔ …`；Refuto 在 #162 中的公理检查把 65 个 `out_sorry` 条目里标为“旧命题含 sorry”的 73 个声明全部判为 `unfinished-statement`，即命题本身依赖 `sorryAx`（记录在 oncology 的 `~/pae/refuto-fc/final/baseline-runs/<group>/<n>/subjects/*/open.json`）。2026-03-14 之前，`answer(sorry)` 一律展开为 `sorry`。所以审计环境中的 `answer(sorry) ↔ R` 并不断言 `R`。冻结标签 5604 和 5523 的 `notes` 说默认构建展开为 `True`，与此不符；标签本身不改。对 `answer(sorry) ↔ R` 这类声明，错误类别描述作者想表达的命题：标为 solved 时是代入已知答案后的命题，否则是 `R` 本身。原标签的 `what_is_wrong` 都是这样写的。盲标在 5815、5523、1222、5788 把占位当作没有答案的问题，分歧主要来自这种读法上的差异，都不影响分母。
+被审计的模块里，`answer(sorry)` 保留 `sorry`。formal-conjectures 的 `google.answer` 选项自 2026-03-14 起默认为 `always_true`，在一个新文件里确实把命题型 `answer(sorry)` 展开为 `True`；但审计用的是编译好的模块，结果不同。在 item 6489 的构建里，`Erdos367.erdos_367.variants.higher_full_parts` 存储的类型是 `sorry ↔ …`；Refuto 的公理检查把 65 个 `out_sorry` 条目里标为“旧命题含 sorry”的 73 个声明全部判为 `unfinished-statement`，即命题本身依赖 `sorryAx`。2026-03-14 之前，`answer(sorry)` 一律展开为 `sorry`。所以审计环境中的 `answer(sorry) ↔ R` 并不断言 `R`。冻结标签 5604 和 5523 的 `notes` 说默认构建展开为 `True`，与此不符；标签本身不改。对 `answer(sorry) ↔ R` 这类声明，错误类别描述作者想表达的命题：标为 solved 时是代入已知答案后的命题，否则是 `R` 本身。原标签的 `what_is_wrong` 都是这样写的。盲标在 5815、5523、1222、5788 把占位当作没有答案的问题，分歧主要来自这种读法上的差异，都不影响分母。
 
 三个字段全一致的 29 条：566、5555、5557、5565、5566、5568、5574、5760、5836、5951、5452、5842、5810、6489、5747、5830、5794、5822、6488、342、5482、561、5505、1154、5818、5785、5723、5509、5776。
 
@@ -120,7 +120,7 @@ Claude（`claude-opus-5-5`，high effort）按同一份 `prompt.md`，只读 `la
 | `asymptotic_filter_bounds` | 5842、5810、5835 | `f =O[l] g` 表示最终 `‖f x‖ ≤ C ‖g x‖`（比较范数，允许零函数与负值，且不固定首项常数；`=Θ` 仅确定到正数常数倍） |
 | `nat_truncation_and_div_zero` | 5835、5794、5567 | `ℕ` 上减法截断到 `0`（`a ≤ b` 时 `a - b = 0`）、除法向下取整；域上除以 `0` 返回 `0` |
 
-人工审校（[#179](https://github.com/pae-labs/Refuto/issues/179)）只需运行 `uv run corrigenda review <number>` 阅读展开后的纯数学命题，裁定 `meaning_changes`、`error`（含反例或平凡见证是否成立）以及语法依赖定理中哪些发生了数学含义改变。
+人工审校只需运行 `uv run corrigenda review <number>` 阅读展开后的纯数学命题，裁定 `meaning_changes`、`error`（含反例或平凡见证是否成立）以及语法依赖定理中哪些发生了数学含义改变。
 
 ## 7. 全部 144 条计分条目的三方盲评交叉核验与人工裁决
 

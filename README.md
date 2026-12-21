@@ -4,7 +4,7 @@
 
 - **`before`** — the Lean repository at the parent of a merged `misformalization` pull request, verified to compile cleanly on its pinned Lean toolchain (`v4.17.0`, `v4.22.0`, or `v4.33.1`) with zero git history exposed;
 - **`after`** — the merge commit containing the contributor's fix (the answer key);
-- **`labels/out/<number>.json`** — a blind declaration-level error label (`false`, `trivial`, `wrong_definition`, `too_weak`, `too_strong`, `unknown_status`, or `no_error`) written from the pull request alone (`labels/pr/<number>/`) before any audit output was opened.
+- **`labels/out/<number>.json`** — a blind declaration-level error label (`false`, `trivial`, `wrong_definition`, `too_weak`, `too_strong`, `unknown_status`, or `no_error`) written from the pull request and its source changes before any audit output was opened.
 
 Of the 220 held-out items (`170` in `main`, `50` in `early`), **144 items** form the scored detection denominator (`112 main` + `32 early`), while `65` items whose affected statements contain `sorry` (`out_sorry`) and `11` items whose fix preserves mathematical meaning (`out_no_meaning_change`) were set aside before reading any tool output.
 
@@ -25,7 +25,7 @@ uv run corrigenda checkout 561 --at before -w /tmp/corrigenda-561-before
 uv run corrigenda checkout 561 --at after  -w /tmp/corrigenda-561-after
 ```
 
-On first build, `corrigenda` downloads the 16 MB upstream git bundle (`formal-conjectures-2026-12-03.bundle` from the `v1.0.0` GitHub Release, or clones upstream if unavailable) into `~/.cache/corrigenda/` and prepares one shared Mathlib `.lake` dependency cache per Lean toolchain via `lake exe cache get`. Subsequent checkouts on the same toolchain reuse that `.lake` cache (using CoW reflinks where supported) and compile only the target module (`lake build +<Module>`), offline inside `bubblewrap` (`--unshare-net`) on Linux when available.
+On first build, `corrigenda` downloads the 13.84 MiB [upstream Git bundle](https://github.com/pae-labs/Corrigenda/releases/tag/v1.0.0) (`formal-conjectures-2026-12-03.bundle` from the `v1.0.0` GitHub Release, or clones upstream if unavailable) into `~/.cache/corrigenda/` and prepares one shared Mathlib `.lake` dependency cache per Lean toolchain via `lake exe cache get`. Subsequent checkouts on the same toolchain reuse that `.lake` cache (using CoW reflinks where supported) and compile only the target module (`lake build +<Module>`), offline inside `bubblewrap` (`--unshare-net`) on Linux when available.
 
 To pre-warm all three held-out toolchains (`v4.17.0`, `v4.22.0`, `v4.33.1`) ahead of an offline batch run:
 
@@ -60,12 +60,28 @@ Environment overrides:
 | `builds/` | Recorded build exit codes and wall times (`heldout-build.tsv`, `pilot-build.tsv`, `after-build.tsv`) |
 | `labels/prompt.md` | Prompt used to write each blind label from its pull request alone |
 | `labels/out/<number>.json` | The 220 blind labels |
-| `labels/pr/<number>/` | The pull request material each label read (`item.json`, `pr.json`, `full.diff`) |
+| `labels/pr/<number>/` | Commit pair and file path (`item.json`), PR metadata and source link (`pr.json`), and the upstream code change (`full.diff`) |
 | `labels/review.md` | Frozen 42-item spot-check sample, mechanical discharge of `answer(sorry)`/Mathlib layers (`corrigenda review`), and three-way blind LLM-judge cross-check + manual adjudication across all 144 scored items |
 | `labels/review-relabel.json` | The second model's blind labels of the 42 sampled items, in the format of `labels/out/` |
-| `archive/` | Original provenance scripts from the 2026-12-03/06 freeze (`lock.py`, `select.py`, `build.sh`, `build_after.sh`, `run_label.sh`) |
+| `archive/` | Provenance scripts with local paths made configurable (`lock.py`, `select.py`, `build.sh`, `build_after.sh`, `run_label.sh`) |
 | `src/corrigenda/` | Typed Typer + Pydantic CLI and workspace builder |
-| `SHA256SUMS` | SHA-256 checksums of all frozen dataset files and archived scripts |
+| `SHA256SUMS` | SHA-256 checksums of the data, labels, PR records, diffs and archived scripts |
+
+## Inspect the source of a label
+
+`uv run corrigenda info 561 --diff` shows the original file change and a link to [PR 561](https://github.com/google-deepmind/formal-conjectures/pull/561). The label authors also saw the PR description and discussion. The distributed metadata links to the upstream discussion, which may change over time. To read the current discussion, open the PR link or run
+
+```bash
+gh pr view 561 --repo google-deepmind/formal-conjectures --json body,comments,reviews
+```
+
+To inspect the source references and copyright headers for either version, use the commit and path in `labels/pr/561/item.json`. After the first checkout or review with the default cache, you can inspect the sources offline.
+
+```bash
+git -C ~/.cache/corrigenda/repo show 79f765b54634ee966218bf5bdd4b5d789e3eb722:FormalConjectures/Wikipedia/UnionClosed.lean
+```
+
+The scripts in `archive/` document how the dataset was built. They assume the original workspace layout under `CORRIGENDA_ARCHIVE_ROOT`, including a `refuto-fc/` working directory with an upstream clone in `repo/`. Selection used separate research notes in `refuto-research/`. The labelling script used the full PR discussion and a pinned agent installation. The public CLI reads the frozen records directly and requires none of these inputs.
 
 ## Detection Rule Summary
 
@@ -76,4 +92,6 @@ A formalization-auditing tool detects a scored (`denominator == "in"`) item when
 
 ## License and Attribution
 
-Licensed under the Apache License, Version 2.0 (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)). Upstream pull request diffs, commit identifiers, and quoted Lean statements derive from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) (`Copyright 2025-2026 The Formal Conjectures Authors`, Apache-2.0).
+Corrigenda's software, original annotations and documentation are covered by [Apache-2.0](LICENSE).
+
+The [Formal Conjectures licensing statement](https://github.com/google-deepmind/formal-conjectures/blob/bb87df1a4a333c53c2bca4ea3dd638a713bb3329/README.md#licensing) distinguishes software (Apache-2.0) from other material ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Third-party sources can carry different terms, including [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) for Wikipedia, MathOverflow and OEIS material. These terms follow upstream content in the diffs, quoted statements and release bundle. See [NOTICE](NOTICE) for credits and instructions for finding the original sources.

@@ -4,6 +4,7 @@ version = "1.0.0"
 description = "Corrigenda: Defects4J-style benchmark of 220 real Lean 4 misformalizations fixed in formal-conjectures"
 readme = "README.md"
 license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.12"
 dependencies = [
     "pydantic>=2.10",

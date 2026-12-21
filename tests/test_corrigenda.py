@@ -17,6 +17,7 @@ from corrigenda.models import (
     ItemLabel,
     ItemMechanicalReview,
     MechanicalBatchSummary,
+    PullRequestMetadata,
     VerifyReport,
 )
 from corrigenda.store import lean_module_name, resolve_data_dir, verify_dataset
@@ -102,6 +103,33 @@ def test_verify_dataset_and_cli() -> None:
             "wrong_definition": 1,
         },
     }
+
+
+def test_public_records_link_to_upstream_without_discussion() -> None:
+    data_dir = resolve_data_dir()
+    checksummed = {
+        row.partition("  ")[2] for row in (data_dir / "SHA256SUMS").read_text().splitlines()
+    }
+    for path in (data_dir / "labels" / "pr").glob("*/pr.json"):
+        raw = json.loads(path.read_text())
+        assert set(raw) == {"number", "title", "url", "mergedAt", "files"}
+        pr = PullRequestMetadata.model_validate(raw)
+        assert pr.body is None and not pr.comments and not pr.reviews
+        assert all(set(file) == {"path", "additions", "deletions"} for file in pr.files)
+        assert pr.url == f"https://github.com/google-deepmind/formal-conjectures/pull/{path.parent.name}"
+        assert f"labels/out/{pr.number}.json" in checksummed
+        for name in ("item.json", "pr.json", "full.diff"):
+            assert f"labels/pr/{pr.number}/{name}" in checksummed
+
+
+def test_legacy_pr_discussion_remains_readable() -> None:
+    path = resolve_data_dir() / "labels" / "pr" / "561" / "pr.json"
+    record = json.loads(path.read_text())
+    record.update(body="Description", comments=[{"body": "Question"}], reviews=[{"body": "Answer"}])
+    pr = PullRequestMetadata.model_validate(record)
+    assert pr.body == "Description"
+    assert pr.comments == [{"body": "Question"}]
+    assert pr.reviews == [{"body": "Answer"}]
 
 
 def test_list_and_info_commands() -> None:
@@ -553,3 +581,4 @@ def test_review_cli_on_offline_bundle(tmp_path: Path) -> None:
     assert "empty_fin_or_carrier" in html_text
     assert "Export Audit JSON" in html_text
     assert "Empty carrier n = Fin 0." in html_text
+    assert "https://github.com/pae-labs/Corrigenda/blob/main/NOTICE" in html_text

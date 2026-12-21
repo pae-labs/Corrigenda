@@ -1,4 +1,4 @@
-"""Interactive paper-theme HTML spot-check audit generator for Corrigenda (#179)."""
+"""Interactive paper-theme HTML spot-check audit generator for Corrigenda."""
 from __future__ import annotations
 
 import html
@@ -221,7 +221,7 @@ def render_interactive_html(packet: HumanAuditPacket) -> str:
     title_text = html.escape(f"Corrigenda Human Mathematical Audit — {packet.packet_id}")
     subtitle_text = html.escape(
         f"Scope: {packet.scope} · {packet.card_count} PR Cards · "
-        "Pure-Math Spot-Check (#179)"
+        "Pure-Math Spot-Check"
     )
 
     return f"""<!DOCTYPE html>
@@ -634,12 +634,12 @@ def render_interactive_html(packet: HumanAuditPacket) -> str:
 
 <main>
   <details class="panel" open>
-    <summary style="cursor:pointer;font-weight:700;font-size:0.95rem">Pure-Mathematics Spot-Check Protocol (Issue #179)</summary>
+    <summary style="cursor:pointer;font-weight:700;font-size:0.95rem">Pure-Mathematics Spot-Check Protocol</summary>
     <div class="rubric-grid">
       <div class="rubric-item"><strong>1. Mechanical layer discharged</strong><code>answer(sorry)</code>, binder scoping, syntactic dependents, and deterministic <code>denominator</code> are pre-verified (0/220 mismatches). No Lean 4 / Mathlib background is required.</div>
       <div class="rubric-item"><strong>2. Mathlib conventions unfolded</strong>Partial/default operators (<code>Real.liminf</code>, <code>∏'</code>, <code>ZMod 0</code>, <code>Fin 0</code>, <code>ℕ</code> subtraction, <code>IsLeast</code>, <code>=O</code>/<code>=Θ</code>) are expanded to piecewise pure math on each card.</div>
       <div class="rubric-item"><strong>3. What to verify</strong>Check whether (a) <code>meaning_changes</code> holds, (b) the <code>error</code> category &amp; counterexample/witness in <code>what_is_wrong</code> are mathematically sound, and (c) <code>affected_theorems</code> is accurate.</div>
-      <div class="rubric-item"><strong>4. Verdict &amp; Export</strong>Select <code>agree</code>, <code>disagree</code> (checking which field(s) disagree), or <code>uncertain</code>. Keyboard shortcuts: <code>J</code> next, <code>K</code> prev. Export JSON when finished and attach it to issue #179.</div>
+      <div class="rubric-item"><strong>4. Verdict &amp; Export</strong>Select <code>agree</code>, <code>disagree</code> (checking which field(s) disagree), or <code>uncertain</code>. Keyboard shortcuts: <code>J</code> next, <code>K</code> prev. Export your verdicts as JSON when finished.</div>
     </div>
   </details>
 
@@ -668,6 +668,11 @@ def render_interactive_html(packet: HumanAuditPacket) -> str:
 
   <div class="card-strip" id="card-strip"></div>
   <div id="card-container"></div>
+  <footer class="panel" style="color:var(--ink-muted);font-size:0.84rem">
+    Source excerpts and diffs © 2025 The Formal Conjectures Authors.
+    See the <a href="https://github.com/pae-labs/Corrigenda/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">credits and license terms</a>
+    and each card’s pull request for the original sources.
+  </footer>
 </main>
 
 <script id="corrigenda-packet-data" type="application/json">{payload_json}</script>
@@ -907,7 +912,7 @@ def render_interactive_html(packet: HumanAuditPacket) -> str:
             <span class="badge">${{esc(card.toolchain)}}</span>
             <span class="badge ${{denomBadgeClass(card.labelled_denominator)}}">denom=${{esc(card.labelled_denominator)}}</span>
             ${{card.error_category ? `<span class="badge">category=${{esc(card.error_category)}}</span>` : ""}}
-            <a class="pr-link" style="margin-left:0.4rem" href="${{esc(card.pr_url)}}" target="_blank" rel="noopener noreferrer">GitHub PR ↗</a>
+            <a class="pr-link" style="margin-left:0.4rem" href="${{esc(card.pr_url)}}" target="_blank" rel="noopener noreferrer">PR and discussion ↗</a>
           </div>
           ${{statusBadge}}
         </div>
